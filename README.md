@@ -16,6 +16,12 @@ Local-path installs read files in place; reload an active Pi session
 with `/reload` after editing a skill. Git installations can be refreshed with
 `pi update git:github.com/johanvx/agentic` after new commits are published.
 
+## Extensions
+
+| Extension | What it does | Load |
+| --- | --- | --- |
+| [save-response](extensions/save-response/README.md) | Copy the last assistant response to the clipboard, or save it to a file. Defaults to clipboard. | `pi -e ./extensions/save-response` |
+
 ## Skills
 
 ### Naming convention
