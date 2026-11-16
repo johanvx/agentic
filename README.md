@@ -20,7 +20,12 @@ with `/reload` after editing a skill. Git installations can be refreshed with
 
 | Extension | What it does | Load |
 | --- | --- | --- |
+| [output-discipline](extensions/output-discipline/README.md) | Keep replies edited and controlled: answer first, prose, ASD-STE100 sentence limits, with a per-session switch and an advisory check of the last reply. On by default. | `pi -e ./extensions/output-discipline` |
 | [save-response](extensions/save-response/README.md) | Copy the last assistant response to the clipboard, or save it to a file. Defaults to clipboard. | `pi -e ./extensions/save-response` |
+
+The output-discipline extension loads with the package and is on by default for
+every new session. Run `/discipline off` to turn it off for the current session,
+or start Pi with `--no-discipline` to turn it off for the run.
 
 ## Skills
 
@@ -46,6 +51,7 @@ name and the `SKILL.md` frontmatter `name` must match.
 | [scientific-presentation](skills/scientific-presentation/SKILL.md) | Plan, build, and review assertion-evidence talks in Typst, PowerPoint, or Beamer. |
 | [scientific-writing](skills/scientific-writing/SKILL.md) | Draft, revise, and proofread emails, letters, reports, and papers in Alley's style. |
 | [skill-development](skills/skill-development/SKILL.md) | Create or review Pi skills. |
+| [ste-writing](skills/ste-writing/SKILL.md) | Apply ASD-STE100 Issue 9 to English or Chinese technical and academic prose, with language-porting guidance. |
 | [tmux](skills/tmux/SKILL.md) | Work with tmux panes, including authenticated SSH shells. |
 | [uv](skills/uv/SKILL.md) | Manage new Python work with `uv` without changing an existing project's tooling. |
 | [xlsx](skills/xlsx/SKILL.md) | Inspect or edit spreadsheets and formulas. |
