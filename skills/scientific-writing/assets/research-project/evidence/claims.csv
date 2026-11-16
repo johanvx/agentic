@@ -1,0 +1,3 @@
+claim_id,text,scope,status,run_ids,input_hash,code_revision,analysis_path,check_id,source_locator,figure_or_table,manuscript_location,reviewer
+C01,"[one claim, with conditions]","[system, dataset, range, assumptions]",proposed,,,,,,,,,
+C02,"[one claim, with conditions]","[scope]",proposed,,,,,,,,,

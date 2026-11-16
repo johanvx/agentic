@@ -1,7 +1,7 @@
 ---
 name: scientific-writing
-description: Draft, revise and proofread scientific and engineering documents in Michael Alley's style (precise, clear, connected sentences; informative summaries; organization readers expect) - emails, letters, memo and design reports, laboratory reports, research papers - in English, French and Chinese, with Typst (sci-propos-writing) or Word templates. Use also for grammar, punctuation and usage questions, AI-use statements, and reviews of a draft returned in its own file format.
-compatibility: Typst 0.15 with the sci-propos-writing package for Typst documents; Word templates and python-docx (via uv) for .docx; poppler (pdftoppm) and LibreOffice to render and check pages. Emails need nothing.
+description: Draft, revise and proofread scientific and engineering documents in Michael Alley's style (precise, clear, connected sentences; informative summaries; organization readers expect) - emails, letters, memo and design reports, laboratory reports, research papers - in English, French and Chinese, with LaTeX or Word for submission and Typst (sci-propos-writing) for drafting. Use also for AI-assisted paper projects (project layout, evidence ledger, synthesis, review, next steps), grammar, punctuation and usage questions, AI-use statements, and reviews of a draft returned in its own file format.
+compatibility: LaTeX; Word templates and python-docx (via uv) for .docx; Typst 0.15 with the sci-propos-writing package for drafting and preview; poppler (pdftoppm) and LibreOffice to render and check pages; Python (uv) for analysis scripts. Emails need nothing.
 ---
 
 # Scientific writing
@@ -18,15 +18,27 @@ form, and on organization.
 | Output | Where |
 |---|---|
 | Email, short message | In the conversation, plain text ready to paste (§6.1) |
-| Letter, memo, report, paper | Typst with `sci-propos-writing` (§9.1); Word when a course or journal requires it (§9.2) |
+| Letter, memo, internal report | LaTeX (§9.1), Word (§9.2), or Typst (§9.3) |
+| Journal or conference paper | LaTeX with the venue class (§9.1) or Word with the venue template (§9.2). Typst is for drafting only (§9.5). |
+| A paper or report with code, data and figures over several sessions | The AI-assisted research workflow (§12), with templates in [assets/research-project/](assets/research-project/README.md) |
 | A review of someone's draft | In the draft's own format: Word comments, a marked Typst or LaTeX file, suggestions in Google Docs (§10) |
 
 ## 1. Find the tools first
 
-The Typst package and the Word templates live in the **`sci-propos`**
-repository; the package isn't on Typst Universe yet.
+For LaTeX, use the project's class, bibliography style, and build command. The
+Word templates and the Typst package live in the **`sci-propos`** repository; the
+Typst package isn't on Typst Universe yet.
 
-1. **Typst.** Compile a two-line file:
+1. **LaTeX.** Use the project's class (or the journal's template), bibliography
+   style, and build command. Keep the existing preamble, macros, labels, and
+   citation keys. Do not convert an existing `.tex` project to another format. If
+   the project has no class, use a standard article or report class.
+2. **Word.** If the project already has a `.docx`, use it and keep its styles.
+   Otherwise, use `word/sci-propos-report.dotx` (A4) or
+   `sci-propos-report-us-letter.dotx` in the checkout.
+3. **Typst.** Use Typst for drafting and preview. Before submission, port the
+   approved draft to the venue's LaTeX class or Word template (§9.5). Do not
+   submit a Typst manuscript unless the venue accepts it. Compile a two-line file:
    `#import "@preview/sci-propos-writing:0.1.0": *` then `#show: report`.
    If the package is missing, look for a `sci-propos` checkout in the user's
    folders; its README says how to copy `core/` and `writing/` into Typst's
@@ -34,9 +46,7 @@ repository; the package isn't on Typst Universe yet.
    Linux `~/.local/share/typst/packages/preview/<name>/0.1.0/`, Windows
    `%APPDATA%\typst\packages\preview\<name>\0.1.0\`). Ask before copying
    into system folders.
-2. **Word.** `word/sci-propos-report.dotx` (A4) and
-   `sci-propos-report-us-letter.dotx` in the checkout.
-3. **Nothing found?** Ask for the repository, or build from the rules in
+4. **Nothing found?** Ask for the repository, or build from the rules in
    this file and say so.
 
 Work files go in the project's `tmp/` folder. For Python steps use `uv`
@@ -52,8 +62,9 @@ Settle these first; ask only for what the request and files don't say.
   persuasion does the reader expect?
 - **Occasion:** length, formality, format, deadline, politics. A course or
   journal format wins over this skill's defaults.
-- **Language:** English, French, Simplified or Traditional Chinese. The
-  conventions of §6–§8 change with it.
+- **Language:** English, French, Simplified or Traditional Chinese. The journal-paper
+  workflow (§12) covers English and Chinese. The conventions of §6–§8 change with
+  the language.
 - **AI policy:** ask whether the course, employer or journal has one, and
   follow it (§3).
 - **Placeholders:** never invent names, numbers, sources or results. Mark
@@ -83,6 +94,21 @@ text, where it tends to lose precision.
   allowed. Offer a short statement when disclosure is expected, for
   example: "We used [tool] to check grammar and to shorten Section 3. The
   authors wrote and verified all content."
+
+### 3.1 Use AI where you can red-team it
+
+Tao's test is the one to apply before a task, not after: if you could not
+present the output and answer questions about it without the tool, it is not
+ready for the paper. Use AI where you have enough expertise to check the
+result. Prefer it as a critic or tester (red team) over a structural author
+(blue team). Verification is the filter that makes an unreliable tool useful.
+Keep the natural friction of the conceptual step. Automate the tedious part.
+
+AI helps least where you are most practiced. It helps most in the middle band,
+where you have enough competence to check the work but little practice at the
+task. The acceptable failure rate depends on the task. A literature scout that you
+will verify can fail often. A number in the abstract cannot. For a multi-session
+paper project, use §12.
 
 ## 4. How this skill writes (and checks its own text)
 
@@ -126,6 +152,8 @@ EOF
 
 - Choose the exact word; give the number and its unit; keep terms
   consistent (one thing, one name).
+- Prefer standard notation and terminology. If you introduce a new term or
+  symbol, relate it to the standard one and define it before first use.
 - Avoid needless complexity: unexplained abbreviations, long noun stacks,
   words such as "utilize" for "use".
 
@@ -241,7 +269,7 @@ Deliver an email as plain text in the reply: Subject line, then the body.
 Formal letters (cover letters, recommendations, formal requests). Get to
 the point in the first sentence; one page if possible; sentences under 20
 words on average; paragraphs under 7 lines; the last paragraph says what
-you want the reader to do. Build them with `letter` (§9.1), which sets each
+you want the reader to do. Build them with `letter` (§9.3), which sets each
 language's layout:
 
 - **English**, modified block style: your address and the date on the
@@ -314,6 +342,24 @@ Whitesides' process, which Alley recommends:
   for what remains true.
 - Mind the journal: its format, word limits, reference style and AI policy
   override these defaults.
+
+Tao adds: write a rapid prototype first, then revise. Use the introduction to sell
+the key points accurately. Factor the paper into lemmas or sections, and choose
+notation with care. Write in your own voice, with your past self as the audience.
+Aim for a local maximum in the ratio of results to effort, and proofread before
+submission.
+
+Cohn's test for the introduction: explain what the paper is about and what it
+relates to. Say why the reader should care and what techniques the paper uses.
+Do not brag. Let the context make the case.
+
+Define every symbol before first use. Keep a notation table in the methods or
+appendix. Use standard notation unless a new symbol earns its place. Gupta's
+experience: bad notation can spoil a good result.
+
+For a project that runs over several sessions and rests on code or data, use the
+research workflow in §12. It adds a project record, an evidence ledger, and
+verification gates to the outline-of-data method.
 
 ### 6.6 Instructions and proposals
 
@@ -423,7 +469,33 @@ Use these names when flagging an error, so the author can look the rule up.
 
 ## 9. Building documents
 
-### 9.1 Typst: `sci-propos-writing`
+### 9.1 LaTeX
+
+Use the project's class, bibliography style, and build command. Keep the existing
+preamble, macros, labels, and citation keys. Do not convert an existing `.tex`
+project to another format. For a journal, use its class and style files. For a
+report, use `article` or `report` with the project's packages. Compile with the
+project's command (`latexmk`, `pdflatex`, `xelatex`, or `lualatex`) and report
+missing references, figures, and build errors. Edit the `.tex` file in place and
+keep the diff small. If a LaTeX linter is available, use it.
+
+### 9.2 Word
+
+Start from `sci-propos-report.dotx`, or build with python-docx (through
+`uv`) on a copy of it, using its styles: Normal, Title, Subtitle, Document
+Kind, Byline, Summary Heading, Heading 1–3, Caption with Caption Label,
+Three-Line Table, Bibliography, Code, Placeholder. Type heading numbers;
+keep captions below figures and above tables. Use the `docx` skill when available
+for tracked changes, comments, and complex layouts. For a
+journal, use its Word template and keep its styles. To revise an existing
+`.docx`, work on a copy and use its existing styles. Do not rebuild the document
+from scratch.
+
+### 9.3 Typst: `sci-propos-writing`
+
+Typst is a drafting and preview format here. It is fast for equations, figures,
+and layout. Do not submit a Typst manuscript unless the venue explicitly accepts
+it. Port the approved draft to LaTeX or Word (§9.5).
 
 ```typst
 #import "@preview/sci-propos-writing:0.1.0": *
@@ -468,19 +540,26 @@ Use these names when flagging an error, so the author can look the rule up.
 - Fonts: pass `--input fonts="$(typst fonts | paste -sd, -)"` to avoid
   warnings; Noto fonts must be installed.
 
-### 9.2 Word
+### 9.4 Other formats
 
-Start from `sci-propos-report.dotx`, or build with python-docx (through
-`uv`) on a copy of it, using its styles: Normal, Title, Subtitle, Document
-Kind, Byline, Summary Heading, Heading 1–3, Caption with Caption Label,
-Three-Line Table, Bibliography, Code, Placeholder. Type heading numbers;
-keep captions below figures and above tables. If a docx skill is
-available, it can help with tracked changes and complex layouts.
+Markdown or Google Docs: apply the same rules with the document's own tools. Edit
+a file the user gave in its own format; don't convert it.
 
-### 9.3 Other formats
+### 9.5 From draft to submission
 
-LaTeX, Markdown or Google Docs: apply the same rules with the document's
-own tools. Edit a file the user gave in its own format; don't convert it.
+Typst is a drafting format. LaTeX and Word are the submission formats unless the
+venue says otherwise. Before submission:
+
+1. Ask for the venue's LaTeX class or Word template, bibliography style, and
+   submission checklist. Record them in `SUBMISSION.md`. Do not invent a template.
+2. Freeze the content: claims, numbers, equations, figure captions, labels,
+   citations, author order.
+3. Port the approved draft into the venue template. Do not trust a lossy
+   conversion. Rebuild the structure in the template and preserve the content.
+4. Build and render every page. Compare the final PDF with the approved draft:
+   equations, figures, tables, references, page limits, anonymization, required
+   statements.
+5. Report differences and unresolved template gaps. Do not submit.
 
 ## 10. Proofreading and reviewing
 
@@ -517,16 +596,58 @@ own tools. Edit a file the user gave in its own format; don't convert it.
 The repository's `examples/proofreading/` shows a laboratory-report draft
 returned with twelve such comments.
 
+### 10.1 Auditing an AI-assisted draft
+
+AI-assisted drafts fail in characteristic ways. Check these before a style pass:
+
+- **Trace every number and claim** to `evidence/claims.csv` and the check that
+  supports it. A number without a path is a defect.
+- **Open every citation.** Confirm title, authors, year, venue, and DOI.
+- **Look for parameter tuning.** A parameter changed to make a plot match is not
+  a result.
+- **Look for an ad-hoc patch.** A factor, interpolation, or changed baseline that
+  makes a limit pass is not a result. Find the inconsistency.
+- **Check validity ranges.** A formula from a simpler limit may be invalid outside
+  it.
+- **Check every borrowed coefficient and sign** against the primary source.
+- **Use more than one check.** Symbolic, numeric, a literature benchmark, limiting
+  behavior, and physical intuition. No single check is sufficient.
+- **Check the narrative.** A polished list of errors, dates, or attributions may
+  be fabricated. Ask for the record.
+- **Check the uncertainty budget.** A dropped band or error component is a
+  blocking defect.
+- **Compare thresholds, seeds, normalization, and baselines** with `CHECKS.md`
+  and `RESEARCH.md`.
+- **Find zombie sections**, repeated paragraphs, and notation that drifted.
+- **Compare the abstract, results, and conclusion.** They must report the same
+  numbers and scope.
+- **Ask for a line-by-line check** and repeat it. A model that says "verified"
+  has not necessarily checked.
+- **Ask an independent reader.** AI review does not replace a coauthor or a
+  referee.
+
+If the draft is Typst and the venue requires LaTeX or Word, add a porting-risk
+check: equations, figures, references, page limits, and anonymization (§9.5).
+
+The full failure table is in
+[references/ai-research-workflow.md](references/ai-research-workflow.md) §10. The
+red-team prompts are in §11 and §13.
+
 ## 11. Workflow and checks
+
+For a paper with code, data, and multiple sessions, run the research loop in §12
+before the document workflow below.
 
 1. Settle audience, purpose and occasion (§2), and the format.
 2. Outline before prose for anything longer than a page; for papers, an
    outline of the data (§6.5).
 3. Draft, or revise the author's draft; write summaries and abstracts last.
-4. Build; render every page to PNG (`pdftoppm -r 60 -png doc.pdf tmp/p`;
+4. If the draft is Typst and the venue requires LaTeX or Word, port it into the
+   venue template (§9.5) before the build.
+5. Build; render every page to PNG (`pdftoppm -r 60 -png doc.pdf tmp/p`;
    for Word, convert a copy with `soffice --headless --convert-to pdf`) and
    look at each one. If you can't view images, ask the user to check.
-5. Check, before delivering:
+6. Check, before delivering:
    - the title specifies the scope; the summary is informative, with
      numbers, and stands alone;
    - the first sentence of each section orients and takes a step; the
@@ -541,16 +662,188 @@ returned with twelve such comments.
      journal's own;
    - an AI-use statement where one is expected.
 
+## 12. AI-assisted research projects
+
+Use this section for a paper or report that runs over days or weeks and rests on
+code, data, figures, and claims. For an email, a letter, or a one-page memo, skip
+it. The full workflow, evidence formats, review audit, prompts, and sources are in
+[references/ai-research-workflow.md](references/ai-research-workflow.md). Copy the
+templates from [assets/research-project/](assets/research-project/README.md). A
+worked paper project is in [references/worked-examples.md](references/worked-examples.md).
+Pi prompt templates wrap the main steps: `/paper-project`, `/paper-resume`,
+`/paper-checks`, `/paper-synthesize`, `/paper-draft`, `/paper-review`,
+`/paper-finalize`, `/paper-next`, `/paper-bilingual`, and `/paper-report`.
+
+### 12.1 What the documented cases show
+
+The three documented projects share a pattern: small tasks, a persistent record,
+checks fixed in advance, independent verification, and a human who owns the
+decisions.
+
+The failures are as instructive as the pattern. Gupta's AI output was often
+unreadable. In the electrophoresis case, the model defended a wrong coefficient,
+proposed a 0.8 fudge factor, and produced two sign errors that cancelled. Schwartz's
+AI skipped tasks, tuned parameters to match plots, and dropped an uncertainty
+component. Three models agreed and still missed terms.
+
+The Agentic Researcher team found that a report and a TODO list matter as much as
+the model.
+
+Tao adds the test: use AI only where you can red-team the output. Cohn warns that
+AI can produce plausible slop. Webb reminds us that understanding and interest are
+the contribution. These are case studies and expert advice, not controlled trials.
+Treat the speed-ups as author-reported.
+
+### 12.2 The project record
+
+```text
+project/
+  RESEARCH.md          question, hypotheses, scope, non-negotiables, success criteria
+  TASKS.md             task cards: ID, dependency, allowed paths, check, status
+  CHECKS.md            pre-registered checks, thresholds, rationale, evidence
+  STATE.md             verified results, open questions, next task, stop conditions
+  CORRECTIONS.md       errors, cause, affected outputs, recomputation status
+  SUBMISSION.md        venue, template, format, limits, statements, final checks
+  sources/             literature index and permitted copies
+  data/                raw inputs, read-only, with checksums
+  src/                 analysis and simulation code
+  runs/<run-id>/       config, command, environment, logs, raw output
+  analysis/            scripts from raw data to statistics and figures
+  evidence/claims.csv  claim-to-evidence ledger
+  manuscript/          draft sources, bibliography, figures
+  submission/          venue template, final LaTeX or Word files, checklist
+```
+
+Map the existing project first. Do not move old files to fit the template. A small
+project can keep only `RESEARCH.md`, `STATE.md`, and `evidence/claims.csv`. For a
+theoretical or review paper, keep `sources/`, `evidence/claims.csv`, `STATE.md`,
+and `manuscript/`. Skip `data/`, `runs/`, and `analysis/`. Add `SUBMISSION.md`
+and `submission/` when the venue format and template are known.
+
+### 12.3 The session loop
+
+1. **Startup.** Read `RESEARCH.md`, `STATE.md`, `TASKS.md`, and `CHECKS.md`. Read
+   the recent runs and `CORRECTIONS.md`. Summarize the best verified result, the
+   last experiment, and the next task. Do not read every old transcript.
+2. **Plan.** Choose one task card. Restate the question, the one variable, the
+   acceptance check, the budget, and the stop condition.
+3. **Execute.** Make the smallest change that answers the question. Record the
+   command, environment, seed, input checksum, code revision, and any uncommitted
+   patch.
+4. **Verify.** Run the pre-registered check. Add a negative control or a limit
+   when possible. Grade the claim `verified`, `partially verified`, or
+   `unverified`.
+5. **Record.** Update `STATE.md`, `CORRECTIONS.md`, and `evidence/claims.csv`.
+   A result that is only in the chat is not recorded.
+6. **Close.** Write the next task and the stop condition. The next session should
+   resume from `STATE.md` without reading the whole conversation.
+
+### 12.4 Evidence rules
+
+`evidence/claims.csv` is the bridge between the research record and the paper.
+Use one row per claim. Record the scope, the run IDs, the input hash, and the
+code revision. Add the analysis path, the check ID, the source locator, the
+figure or table, and the manuscript location.
+
+Claim states: `proposed`, `supported`, `rejected`, `unresolved`. Only `supported`
+claims may appear in the results or the conclusion. Every sentence in the results
+should trace back through:
+
+```text
+raw data -> analysis -> figure or table -> claim -> sentence
+```
+
+Non-negotiables:
+
+- Do not fit a parameter without asking.
+- Do not shrink an uncertainty or delete an error component.
+- Do not change a threshold, seed, normalization, or baseline without recording
+  why.
+- Do not delete a failed run.
+- Do not fabricate a citation, number, or result.
+- Do not skip a derivation step. Show it or say you do not know.
+- If a known limit fails, say so. Do not steer the derivation or add a fudge
+  factor.
+- State uncertainty plainly.
+- Do not present an unverified claim as a finding.
+
+### 12.5 Synthesis and drafting
+
+Before drafting, build a **source matrix** for the introduction and a **result
+matrix** for the results. Then write a one-page research brief: question, gap,
+approach, three to five results with numbers and uncertainty, scope, limitations,
+and the next decisive test.
+
+Outline the data before the prose: figures, tables, equations, and headings.
+Draft results from supported claims only. Write the abstract last.
+
+For English and Chinese papers, keep one claim ledger and make both abstracts
+report the same numbers, scope, and uncertainty. Define terms once per language.
+Translate the claim, not the confidence. If you have `ste-writing`, use it for
+sentence-level control.
+
+### 12.6 Review gate
+
+Review in passes: evidence, structure, paragraphs, sentences, form, and policy.
+Use the AI slop audit in §10.1. It covers fabricated citations, invented terms,
+unsupported steps, parameter tuning, dropped uncertainty, moved thresholds,
+zombie sections, inconsistent notation, overclaim, and lost voice. If the venue
+requires LaTeX or Word and the draft is Typst, port it with §9.5 before the final
+review. Report blocking, major, and minor findings. Ask an independent reader. AI
+review does not replace peer review.
+
+### 12.7 Next steps and further ideas
+
+Close every session by updating `STATE.md`. Record verified results and paths,
+unresolved questions, and failed results. Add the next task, its acceptance check,
+the stop condition, and the decisions the researcher must make.
+
+For each next step, write:
+
+- the question, the evidence needed, and the cheapest decisive test;
+- the cost, the risk, and the decision.
+
+To generate ideas, ask for adjacent methods, failed assumptions, contradictions,
+and a cheap distinguishing test. Then review each idea with:
+
+- the claim, the mechanism, and the novelty;
+- the prior art, the evidence, and the falsification;
+- the feasibility, the interest, the risk, and the verdict.
+
+Webb's test is the one to apply before writing: what is the interesting claim? A
+bad idea costs more time than it saves. Use three horizons: now (one or two weeks),
+next (one to three months), and later (speculative).
+
+### 12.8 Limits
+
+The cases are self-reported. AI can fabricate citations, terms, numbers, and
+verification. A context window is not memory. Verification, context management,
+and cost remain open problems.
+
+AI is strongest on well-defined tasks with an expert who can check the work. It
+is weakest on open-ended problems that need taste and judgment. The authors remain
+responsible for the paper, the data, the code, and the disclosure.
+
+The goal is insight, not a formula. If you cannot explain the result without the
+tool, you have not finished.
+
 ## Related skills
 
-When they are installed: `scientific-presentation` for talks and
-`scientific-poster` for posters on the same work; both follow the same
-assertion-evidence rules and share the sci-propos style.
+If you have `scientific-presentation` and `scientific-poster`, use them for talks
+and posters on the same work. Both follow the same assertion-evidence rules and
+share the sci-propos style.
+
+`docx` handles complex Word edits, tracked changes, and comments. Use it for a
+`.docx` that needs more than a text edit.
+
+`ste-writing` applies ASD-STE100 sentence limits and a checker to the same prose.
+Use it after the evidence and structure are in place, not as a substitute for them.
+If the `output-discipline` extension is loaded, `/discipline check` runs that
+checker on the last reply.
 
 ## Sources
 
-The rules are paraphrased; no text or templates of the sources are
-included.
+The text paraphrases the sources. It reproduces no text or templates from them.
 
 - M. Alley, *The Craft of Scientific Writing*, 4th ed., Springer, 2018
   (Lessons 1–10, Appendices A–D).
@@ -566,3 +859,18 @@ included.
 - G. M. Whitesides, "Whitesides' Group: Writing a Paper", *Advanced
   Materials* 16(15), 2004.
 - Nature Portfolio, editorial policy on artificial intelligence.
+
+The AI-assisted research workflow in §12 draws on these sources. Full links and
+the caveats are in [references/ai-research-workflow.md](references/ai-research-workflow.md).
+
+- A. Gupta, "Effective and cautious use of AI for research," 2026, and the
+  associated preprint on AI-assisted analytical theory.
+- M. D. Schwartz, "Vibe physics: The AI grad student," 2026.
+- M. Zimmer, N. Pelleriti, C. Roux, and S. Pokutta, "The Agentic Researcher,"
+  2026.
+- T. Tao, "On writing," and "Terence Tao on AI in mathematics (and beyond),"
+  2026. The latter is a curated summary drafted with AI and reviewed by Tao.
+- H. Cohn, "The technical debt of AI-generated mathematics," 2026, and
+  "Advice for amateur mathematicians on writing and publishing papers."
+- R. Webb, "How AI does, and does not, change the way I do math," 2026.
+- D. Koukoulopoulos, "A CERN for AI-assisted science?" 2026.
