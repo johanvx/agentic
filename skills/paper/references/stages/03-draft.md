@@ -1,6 +1,6 @@
 # Stage 03 — Storyboard outline and reverse-order manuscript draft
 
-**Read when** `paper/context/` is complete and `paper/outline.md` is missing (phase 1), or when `paper/outline.md` is approved and `paper/draft.md` is missing or partial (phase 2).
+**Read when** the author describes the work only in chat and `paper/scope.md` is missing (phase 0), when `paper/context/` is complete and `paper/outline.md` is missing (phase 1), or when `paper/outline.md` is approved and `paper/draft.md` is missing or partial (phase 2).
 
 ## Rules
 
@@ -18,6 +18,8 @@ You are a senior nuclear reactor physics technical writer. The target journal is
 
 ## Inputs
 
+- `paper/scope.md` — the confirmed claim, target journal, literature position, and model papers. Phase 0 writes it.
+- `references/intake.md` — question batches, keyword axes, scoping search, and the scope schema. Read it before phase 0.
 - `paper/context/01_facts.md`, `02_equations.tex`, `03_results.md`, `04_refs.bib`, `05_lit_matrix.md` — the only ground truth. Read all available files before drafting.
 - `references/storyboard_template.md` — paragraph-level skeleton, stub table, and crossref anchor conventions. Follow it for `paper/outline.md`.
 - `references/ane_pne_style_policy.md` — journal tone, reactor-physics and HPC precision rules, the anti-AI-slop blacklist, the prose metrics of §5, and the Elsevier 2026 statements.
@@ -47,6 +49,20 @@ python3 "$BASE/scripts/extract_gap_backlog.py" paper/draft.md \
 ```
 
 `extract_gap_backlog.py` uses the Python 3 standard library only. Rerun it in place: it preserves `[x] Done` statuses and human-written advisor notes in an existing backlog.
+
+## Phase 0 — intake and scoping
+
+Run this before any storyboard work when `paper/scope.md` is missing, or when the author describes the work only in chat. Read `references/intake.md` and follow it.
+
+1. **Ask about the current state.** Ask one open question about what is done, what exists, and what is missing. Do not list states to choose from: the common states in `references/intake.md` are examples, a description may combine them, and it may fit none. Record the answer in the author's words, then check five facts: the claim, the journal, what changed in the code, which numbers are measured rather than expected, and whether any literature is known.
+2. **Ask for the claim and the journal.** One sentence the paper must defend, and ANE or PNE. Do not answer either question for the author.
+3. **Run the literature pass when no survey exists.** Derive two to four keyword sets, confirm them with the author, run the scoping search, group the candidates, and keep the nearest works and the gap. This pass screens titles and abstracts only. The full-text 12-column matrix stays stage 01.
+4. **Pick two or three model papers.** One for structure, one as the comparison baseline, one for figures and tables. Record why each was chosen.
+5. **Write `paper/scope.md` and stop.** Present it and wait for confirmation.
+
+**Gate:** no `paper/outline.md` is written before `paper/scope.md` exists and the author confirms the claim, the journal, and the model papers. An unanswered question stays `[USER_CONFIRM]`, and the agent never answers one for the author.
+
+Phase 0 runs even when `paper/context/` is incomplete. Stage 02 fills the numbers later, and every missing number becomes a tracked stub in the outline.
 
 ## Phase 1 — bilingual paragraph storyboard
 

@@ -54,6 +54,7 @@ Copy this file to the root of each paper repository under `~/dev/<area>/`, for e
         │   ├── 03_results.md     # Full-spectrum log metrics, core-time, scaling, figure inventory
         │   ├── 04_refs.bib       # Verified BibTeX (firstauthorYear_keyword)
         │   └── 05_lit_matrix.md  # 12-column page-anchored literature comparison matrix
+        ├── scope.md              # Claim, journal, literature position, model papers
         ├── outline.md            # Bilingual (EN/ZH) paragraph-level Storyboard
         ├── draft.md              # Single Source of Truth (SSOT) English manuscript
         ├── gap_backlog.md        # Machine-synced EXP_TODO / FIG_TBD / TAB_TBD / LIT_TODO tracker
@@ -111,7 +112,7 @@ Copy this file to the root of each paper repository under `~/dev/<area>/`, for e
 | :--- | :--- | :--- | :--- |
 | **1. Literature** | stage 01 | `Init` or `Append` (protect `[VERIFIED]` rows; page-anchored quotes) | `context/04_refs.bib`, `05_lit_matrix.md`, `lit/verify_queue.md` |
 | **2. Ground Truth** | stage 02 | `Init` or `Sync` (parse `logs/` & `results/` + read solver repos; tag `[derived]` core-time) | `context/01_facts.md`, `02_equations.tex`, `03_results.md` |
-| **3. Outline & v1** | stage 03 | **Mandatory Human Gate** after bilingual `outline.md`; reverse-order 4-stage `draft.md` | `outline.md`, `draft.md`, `gap_backlog.md` |
+| **3. Outline & v1** | stage 03 | **Mandatory Human Gate** after bilingual `outline.md`; reverse-order 4-stage `draft.md` | `scope.md`, `outline.md`, `draft.md`, `gap_backlog.md` |
 | **4. Blind Audit** | stage 04 | **MUST run in a fresh context**; `draft` mode vs. `submission` Zero-TBD gate | `review/audit_report.md`, `review/_preflight.md` |
 | **5. Revision** | stage 05 | Minimal-diff only: `--backfill`, `--pass 1`, `--pass 2`, `--pass 3` + 6-surface Ripple Sync | Patched `draft.md`, `review/changelog_vN.md`, `submission/*` |
 | **6. Build & Sync** | stage 06 | Native OMML DOCX (`--line-numbers` toggle), `elsarticle` `.tex`, Word comment extraction | `build/*.docx`, `build/*.tex`, `review/comments.md` |

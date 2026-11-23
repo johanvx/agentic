@@ -16,6 +16,10 @@ Pi loads it through the local package declared in `~/.pi/agent/settings.json`. E
 
 A paper repository sits at `~/dev/<area>/<project>/`, for example `~/dev/academic/paper-control-rod-movement/`. Copy `references/manuscript-contract.md` to its `AGENTS.md`, and the two files in `templates/paper-repo/` to `README.md` and `.gitignore`.
 
+## Before the outline
+
+The outline has a gate of its own. When the author describes the work only in chat and `paper/scope.md` is missing, stage 03 runs `references/intake.md` first: it asks what the author already has, fixes the one-sentence claim and the target journal, runs a short search when no survey exists, and picks two or three model papers. Stage 03 writes `paper/scope.md` and stops for confirmation. No outline is written until then, and a later change to the claim, the journal, or the comparison set reopens the gate.
+
 ## Map
 
 | Path | Purpose |
@@ -27,6 +31,7 @@ A paper repository sits at `~/dev/<area>/<project>/`, for example `~/dev/academi
 | `references/stages/04-audit.md` | Adversarial Reviewer #2 audit, read-only |
 | `references/stages/05-revise.md` | Minimal-diff revision, backfill, ripple sync, submission pack |
 | `references/stages/06-docx.md` | DOCX build, `elsarticle` export, advisor comment extraction |
+| `references/intake.md` | Pre-outline interview: starting state, question batches, keywords, model papers, `paper/scope.md` schema |
 | `references/manuscript-contract.md` | The per-repository contract, copied to `AGENTS.md` |
 | `references/lit_matrix_schema.md` | 12-column literature matrix and queue templates |
 | `references/context_templates.md` | `01_facts.md`, `02_equations.tex`, `03_results.md` sections |

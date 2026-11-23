@@ -23,6 +23,7 @@ Read `references/lit_matrix_schema.md` before generating or updating any matrix 
 - `paper/context/05_lit_matrix.md` — the 12-column comparison matrix. Absent or thin when `Init` starts.
 - `paper/lit/verify_queue.md` — the Tier 1 and Tier 2 human verification queue.
 - `paper/gap_backlog.md` — source of the `[LIT_TODO: L#]` IDs that trigger `Append`.
+- `paper/scope.md` and `paper/lit/candidates.*` — the claim, keyword sets, and shortlist that stage 03 phase 0 produced, when it ran. Start from them instead of a cold search.
 - Uploaded `.bib` files and uploaded or local PDFs supplied in the session.
 - Repository layout and freeze rules: `references/manuscript-contract.md` §2.2 and §3.
 

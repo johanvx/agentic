@@ -38,6 +38,7 @@ This stage is read-only. It writes exactly two files: `paper/review/_preflight.m
 | `paper/context/04_refs.bib` | read | Citekey existence. |
 | `paper/context/05_lit_matrix.md` | read | `[VERIFIED]`, `[UNVERIFIED]`, `[ABSTRACT_ONLY]` row status. |
 | `paper/gap_backlog.md` | read | Stub inventory; decides the default mode. |
+| `paper/scope.md` | read | The confirmed claim, journal, and model papers; the audit checks the draft defends that claim. |
 | `paper/review/_preflight.md` | write | Mechanical scanner output. |
 | `paper/review/audit_report.md` | write | Final report. |
 | `references/reactor_vv_checklist.md` | read | Modules 1–6; read before auditing. |

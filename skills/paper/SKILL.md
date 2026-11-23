@@ -16,6 +16,7 @@ Read the paper repository before acting. The stage follows from the files that e
 
 | Evidence in the repository | Stage |
 | :--- | :--- |
+| The author describes the work only in chat, and `paper/scope.md` is missing | 03 drafting, phase 0 intake, then 01 for the corpus |
 | `paper/lit/pdfs/` holds PDFs, and `paper/context/05_lit_matrix.md` is thin or missing | 01 literature |
 | `paper/context/01_facts.md` is missing, or `logs/` and `results/` hold new inputs | 02 ground truth |
 | `paper/context/` is complete, and `paper/outline.md` is missing | 03 drafting, phase 1 storyboard |
@@ -46,7 +47,7 @@ The full contract, including the repository layout, the Elsevier invariants, and
 | :--- | :--- | :--- | :--- | :--- |
 | 01 literature | `references/stages/01-lit.md` | `Init`, `Append` | `context/04_refs.bib`, `context/05_lit_matrix.md`, `lit/verify_queue.md` | a human flips `[UNVERIFIED]` to `[VERIFIED]` |
 | 02 ground truth | `references/stages/02-context.md` | `Init`, `Sync` | `context/01_facts.md`, `02_equations.tex`, `03_results.md` | every number has a source path |
-| 03 drafting | `references/stages/03-draft.md` | phase 1, phase 2 | `outline.md`, `draft.md`, `gap_backlog.md` | human approval after the outline, then four sub-stages |
+| 03 drafting | `references/stages/03-draft.md` | phase 0 intake, phase 1, phase 2 | `scope.md`, `outline.md`, `draft.md`, `gap_backlog.md` | scope confirmed, then human approval after the outline, then four sub-stages |
 | 04 audit | `references/stages/04-audit.md` | `draft`, `submission` | `review/_preflight.md`, `review/audit_report.md` | read-only, findings only |
 | 05 revision | `references/stages/05-revise.md` | `--backfill`, `--pass 1`, `2`, `3` | patched `draft.md`, `review/changelog_vN.md`, `submission/*` | `git diff` reviewed before commit |
 | 06 build | `references/stages/06-docx.md` | docx, elsarticle, comments | `build/*.docx`, `build/*.tex`, `review/comments.md` | a Zero-TBD audit before the submission build |
