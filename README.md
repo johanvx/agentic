@@ -29,22 +29,10 @@ or start Pi with `--no-discipline` to turn it off for the run.
 
 ## Prompt templates
 
-Reusable slash prompts for the `scientific-writing` skill. Run `/reload` after adding or editing one.
-
-| Command | What it does |
-| --- | --- |
-| `/paper-project` | Start or merge a paper project record. |
-| `/paper-resume` | Resume from the research record. |
-| `/paper-checks` | Freeze checks and one task card before a run. |
-| `/paper-synthesize` | Build source and result matrices, a brief, and an outline. |
-| `/paper-draft` | Draft a section from supported claims. |
-| `/paper-review` | Review a draft against the evidence ledger. |
-| `/paper-finalize` | Port an approved draft into the venue's LaTeX or Word template. |
-| `/paper-next` | Close a session and plan the next test or idea. |
-| `/paper-bilingual` | Check an English and Chinese abstract pair. |
-| `/paper-report` | Build a lab, design, or memo report. |
-
-Typst is for drafting. LaTeX and Word are the submission formats unless the venue accepts Typst. The templates are in `prompts/`. They load the `scientific-writing` skill and its references. Pass a path or topic after the command, for example `/paper-project "tail latency paper"`, `/paper-review draft.tex "evidence and scope"` for LaTeX, `/paper-review draft.docx "evidence and scope"` for Word, or `/paper-finalize draft.typ path/to/journal-template` for a Typst draft.
+`prompts/` is empty. The ten `/paper-*` templates that lived here belong to an
+earlier research-workflow experiment. The `paper` skill now owns that chain: it
+detects the stage from the repository, and `/skill:paper` takes a request as an
+argument.
 
 ## Skills
 
@@ -63,12 +51,14 @@ name and the `SKILL.md` frontmatter `name` must match.
 | --- | --- |
 | [commit-writing](skills/commit-writing/SKILL.md) | Draft or review Conventional Commit messages; commit only on explicit request. |
 | [docx](skills/docx/SKILL.md) | Read, create, or edit Word documents. |
+| [file-system](skills/file-system/SKILL.md) | Apply the four-zone file system to projects, records, names, and backups. |
+| [paper](skills/paper/SKILL.md) | Run six gated stages for an ANE/PNE reactor physics manuscript, from literature matrix to DOCX and `elsarticle` build. |
 | [pdf](skills/pdf/SKILL.md) | Inspect, create, or modify PDFs, forms, and scans. |
 | [pptx](skills/pptx/SKILL.md) | Read, author, or edit PowerPoint decks. |
 | [pr-writing](skills/pr-writing/SKILL.md) | Draft PR/MR descriptions without publishing a PR. |
 | [scientific-poster](skills/scientific-poster/SKILL.md) | Plan, build, and review assertion-evidence posters in Typst or PowerPoint. |
 | [scientific-presentation](skills/scientific-presentation/SKILL.md) | Plan, build, and review assertion-evidence talks in Typst, PowerPoint, or Beamer. |
-| [scientific-writing](skills/scientific-writing/SKILL.md) | Draft, revise, and proofread scientific and engineering documents in Alley's style; includes an AI-assisted research workflow for project layout, evidence tracking, review, and next steps. |
+| [scientific-writing](skills/scientific-writing/SKILL.md) | Draft, revise, and proofread scientific and engineering documents in Alley's style, with grammar, format, and proofreading guidance. A journal manuscript goes through the `paper` skill. |
 | [skill-development](skills/skill-development/SKILL.md) | Create or review Pi skills. |
 | [ste-writing](skills/ste-writing/SKILL.md) | Apply ASD-STE100 Issue 9 to English or Chinese technical and academic prose, with language-porting guidance. |
 | [tmux](skills/tmux/SKILL.md) | Work with tmux panes, including authenticated SSH shells. |
