@@ -1,6 +1,6 @@
 ---
 name: scientific-writing
-description: Draft, revise and proofread scientific and engineering documents in Michael Alley's style (precise, clear, connected sentences; informative summaries; organization readers expect) - emails, letters, memo and design reports, laboratory reports, research papers - in English, French and Chinese, with LaTeX or Word for submission and Typst (sci-propos-writing) for drafting. Use also for AI-assisted paper projects (project layout, evidence ledger, synthesis, review, next steps), grammar, punctuation and usage questions, AI-use statements, and reviews of a draft returned in its own file format.
+description: Draft, revise and proofread scientific and engineering documents in Michael Alley's style (precise, clear, connected sentences; informative summaries; organization readers expect) - emails, letters, memo and design reports, laboratory reports, research papers - in English, French and Chinese, with LaTeX or Word for submission and Typst (sci-propos-writing) for drafting. Use also for grammar, punctuation and usage questions, AI-use statements, and reviews of a draft returned in its own file format. For a reactor physics journal manuscript with code, data and builds, use the `paper` skill instead.
 compatibility: LaTeX; Word templates and python-docx (via uv) for .docx; Typst 0.15 with the sci-propos-writing package for drafting and preview; poppler (pdftoppm) and LibreOffice to render and check pages; Python (uv) for analysis scripts. Emails need nothing.
 ---
 
@@ -20,7 +20,7 @@ form, and on organization.
 | Email, short message | In the conversation, plain text ready to paste (§6.1) |
 | Letter, memo, internal report | LaTeX (§9.1), Word (§9.2), or Typst (§9.3) |
 | Journal or conference paper | LaTeX with the venue class (§9.1) or Word with the venue template (§9.2). Typst is for drafting only (§9.5). |
-| A paper or report with code, data and figures over several sessions | The AI-assisted research workflow (§12), with templates in [assets/research-project/](assets/research-project/README.md) |
+| A paper or report with code, data and figures over several sessions | The `paper` skill for a journal manuscript; §12 for a smaller record |
 | A review of someone's draft | In the draft's own format: Word comments, a marked Typst or LaTeX file, suggestions in Google Docs (§10) |
 
 ## 1. Find the tools first
@@ -62,9 +62,9 @@ Settle these first; ask only for what the request and files don't say.
   persuasion does the reader expect?
 - **Occasion:** length, formality, format, deadline, politics. A course or
   journal format wins over this skill's defaults.
-- **Language:** English, French, Simplified or Traditional Chinese. The journal-paper
-  workflow (§12) covers English and Chinese. The conventions of §6–§8 change with
-  the language.
+- **Language:** English, French, Simplified or Traditional Chinese. The paper
+  workflow (`paper` skill) covers English and Chinese. The conventions of §6–§8
+  change with the language.
 - **AI policy:** ask whether the course, employer or journal has one, and
   follow it (§3).
 - **Placeholders:** never invent names, numbers, sources or results. Mark
@@ -108,7 +108,7 @@ AI helps least where you are most practiced. It helps most in the middle band,
 where you have enough competence to check the work but little practice at the
 task. The acceptable failure rate depends on the task. A literature scout that you
 will verify can fail often. A number in the abstract cannot. For a multi-session
-paper project, use §12.
+paper project, use the `paper` skill.
 
 ## 4. How this skill writes (and checks its own text)
 
@@ -358,8 +358,8 @@ appendix. Use standard notation unless a new symbol earns its place. Gupta's
 experience: bad notation can spoil a good result.
 
 For a project that runs over several sessions and rests on code or data, use the
-research workflow in §12. It adds a project record, an evidence ledger, and
-verification gates to the outline-of-data method.
+`paper` skill for a journal manuscript, and §12 for a smaller record. Both add a
+claim ledger and verification gates to the outline-of-data method.
 
 ### 6.6 Instructions and proposals
 
@@ -600,8 +600,9 @@ returned with twelve such comments.
 
 AI-assisted drafts fail in characteristic ways. Check these before a style pass:
 
-- **Trace every number and claim** to `evidence/claims.csv` and the check that
-  supports it. A number without a path is a defect.
+- **Trace every number and claim** to the project's ground truth and the check
+  that supports it: `paper/context/` under the `paper` skill, or the claim ledger
+  of §12. A number without a path is a defect.
 - **Open every citation.** Confirm title, authors, year, venue, and DOI.
 - **Look for parameter tuning.** A parameter changed to make a plot match is not
   a result.
@@ -616,8 +617,8 @@ AI-assisted drafts fail in characteristic ways. Check these before a style pass:
   be fabricated. Ask for the record.
 - **Check the uncertainty budget.** A dropped band or error component is a
   blocking defect.
-- **Compare thresholds, seeds, normalization, and baselines** with `CHECKS.md`
-  and `RESEARCH.md`.
+- **Compare thresholds, seeds, normalization, and baselines** with the check
+  record and the question statement named in §12.
 - **Find zombie sections**, repeated paragraphs, and notation that drifted.
 - **Compare the abstract, results, and conclusion.** They must report the same
   numbers and scope.
@@ -631,12 +632,13 @@ check: equations, figures, references, page limits, and anonymization (§9.5).
 
 The full failure table is in
 [references/ai-research-workflow.md](references/ai-research-workflow.md) §10. The
-red-team prompts are in §11 and §13.
+red-team prompts are in its §11 and §13.
 
 ## 11. Workflow and checks
 
-For a paper with code, data, and multiple sessions, run the research loop in §12
-before the document workflow below.
+For a paper with code, data, and multiple sessions, use the `paper` skill, which
+owns the repository layout, the ground truth, and the gates, before the document
+workflow below.
 
 1. Settle audience, purpose and occasion (§2), and the format.
 2. Outline before prose for anything longer than a page; for papers, an
@@ -662,172 +664,41 @@ before the document workflow below.
      journal's own;
    - an AI-use statement where one is expected.
 
-## 12. AI-assisted research projects
+## 12. Projects that run over several sessions
 
-Use this section for a paper or report that runs over days or weeks and rests on
-code, data, figures, and claims. For an email, a letter, or a one-page memo, skip
-it. The full workflow, evidence formats, review audit, prompts, and sources are in
-[references/ai-research-workflow.md](references/ai-research-workflow.md). Copy the
-templates from [assets/research-project/](assets/research-project/README.md). A
-worked paper project is in [references/worked-examples.md](references/worked-examples.md).
-Pi prompt templates wrap the main steps: `/paper-project`, `/paper-resume`,
-`/paper-checks`, `/paper-synthesize`, `/paper-draft`, `/paper-review`,
-`/paper-finalize`, `/paper-next`, `/paper-bilingual`, and `/paper-report`.
+A journal manuscript with code, data, and figures belongs to the `paper` skill.
+That skill owns the repository layout, the ground truth in `paper/context/`, the
+stub vocabulary, and the gates. Load it instead of rebuilding that structure
+here. The same holds for an ANE/PNE submission, a reviewer audit, and a Word or
+`elsarticle` build.
 
-### 12.1 What the documented cases show
+For a report, a lab notebook, or a research note that has no manuscript
+pipeline, keep the applicable rules of §3 and add three small records:
 
-The three documented projects share a pattern: small tasks, a persistent record,
-checks fixed in advance, independent verification, and a human who owns the
-decisions.
+1. **A question and a check.** Write the question, the acceptance check, and
+   the stop condition before the run.
+2. **A claim ledger.** One row per claim: scope, source path, check, and status
+   (`proposed`, `supported`, `rejected`, `unresolved`). Only a `supported` claim
+   reaches the results or the conclusion.
+3. **A correction log.** Record every error, its cause, the affected outputs,
+   and whether they were recomputed.
 
-The failures are as instructive as the pattern. Gupta's AI output was often
-unreadable. In the electrophoresis case, the model defended a wrong coefficient,
-proposed a 0.8 fudge factor, and produced two sign errors that cancelled. Schwartz's
-AI skipped tasks, tuned parameters to match plots, and dropped an uncertainty
-component. Three models agreed and still missed terms.
+Do not fit a parameter without asking. Do not shrink an uncertainty or drop an
+error component. Do not delete a failed run. Do not present an unverified claim
+as a finding. If a known limit fails, say so.
 
-The Agentic Researcher team found that a report and a TODO list matter as much as
-the model.
-
-Tao adds the test: use AI only where you can red-team the output. Cohn warns that
-AI can produce plausible slop. Webb reminds us that understanding and interest are
-the contribution. These are case studies and expert advice, not controlled trials.
-Treat the speed-ups as author-reported.
-
-### 12.2 The project record
-
-```text
-project/
-  RESEARCH.md          question, hypotheses, scope, non-negotiables, success criteria
-  TASKS.md             task cards: ID, dependency, allowed paths, check, status
-  CHECKS.md            pre-registered checks, thresholds, rationale, evidence
-  STATE.md             verified results, open questions, next task, stop conditions
-  CORRECTIONS.md       errors, cause, affected outputs, recomputation status
-  SUBMISSION.md        venue, template, format, limits, statements, final checks
-  sources/             literature index and permitted copies
-  data/                raw inputs, read-only, with checksums
-  src/                 analysis and simulation code
-  runs/<run-id>/       config, command, environment, logs, raw output
-  analysis/            scripts from raw data to statistics and figures
-  evidence/claims.csv  claim-to-evidence ledger
-  manuscript/          draft sources, bibliography, figures
-  submission/          venue template, final LaTeX or Word files, checklist
-```
-
-Map the existing project first. Do not move old files to fit the template. A small
-project can keep only `RESEARCH.md`, `STATE.md`, and `evidence/claims.csv`. For a
-theoretical or review paper, keep `sources/`, `evidence/claims.csv`, `STATE.md`,
-and `manuscript/`. Skip `data/`, `runs/`, and `analysis/`. Add `SUBMISSION.md`
-and `submission/` when the venue format and template are known.
-
-### 12.3 The session loop
-
-1. **Startup.** Read `RESEARCH.md`, `STATE.md`, `TASKS.md`, and `CHECKS.md`. Read
-   the recent runs and `CORRECTIONS.md`. Summarize the best verified result, the
-   last experiment, and the next task. Do not read every old transcript.
-2. **Plan.** Choose one task card. Restate the question, the one variable, the
-   acceptance check, the budget, and the stop condition.
-3. **Execute.** Make the smallest change that answers the question. Record the
-   command, environment, seed, input checksum, code revision, and any uncommitted
-   patch.
-4. **Verify.** Run the pre-registered check. Add a negative control or a limit
-   when possible. Grade the claim `verified`, `partially verified`, or
-   `unverified`.
-5. **Record.** Update `STATE.md`, `CORRECTIONS.md`, and `evidence/claims.csv`.
-   A result that is only in the chat is not recorded.
-6. **Close.** Write the next task and the stop condition. The next session should
-   resume from `STATE.md` without reading the whole conversation.
-
-### 12.4 Evidence rules
-
-`evidence/claims.csv` is the bridge between the research record and the paper.
-Use one row per claim. Record the scope, the run IDs, the input hash, and the
-code revision. Add the analysis path, the check ID, the source locator, the
-figure or table, and the manuscript location.
-
-Claim states: `proposed`, `supported`, `rejected`, `unresolved`. Only `supported`
-claims may appear in the results or the conclusion. Every sentence in the results
-should trace back through:
-
-```text
-raw data -> analysis -> figure or table -> claim -> sentence
-```
-
-Non-negotiables:
-
-- Do not fit a parameter without asking.
-- Do not shrink an uncertainty or delete an error component.
-- Do not change a threshold, seed, normalization, or baseline without recording
-  why.
-- Do not delete a failed run.
-- Do not fabricate a citation, number, or result.
-- Do not skip a derivation step. Show it or say you do not know.
-- If a known limit fails, say so. Do not steer the derivation or add a fudge
-  factor.
-- State uncertainty plainly.
-- Do not present an unverified claim as a finding.
-
-### 12.5 Synthesis and drafting
-
-Before drafting, build a **source matrix** for the introduction and a **result
-matrix** for the results. Then write a one-page research brief: question, gap,
-approach, three to five results with numbers and uncertainty, scope, limitations,
-and the next decisive test.
-
-Outline the data before the prose: figures, tables, equations, and headings.
-Draft results from supported claims only. Write the abstract last.
-
-For English and Chinese papers, keep one claim ledger and make both abstracts
-report the same numbers, scope, and uncertainty. Define terms once per language.
-Translate the claim, not the confidence. If you have `ste-writing`, use it for
-sentence-level control.
-
-### 12.6 Review gate
-
-Review in passes: evidence, structure, paragraphs, sentences, form, and policy.
-Use the AI slop audit in §10.1. It covers fabricated citations, invented terms,
-unsupported steps, parameter tuning, dropped uncertainty, moved thresholds,
-zombie sections, inconsistent notation, overclaim, and lost voice. If the venue
-requires LaTeX or Word and the draft is Typst, port it with §9.5 before the final
-review. Report blocking, major, and minor findings. Ask an independent reader. AI
-review does not replace peer review.
-
-### 12.7 Next steps and further ideas
-
-Close every session by updating `STATE.md`. Record verified results and paths,
-unresolved questions, and failed results. Add the next task, its acceptance check,
-the stop condition, and the decisions the researcher must make.
-
-For each next step, write:
-
-- the question, the evidence needed, and the cheapest decisive test;
-- the cost, the risk, and the decision.
-
-To generate ideas, ask for adjacent methods, failed assumptions, contradictions,
-and a cheap distinguishing test. Then review each idea with:
-
-- the claim, the mechanism, and the novelty;
-- the prior art, the evidence, and the falsification;
-- the feasibility, the interest, the risk, and the verdict.
-
-Webb's test is the one to apply before writing: what is the interesting claim? A
-bad idea costs more time than it saves. Use three horizons: now (one or two weeks),
-next (one to three months), and later (speculative).
-
-### 12.8 Limits
-
-The cases are self-reported. AI can fabricate citations, terms, numbers, and
-verification. A context window is not memory. Verification, context management,
-and cost remain open problems.
-
-AI is strongest on well-defined tasks with an expert who can check the work. It
-is weakest on open-ended problems that need taste and judgment. The authors remain
-responsible for the paper, the data, the code, and the disclosure.
-
-The goal is insight, not a formula. If you cannot explain the result without the
-tool, you have not finished.
+For the next step, ask for the interesting claim, the cheapest decisive test,
+and the cost. The case studies behind these rules, and the full failure table
+that §10.1 applies, are in
+[references/ai-research-workflow.md](references/ai-research-workflow.md).
 
 ## Related skills
+
+`paper` runs the gated pipeline for an ANE/PNE reactor physics manuscript:
+literature matrix, ground truth from solver logs, bilingual storyboard, audit,
+three-pass revision, and DOCX or `elsarticle` build. Use it when the document is
+a journal manuscript with code and data behind it. This skill still supplies the
+style, grammar, and format rules that the manuscript has to pass.
 
 If you have `scientific-presentation` and `scientific-poster`, use them for talks
 and posters on the same work. Both follow the same assertion-evidence rules and
@@ -860,8 +731,8 @@ The text paraphrases the sources. It reproduces no text or templates from them.
   Materials* 16(15), 2004.
 - Nature Portfolio, editorial policy on artificial intelligence.
 
-The AI-assisted research workflow in §12 draws on these sources. Full links and
-the caveats are in [references/ai-research-workflow.md](references/ai-research-workflow.md).
+The case studies and the failure table in §12 draw on these sources. Full links
+and the caveats are in [references/ai-research-workflow.md](references/ai-research-workflow.md).
 
 - A. Gupta, "Effective and cautious use of AI for research," 2026, and the
   associated preprint on AI-assisted analytical theory.
