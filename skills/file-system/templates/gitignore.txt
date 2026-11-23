@@ -1,0 +1,39 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+*.swp
+*.swo
+.~lock.*#
+~$*
+
+# Scratch and generated
+scratch/
+output/
+.worktrees/
+
+# Local data
+data/*
+!data/README.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.rumdl_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+
+# Rust
+target/
+
+# Typst
+# Keep compiled PDFs out of the repository; final PDFs go to ~/files.
+*.pdf
+!assets/**/*.pdf
