@@ -23,21 +23,21 @@ A paper repository sits at `~/dev/<area>/<project>/`, for example `~/dev/academi
 | `SKILL.md` | Stage detection, shared rules, script paths, session mechanics |
 | `references/stages/01-lit.md` | Literature survey, page-anchored matrix, verification queue |
 | `references/stages/02-context.md` | Repository-as-context ground truth from logs and solver source |
-| `references/stages/03-draft.md` | Bilingual storyboard, human gate, reverse-order draft |
+| `references/stages/03-draft.md` | Draft-shaped bilingual storyboard, human gate, reverse-order draft |
 | `references/stages/04-audit.md` | Adversarial Reviewer #2 audit, read-only |
 | `references/stages/05-revise.md` | Minimal-diff revision, backfill, ripple sync, submission pack |
 | `references/stages/06-docx.md` | DOCX build, `elsarticle` export, advisor comment extraction |
 | `references/manuscript-contract.md` | The per-repository contract, copied to `AGENTS.md` |
 | `references/lit_matrix_schema.md` | 12-column literature matrix and queue templates |
 | `references/context_templates.md` | `01_facts.md`, `02_equations.tex`, `03_results.md` sections |
-| `references/storyboard_template.md` | Paragraph-level bilingual outline template |
+| `references/storyboard_template.md` | Draft-shaped bilingual outline template and skeleton |
 | `references/ane_pne_style_policy.md` | Banned phrases, metric wording, prose metrics, Elsevier 2026 statements |
 | `references/reactor_vv_checklist.md` | Claim-triggered V&V modules for the audit |
 | `references/revision_protocols.md` | Pass freeze boundaries and changelog template |
 | `references/submission_pack_templates.md` | Highlights, cover letter, statements, checklist |
 | `references/docx_workflow_notes.md` | CSL, crossref prefixes, `elsarticle` details |
 | `templates/paper-repo/` | Project `README.md` and `.gitignore` for a new paper repository |
-| `scripts/` | Nine scripts, Python 3 standard library except `build_docx.sh` |
+| `scripts/` | Ten scripts, Python 3 standard library except `build_docx.sh` |
 
 ## Scripts
 
@@ -49,6 +49,7 @@ A paper repository sits at `~/dev/<area>/<project>/`, for example `~/dev/academi
 | `extract_gap_backlog.py` | Stage 03 | Stub IDs to `paper/gap_backlog.md` |
 | `preflight_check.py` | Stage 04 | Mechanical scanner for the audit |
 | `extract_inline_directives.py` | Stage 05 | Author `<!-- AI: ... -->` directives |
+| `storyboard_to_docx.py` | Stage 03, 06 | Outline to draft-shaped DOCX with literal references |
 | `build_docx.sh` | Stage 06 | DOCX, line numbers, `elsarticle` export |
 | `extract_comments.py` | Stage 06 | Word comments and tracked changes |
 | `make_ane_template.py` | Stage 06 | ANE reference template, three-line tables, line numbers |

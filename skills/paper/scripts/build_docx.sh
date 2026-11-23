@@ -18,6 +18,7 @@ ASSETS_DIR="${SKILL_DIR}/assets"
 
 LINE_NUMBERS="false"
 ELSARTICLE="false"
+LITERAL_REFS="false"
 BIB_FILE="paper/context/04_refs.bib"
 CSL_FILE="${ASSETS_DIR}/elsevier-with-titles.csl"
 TEMPLATE_DOCX="${ASSETS_DIR}/ane_style_template.docx"
@@ -33,6 +34,8 @@ Options:
   --bib <path>         Path to BibTeX file (default: paper/context/04_refs.bib).
   --csl <path>         Path to CSL file (default: <skill_dir>/assets/elsevier-with-titles.csl).
   --template <path>    Path to reference DOCX template.
+  --literal-refs       Keep [@key], @fig:, @tbl:, @eq:, @sec: as literal text and skip
+                       citeproc. Required for outline builds, whose targets do not exist.
   -h, --help           Show this help message.
 EOF
 }
@@ -66,6 +69,10 @@ while [[ $# -gt 0 ]]; do
     --template)
       TEMPLATE_DOCX="$2"
       shift 2
+      ;;
+    --literal-refs)
+      LITERAL_REFS="true"
+      shift
       ;;
     -h|--help)
       usage
@@ -108,10 +115,18 @@ if [[ "${OUTPUT_FILE}" == *.tex ]]; then
   ELSARTICLE="true"
 fi
 
-# Build common Pandoc arguments
+# Build common Pandoc arguments. `raw_attribute` lets a script pass pre-coloured
+# runs, which is how an outline keeps its red and blue marks without a character
+# style. `-citations` keeps [@key] literal, so an outline never resolves a key
+# against a bibliography it does not yet cite.
+FROM_EXTS="markdown+tex_math_dollars+yaml_metadata_block+pipe_tables+table_captions+grid_tables+fenced_divs+raw_attribute"
+if [[ "${LITERAL_REFS}" == "true" ]]; then
+  FROM_EXTS+="-citations"
+fi
+
 PANDOC_ARGS=(
   "${INPUT_MD}"
-  "--from=markdown+tex_math_dollars+yaml_metadata_block+pipe_tables+table_captions+grid_tables+fenced_divs"
+  "--from=${FROM_EXTS}"
   "--resource-path=.:paper:results:paper/figures:$(dirname "${INPUT_MD}")"
 )
 
@@ -191,7 +206,9 @@ DOCX_ARGS=(
   "-o" "${OUTPUT_FILE}"
 )
 
-if [[ -f "${BIB_FILE}" ]]; then
+if [[ "${LITERAL_REFS}" == "true" ]]; then
+  echo "[INFO] Literal references: citations stay as written and citeproc is skipped." >&2
+elif [[ -f "${BIB_FILE}" ]]; then
   DOCX_ARGS+=("--citeproc" "--bibliography=${BIB_FILE}")
   if [[ -f "${CSL_FILE}" ]]; then
     DOCX_ARGS+=("--csl=${CSL_FILE}")

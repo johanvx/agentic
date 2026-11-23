@@ -51,18 +51,10 @@ python3 "$BASE/scripts/extract_gap_backlog.py" paper/draft.md \
 ## Phase 1 — bilingual paragraph storyboard
 
 1. **Audit context readiness.** Check which files in `paper/context/` exist. Flag any `[UNVERIFIED]` rows in `05_lit_matrix.md` and any `[USER_CONFIRM]` items in `01_facts.md`.
-2. **Build the bilingual storyboard.** Following `references/storyboard_template.md`, structure the entire paper down to the **individual paragraph level**. Every paragraph entry MUST contain:
-   - `P# [EN]:` One sharp English topic sentence, which becomes the backbone of the final paragraph.
-   - `P# [ZH]:` One exact 1-to-1 Chinese translation of that topic sentence, for rapid advisor logic review.
-   - **Supporting bullets (`要点`):** concrete evidence, physics/HPC mechanism, and bound asset anchors (`@eq:...`, `@fig:...`, `@tbl:...`, `[@citekey]`).
-   - **Placeholders (`占位`):** standardized ID stubs for any pending simulation, plot, or comparison (`[EXP_TODO: E# | ...]`, `[FIG_TBD: F# | ...]`, `[LIT_TODO: L# | ...]`).
-3. **Sync the backlog.** Write `paper/outline.md`, then run the phase-1 backlog sync from Execution in Pi. `paper/gap_backlog.md` lists every stub ID, affected sections, execution spec, and target context file.
-4. **Stop at the human gate.** Do not start `paper/draft.md`.
-
-Entry shape, adapted from the template:
-
-- **P3 [EN]:** To address this gap, this work presents [Core Method / Optimization in CORE-MOC or OpenMC–CORE-MOC], achieving [Key Capability] on pure CPU architectures without GPU acceleration.
-- **P3 [ZH]:** 为弥补上述不足，本文提出了[核心方法/优化]，在纯 CPU 架构上实现了[核心能力]。
+2. **Write the storyboard in the draft layout.** Follow `references/storyboard_template.md` exactly. The first H1 is the final paper title, then Abstract, Keywords, Highlights, the numbered sections, the back matter, and References. Each paragraph is one to three English sentences, with its Chinese translation on the next line and no label of any kind. Anchor lines, Highlights, and References follow the template.
+3. **Place pending work.** Put a tag on its own line when a whole paragraph or asset is missing, and keep a tag inside the sentence when only one number is missing. Use the IDs `E#`, `F#`, `T#`, `L#`, `[DATA_TBD]`, and `[CITE_NEEDED]`.
+4. **Sync the backlog.** Write `paper/outline.md`, then run the phase-1 backlog sync from Execution in Pi. `paper/gap_backlog.md` lists every stub ID, affected sections, execution spec, and target context file.
+5. **Stop at the human gate.** Do not start `paper/draft.md`.
 
 ## Human gate
 
@@ -111,6 +103,10 @@ Before ending phase 2, verify:
 - Every numeric value in the Abstract, Results, and Conclusions matches `paper/context/03_results.md` verbatim.
 - Every pending experiment, figure, or comparison uses a valid ID present in `paper/gap_backlog.md`.
 - Zero banned AI cliché words appear in the English prose.
+- The outline has no nested list and no `[EN]`, `[ZH]`, `要点`, `占位`, or `P1` label.
+- Highlights holds 3 to 5 English bullets, each at most 85 characters including spaces.
+- Every `@eq:`, `@fig:`, and `@tbl:` anchor has its Chinese explanation line below the paragraph.
+- Every citation sits in the References section, one citekey per line with a Chinese use line.
 - The prose metrics from `references/ane_pne_style_policy.md` §5 are reported: mean sentence length under 20 words, no sentence over 35 words, and subject-first openers at about half or fewer.
 
 ## Next stage

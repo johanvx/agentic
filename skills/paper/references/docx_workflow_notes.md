@@ -7,6 +7,31 @@ Both *Annals of Nuclear Energy (ANE)* and *Progress in Nuclear Energy (PNE)* acc
 - **Tables:** Academic **three-line tables (三线表)** — 1.5 pt top/bottom rules, 0.75 pt rule beneath header row, zero vertical lines, zero horizontal gridlines between data rows.
 - **Equations:** Pandoc converts LaTeX `$...$` and `$$...$$` natively into editable Word **OMML** equation objects (never raster images).
 
+## 1.1 Outline Build (`storyboard_to_docx.py`)
+
+`paper/outline.md` renders through `storyboard_to_docx.py`, not through a direct
+`build_docx.sh` call. The script normalises the outline, then builds with
+`--literal-refs`, so every `[@key]` and every `@fig:` stays as written.
+
+- **Title.** The first unnumbered H1 becomes the YAML title, so the DOCX gets one
+  Title paragraph and no subtitle. A title that still says plan, draft, outline,
+  storyboard, 待定, 草稿, or 提纲 stops the build instead of reaching the advisor.
+- **Paragraphs.** Each English line and each Chinese line is its own body
+  paragraph, with BodyText or FirstParagraph style. The reference template gives
+  both the same line spacing, paragraph spacing, and indentation. Blockquotes
+  (`>`) are flattened, and section rules (`---`, `***`) are dropped, so no
+  `w:pBdr` border reaches the file.
+- **Lists.** Markers are flattened to level 0, so every item carries
+  `w:numPr` with `w:ilvl` 0 and no nested numbering appears.
+- **Colour.** Each mark is a raw openxml run, never a Word character style, so
+  pandoc cannot emit a duplicate `styleId`. Stub tags are `C00000` bold,
+  citations and `@fig:`, `@tbl:`, `@eq:`, `@sec:` anchors are `1F4E79`, and a
+  note is `808080` italic with the `注：` prefix. Backticks around a tag are
+  removed before colouring.
+- **Notes.** An HTML comment becomes a `注：` paragraph after the block it belongs
+  to, so a comment written beside the English line still lands below the Chinese
+  line.
+
 ## 2. Continuous Line Numbers (`--line-numbers`)
 - **Advisor Review Builds (Default OFF):** Keeps left margin clean when advisor uses Microsoft Word sidebar Comments and Track Changes.
 - **Journal Submission Builds (`--line-numbers` ON):** Injects `<w:lnNumType w:countBy="1" w:restart="continuous"/>` into `<w:sectPr>` in `word/document.xml`.
