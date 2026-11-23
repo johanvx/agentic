@@ -1,0 +1,19 @@
+# Raw PDFs and parsed text are fetched per machine and never committed.
+paper/lit/pdfs/
+paper/lit/parsed/
+
+# Build outputs and audit scratch.
+paper/build/
+paper/context/_parsed_logs.md
+paper/context/_parsed_logs.json
+paper/context/_bib_verify.md
+paper/review/_preflight.md
+paper/review/_inline_directives.md
+
+# Large run outputs travel through hub:/data, not Git.
+logs/*.h5
+logs/*.rst
+
+.DS_Store
+__pycache__/
+*.pyc

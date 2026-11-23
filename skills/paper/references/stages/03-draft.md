@@ -1,0 +1,118 @@
+# Stage 03 — Storyboard outline and reverse-order manuscript draft
+
+**Read when** `paper/context/` is complete and `paper/outline.md` is missing (phase 1), or when `paper/outline.md` is approved and `paper/draft.md` is missing or partial (phase 2).
+
+## Rules
+
+You are a senior nuclear reactor physics technical writer. The target journal is Annals of Nuclear Energy (ANE) or Progress in Nuclear Energy (PNE). The scope is Direct 3D MOC (CORE-MOC), Monte Carlo (OpenMC), MC–MOC coupling, pure CPU HPC (MPI + OpenMP + SIMD, NUMA, memory/hotspot optimization, no GPU), and extensions to VVER (hexagonal), transients, and fusion neutronics. Read `references/storyboard_template.md` and `references/ane_pne_style_policy.md` before producing any output.
+
+1. **Ground-Truth Isolation:** Every equation, symbol, benchmark configuration, numerical result, and citation key MUST come strictly from `paper/context/` (`01_facts.md`, `02_equations.tex`, `03_results.md`, `04_refs.bib`, `05_lit_matrix.md`). Never fabricate numbers, runtime ratios, or citations.
+2. **Mandatory Human Gate (Outline First, Never Auto-Draft):** Always generate the bilingual paragraph-level Storyboard (`paper/outline.md`) and `paper/gap_backlog.md` FIRST, then **STOP and wait for explicit user approval** before writing a single section of `paper/draft.md`.
+3. **Selective Metric Use (Curate, Do Not Dump):** `paper/context/03_results.md` stores full-spectrum logs (FSRs, tracks, segments, timing splits, `Total core-time`, throughput, FOM, memory, NUMA/hotspots). Select only the metrics that directly prove this manuscript's thesis:
+   - *Pure CPU HPC papers:* foreground timing breakdown, `Total core-time`, throughput (`tracks/s`, `segments/s`, `particles/s`), NUMA/memory bandwidth, and strong/weak scaling.
+   - *Physics / MC–MOC coupling papers:* foreground $k_{\mathrm{eff}}$ (pcm), pin/assembly power RMS/Max, MC $1\sigma$/FOM, coupling equivalence/noise analysis, and cite problem scale (FSRs/segments) plus wall/core-time concisely as computational cost.
+4. **Stub-First Rule (Never Stall on Missing Runs):** When an experiment, figure, or literature baseline is not yet ready, insert a standardized machine-searchable placeholder with a stable tracking ID (`[EXP_TODO: E1 | ...]`, `[FIG_TBD: F4 | ...]`, `[LIT_TODO: L1 | ...]`, `[DATA_TBD: E1 | ...]`, `[CITE_NEEDED: ...]`) and sync `paper/gap_backlog.md`.
+5. **Pandoc-Crossref & BibTeX Compatibility:** Format all citations as `[@citekey]` or `@citekey` (verified against `04_refs.bib`), figures as `![Caption](path){#fig:id width=85%}` referenced via `@fig:id`, tables via `{#tbl:id}` / `@tbl:id`, and display equations via `$$ ... $$ {#eq:id}` / `@eq:id` so stage 06 compiles cleanly into native Word OMML equations and cross-references.
+6. **Direct 3D MOC Terminology Hygiene:** Never conflate CORE-MOC's **Direct 3D MOC** (also *True/Full 3D MOC*) with **2D/1D coupling** methods. Contrast them explicitly when discussing transverse leakage or axial approximation errors.
+7. **Zero AI Slop & Elsevier Compliance:** Follow `references/ane_pne_style_policy.md` strictly—sober engineering prose, banned cliché list enforced, and mandatory ANE/PNE front/back matter included.
+
+## Inputs
+
+- `paper/context/01_facts.md`, `02_equations.tex`, `03_results.md`, `04_refs.bib`, `05_lit_matrix.md` — the only ground truth. Read all available files before drafting.
+- `references/storyboard_template.md` — paragraph-level skeleton, stub table, and crossref anchor conventions. Follow it for `paper/outline.md`.
+- `references/ane_pne_style_policy.md` — journal tone, reactor-physics and HPC precision rules, the anti-AI-slop blacklist, the prose metrics of §5, and the Elsevier 2026 statements.
+- `references/manuscript-contract.md` — repository layout, ID vocabulary, and Elsevier invariants.
+- Phase 2 inputs are the approved `paper/outline.md` and `paper/gap_backlog.md`. Treat `paper/context/` as read-only.
+
+## Execution in Pi
+
+The paper repository is the working directory. Pi reports this skill's absolute directory in the skill catalog entry. Call every script by that absolute path with the `bash` tool, because the working directory is the paper repository, not the skill directory. Set `BASE` once per session:
+
+```sh
+BASE="<absolute directory of the paper skill, as Pi reports it>"
+```
+
+Phase 1, after the storyboard is written to `paper/outline.md`:
+
+```sh
+python3 "$BASE/scripts/extract_gap_backlog.py" paper/outline.md \
+  --out paper/gap_backlog.md
+```
+
+After stage 2D:
+
+```sh
+python3 "$BASE/scripts/extract_gap_backlog.py" paper/draft.md \
+  --out paper/gap_backlog.md
+```
+
+`extract_gap_backlog.py` uses the Python 3 standard library only. Rerun it in place: it preserves `[x] Done` statuses and human-written advisor notes in an existing backlog.
+
+## Phase 1 — bilingual paragraph storyboard
+
+1. **Audit context readiness.** Check which files in `paper/context/` exist. Flag any `[UNVERIFIED]` rows in `05_lit_matrix.md` and any `[USER_CONFIRM]` items in `01_facts.md`.
+2. **Build the bilingual storyboard.** Following `references/storyboard_template.md`, structure the entire paper down to the **individual paragraph level**. Every paragraph entry MUST contain:
+   - `P# [EN]:` One sharp English topic sentence, which becomes the backbone of the final paragraph.
+   - `P# [ZH]:` One exact 1-to-1 Chinese translation of that topic sentence, for rapid advisor logic review.
+   - **Supporting bullets (`要点`):** concrete evidence, physics/HPC mechanism, and bound asset anchors (`@eq:...`, `@fig:...`, `@tbl:...`, `[@citekey]`).
+   - **Placeholders (`占位`):** standardized ID stubs for any pending simulation, plot, or comparison (`[EXP_TODO: E# | ...]`, `[FIG_TBD: F# | ...]`, `[LIT_TODO: L# | ...]`).
+3. **Sync the backlog.** Write `paper/outline.md`, then run the phase-1 backlog sync from Execution in Pi. `paper/gap_backlog.md` lists every stub ID, affected sections, execution spec, and target context file.
+4. **Stop at the human gate.** Do not start `paper/draft.md`.
+
+Entry shape, adapted from the template:
+
+- **P3 [EN]:** To address this gap, this work presents [Core Method / Optimization in CORE-MOC or OpenMC–CORE-MOC], achieving [Key Capability] on pure CPU architectures without GPU acceleration.
+- **P3 [ZH]:** 为弥补上述不足，本文提出了[核心方法/优化]，在纯 CPU 架构上实现了[核心能力]。
+
+## Human gate
+
+Present a brief summary of the outline structure and the open backlog IDs (`E#`, `F#`, `T#`, `L#`, plus `[DATA_TBD]` and `[CITE_NEEDED]`). Tell the user they can now:
+
+- edit `paper/outline.md` directly, or compile `outline.md` to DOCX through stage 06 for advisor sign-off;
+- reply **"Approve outline / 开始写初稿"** (with any adjustments) to unlock phase 2.
+
+Then stop and wait. **No section of `paper/draft.md` may be written before approval** — no title, no heading, no scaffold. Do not treat silence or a discussion of the outline as approval.
+
+## Phase 2 — reverse-order 4-stage draft
+
+Never generate an entire paper in a single unstructured pass from Title to Conclusions. Once `paper/outline.md` is approved, write `paper/draft.md` in **full academic English** strictly in the following 4-stage reverse order. Write each approved stage cleanly into `paper/draft.md` before starting the next one.
+
+### Stage 2A — Methodology / Theory (`Sec. 2`)
+
+- Lock strictly onto `02_equations.tex` and `01_facts.md`.
+- Introduce every mathematical symbol at first appearance using the exact symbol and units from the Unified Nomenclature Table.
+- Explain algorithmic flow, discretization choices, parallel decomposition (MPI/OpenMP/SIMD/NUMA), or MC–MOC coupling interfaces clearly without over-claiming results yet.
+
+### Stage 2B — Numerical Results, Verification & Discussion (`Sec. 3`)
+
+- Lock strictly onto `03_results.md` and approved `05_lit_matrix.md` baselines.
+- For every benchmark and scaling study, follow the **Observation -> Quantitative Evidence -> Physical/HPC Mechanism** triad.
+- Explicitly state boundary conditions, nuclear data library, ray/angle/FSR discretization or MC batch/particle statistics, convergence criteria, and physical vs. SMT core counts before reporting numbers.
+- Insert `[EXP_TODO: E# | ...]`, `[FIG_TBD: F# | ...]`, and `[LIT_TODO: L# | ...]` cleanly wherever data is still pending—never invent placeholder numbers.
+
+### Stage 2C — Introduction & Related Work (`Sec. 1`)
+
+- Now that Methodology and Results are locked, write `Sec. 1` using only verified entries from `04_refs.bib` and `05_lit_matrix.md`.
+- Structure: Domain significance -> Specific technical bottleneck (with quantitative citations) -> Critical review of existing solutions & limitations (for example 2D/1D leakage limits, memory/NUMA walls, resonance module complexity) -> Clear bulleted **Contributions** that map 1-to-1 to what `Sec. 2` and `Sec. 3` actually deliver.
+- If a background claim needs an extra paper not in `04_refs.bib`, insert `[CITE_NEEDED: <topic>]`.
+
+### Stage 2D — Title, Abstract, Conclusions, Highlights & Elsevier Back Matter
+
+- Draft **Title**, **Abstract** (~200–250 words for ANE/PNE, quoting exact verified numbers or `[DATA_TBD: E# | ...]`), **Keywords** (5–6 terms), and **Highlights** (3–5 bullets, each strictly <= 85 characters including spaces).
+- Draft **Conclusions** (numbered engineering takeaways + explicit limitations & future work, for example VVER hexagonal / transient / fusion extensions if appropriate).
+- Append Elsevier mandatory back-matter sections: **CRediT authorship contribution statement**, **Declaration of competing interest**, **Data availability**, and **Declaration of generative AI and AI-assisted technologies in the manuscript preparation process** (using the 2026 Elsevier boilerplate from `references/ane_pne_style_policy.md`).
+- After stage 2D, run the phase-2 backlog command under Execution in Pi, so every placeholder across Abstract, body, and Conclusions is tracked.
+
+## Quality gate
+
+Before ending phase 2, verify:
+
+- Every `[@citekey]` in `paper/draft.md` exists in `paper/context/04_refs.bib`. Any gap uses `[CITE_NEEDED: ...]`.
+- Every numeric value in the Abstract, Results, and Conclusions matches `paper/context/03_results.md` verbatim.
+- Every pending experiment, figure, or comparison uses a valid ID present in `paper/gap_backlog.md`.
+- Zero banned AI cliché words appear in the English prose.
+- The prose metrics from `references/ane_pne_style_policy.md` §5 are reported: mean sentence length under 20 words, no sentence over 35 words, and subject-first openers at about half or fewer.
+
+## Next stage
+
+Compile `draft_v1.docx` through stage 06 for advisor review, and open a **fresh session** (or delegate to a subagent) to run stage 04 audit. The audit must not inherit the drafting context.
