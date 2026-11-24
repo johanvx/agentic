@@ -66,6 +66,8 @@ Phase 0 runs even when `paper/context/` is incomplete. Stage 02 fills the number
 
 ## Phase 1 — bilingual paragraph storyboard
 
+For Sec. 1, use `references/introduction.md` to develop the argument and identify the decision to discuss. Apply this also when revisiting an unapproved outline.
+
 1. **Audit context readiness.** Check which files in `paper/context/` exist. Flag any `[UNVERIFIED]` rows in `05_lit_matrix.md` and any `[USER_CONFIRM]` items in `01_facts.md`.
 2. **Write the storyboard in the draft layout.** Follow `references/storyboard_template.md` exactly. The first H1 is the final paper title, then Abstract, Keywords, Highlights, the numbered sections, the back matter, and References. Each paragraph is one to three English sentences, with its Chinese translation on the next line and no label of any kind. Anchor lines, Highlights, and References follow the template.
 3. **Place pending work.** Put a tag on its own line when a whole paragraph or asset is missing, and keep a tag inside the sentence when only one number is missing. Use the IDs `E#`, `F#`, `T#`, `L#`, `[DATA_TBD]`, and `[CITE_NEEDED]`.
@@ -101,6 +103,7 @@ Never generate an entire paper in a single unstructured pass from Title to Concl
 ### Stage 2C — Introduction & Related Work (`Sec. 1`)
 
 - Now that Methodology and Results are locked, write `Sec. 1` using only verified entries from `04_refs.bib` and `05_lit_matrix.md`.
+- Preserve the approved argument from the outline. Recheck its proposed answer against the actual results. Narrow claims that the results do not support.
 - Structure: Domain significance -> Specific technical bottleneck (with quantitative citations) -> Critical review of existing solutions & limitations (for example 2D/1D leakage limits, memory/NUMA walls, resonance module complexity) -> Clear bulleted **Contributions** that map 1-to-1 to what `Sec. 2` and `Sec. 3` actually deliver.
 - If a background claim needs an extra paper not in `04_refs.bib`, insert `[CITE_NEEDED: <topic>]`.
 

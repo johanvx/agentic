@@ -69,6 +69,7 @@ The verifier reaches OpenAlex and Crossref over the network. A `WARN_NETWORK` ro
 
 1. **Confirm the stage and read the schema.** Check that `paper/lit/pdfs/` holds PDFs and that `05_lit_matrix.md` is thin or missing, then read `references/lit_matrix_schema.md`. In `Append` mode, first inspect the existing `paper/context/04_refs.bib` and `paper/context/05_lit_matrix.md`.
 2. **Discovery and screening (`Init` only, optional when PDFs are already collected).**
+   - For an Introduction, use `references/introduction.md` to turn each disputed premise into a search question. Feed the answer back into the outline after verification.
    - Run the `search` command with targeted reactor physics queries and the journal presets `--journals ane,pne,nse,jcp,fed`.
    - Present candidates grouped by relevance: Direct baseline vs. Adjacent method vs. Benchmark/Reference.
    - The user then downloads 15–30 core PDFs through institutional access into `paper/lit/pdfs/`.

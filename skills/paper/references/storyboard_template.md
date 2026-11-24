@@ -47,6 +47,8 @@ before writing the outline, so the Word file needs no repair afterwards.
 Every ID also appears in `paper/gap_backlog.md`. Stage 03 runs
 `extract_gap_backlog.py` to sync it.
 
+For Sec. 1, follow `references/introduction.md`. The short example below illustrates formatting, not the required depth of argument. Its numbers are illustrative, not manuscript evidence.
+
 ## Copyable skeleton
 
 ```markdown

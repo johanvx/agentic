@@ -1,6 +1,6 @@
 ---
 name: paper
-description: "Six gated stages for ANE/PNE nuclear engineering manuscripts: page-anchored literature matrix, solver-log ground truth, bilingual storyboard and reverse-order English draft, adversarial fresh-context audit, minimal-diff three-pass revision with cross-section ripple sync, native-OMML DOCX and elsarticle builds, advisor comment and tracked-change extraction. Use for a Direct 3D MOC, OpenMC, or CPU HPC reactor physics paper, including the former paper-01-lit through paper-06-docx stages, and when asked to draft, audit, revise, compile, or submit one."
+description: "Six gated stages for ANE/PNE nuclear engineering manuscripts: page-anchored literature matrix, solver-log ground truth, evidence-led Introduction outline for advisor or peer discussion, bilingual storyboard and reverse-order English draft, adversarial fresh-context audit, minimal-diff three-pass revision with cross-section ripple sync, native-OMML DOCX and elsarticle builds, advisor comment and tracked-change extraction. Use for a Direct 3D MOC, OpenMC, or CPU HPC reactor physics paper, including the former paper-01-lit through paper-06-docx stages, and when asked to draft, audit, revise, compile, or submit one."
 compatibility: "pandoc and pandoc-crossref for DOCX and LaTeX builds; poppler (pdftotext) to index PDFs; Python 3 standard library for every script; network access for the literature verifier and the first DOCX build."
 ---
 
@@ -24,6 +24,8 @@ Read the paper repository before acting. The stage follows from the files that e
 | `draft.md` exists and the user wants a check | 04 audit |
 | `review/audit_report.md`, `review/comments.md`, an inline `<!-- AI: ... -->` directive, or an open ID in `gap_backlog.md` | 05 revision |
 | `draft.md` is ready for Word or LaTeX | 06 build |
+
+For an Introduction planning discussion, read `references/introduction.md`. Work through the argument in chat if scope is not yet confirmed. A discussion alone does not authorize a draft.
 
 State the stage and its reason in one line, then continue. Ask only when two stages are equally plausible, or when stage 05 needs a mode (`--backfill`, `--pass 1`, `--pass 3`).
 
