@@ -112,10 +112,11 @@ paper project, use the `paper` skill.
 
 ## 4. How this skill writes (and checks its own text)
 
-Alley's group measured AI summaries against human ones: AI sentences were
-longer (22 against 20 words), their words longer (6.1 against 4.9
-letters), and 85 % of them opened with the subject. So everything this
-skill writes, and every revision it proposes, meets these targets:
+Alley, Hobrom, and Sijwali rewrote student reports from one engineering course
+and compared the AI summaries with the originals. The AI sentences were longer
+(22.2 against 19.9 words), their words longer (6.1 against 4.9 characters), and
+85 % of them opened with the subject. So everything this skill writes, and every
+revision it proposes, meets these targets:
 
 1. **Mean sentence length under 20 words**, with real variety: some of 10
    words, some of 25.
@@ -141,6 +142,8 @@ s = [x for x in re.split(r"(?<=[.!?])\s+", t) if len(x.split()) > 2]
 w = re.findall(r"[A-Za-z]+", t)
 print("sentences", len(s), "mean words", round(st.mean(len(x.split()) for x in s), 1))
 print("letters per word", round(st.mean(len(x) for x in w), 2))
+# The study cited in §4 reports characters per word, so this number serves as a
+# trend between drafts, not as a comparison with its 6.1 against 4.9.
 subj = sum(bool(re.match(r"(The|This|These|A|An|It|We|Our|[A-Z][a-z]+ (is|are|was|were))\b", x)) for x in s)
 print("share opening with a subject (rough)", round(subj / len(s), 2))
 EOF
@@ -718,6 +721,12 @@ The text paraphrases the sources. It reproduces no text or templates from them.
 
 - M. Alley, *The Craft of Scientific Writing*, 4th ed., Springer, 2018
   (Lessons 1–10, Appendices A–D).
+- M. Alley, H. Hobrom, and S. Sijwali, "Three Stylistic Weaknesses of AI
+  Writing in Engineering Documents and Prompts to Address Those Weaknesses,"
+  extended abstract, 2026 ASEE St. Lawrence Regional Conference, Ithaca, NY,
+  25 April 2026, summarized at
+  <https://www.craftscicom.org/chatgpt_style_summaries.html>. The §4 figures
+  come from this study.
 - craftscicom.org: Writing; Emails and Letters; Professional Email Format;
   Professional Letter Format; Reports; Sample Report Format; Design Reports;
   Laboratory Reports; Research Papers; Grammar Refresher, Grammar,

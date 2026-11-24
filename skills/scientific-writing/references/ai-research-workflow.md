@@ -776,5 +776,10 @@ Checked 2026-11-16. The links are the primary sources used for this reference.
 - D. Koukoulopoulos, [A CERN for AI-assisted science?](https://terrytao.wordpress.com/2026/09/17/a-cern-for-ai-assisted-science/), guest post, 2026.
 - G. M. Whitesides, "Whitesides' Group: Writing a Paper", *Advanced Materials* 16(15), 2004.
 - M. Alley, *The Craft of Scientific Writing*, 4th ed., Springer, 2018.
+- M. Alley, H. Hobrom, and S. Sijwali, "Three Stylistic Weaknesses of AI Writing in
+  Engineering Documents and Prompts to Address Those Weaknesses," extended abstract,
+  2026 ASEE St. Lawrence Regional Conference, Ithaca, NY, 25 April 2026, summarized at
+  <https://www.craftscicom.org/chatgpt_style_summaries.html>. The sentence-length,
+  word-length, and subject-opener figures in `SKILL.md` §4 come from this study.
 
 The ASD-STE100 sentence rules are in the separate `ste-writing` skill.
