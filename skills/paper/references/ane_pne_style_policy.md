@@ -1,6 +1,6 @@
 # ANE / PNE Engineering Style, Anti-AI-Slop & Elsevier Compliance Policy
 
-Follow these rules in stages 03 (drafting), 04 (audit), and 05 (revision).
+**Global rule across stages 01–05:** Apply §1–§3 to all prose written in any stage (literature matrix notes, `01_facts.md` claims, `scope.md`, `outline.md`, `draft.md`, and all revision passes) to prevent upstream style drift. Run heavy gate checks (§4–§5) at stage 03 handoff, stage 04 audit, and stage 05 `--pass 3`.
 
 ---
 

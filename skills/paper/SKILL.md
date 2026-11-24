@@ -41,6 +41,7 @@ An empty repository with only `AGENTS.md` is a stage-00 problem: fill the `[...]
 5. **Do not start stage 05 on your own initiative.** Revision mutates the manuscript, so it starts only from an explicit user request. Stage 04 is read-only and may run when the user asks for a check.
 6. **The audit must not inherit drafting context.** Run stage 04 in a fresh session or delegate it with the `subagent` tool. Never run the audit inline in the session that just wrote the draft, and warn the user when such a review is biased.
 7. **Stage 06 never edits prose.** Builds and comment extraction are mechanical.
+8. **Global anti-AI-slop and terminology hygiene.** All prose written in stages 01–05 (literature notes, ground-truth claims, `scope.md`, bilingual `outline.md`, `draft.md`, and every revision pass) must obey `references/ane_pne_style_policy.md` §3 (no lexical clichés, no structural AI-isms such as repeated *"not X, but Y"* aphorisms, slogan wrap-ups, business metaphors, or Chinese translationese) and `references/storytelling_and_naming_checklist.md` §5 (no cross-domain terminology collisions). Heavy gate checks (prose metrics, full six-dimension audit) run at stage 03 handoff, stage 04, and stage 05 `--pass 3`, but clean engineering prose is enforced from stage 01 onward.
 
 The full contract, including the repository layout, the Elsevier invariants, and the ID syntax, is in `references/manuscript-contract.md`. Copy it to `<paper repo>/AGENTS.md` when the repository has none, and fill its `[...]` fields once per manuscript.
 
