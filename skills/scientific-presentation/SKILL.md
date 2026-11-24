@@ -51,6 +51,8 @@ aren't on Typst Universe yet, so check before building:
 Old decks on `touying-diapos` port by changing two lines: the import becomes
 `@preview/sci-propos-presentation:0.1.0` and `diapos-theme` becomes
 `presentation-theme`. Lead lines then need rewriting to the rules in §5.
+The package README's migration table covers removed `descriptions` and
+`credit`, hidden subtitles, full `footcite` references, and `show-logo`.
 
 Work files (renders, contact sheets, extracted text) go in the project's
 `tmp/` folder, never beside the user's sources. For Python steps, use `uv`
@@ -97,8 +99,8 @@ Talk recipes. Adjust them to the occasion, and say which one you used.
 |---|---|---|---|
 | Conference talk (10–20 min) | Title with orienting image; no outline, or the `"map"` style | Gap with its societal and technical significance, method, two or three results | Conclusion slide, last; backup slides |
 | Invited seminar (45–60 min) | Title; outline; background the audience knows | Three or four parts, each opened by a section page | Conclusion slide; contact band, or a contact slide when the talk also promotes the group |
-| Thesis defence | Title; outline without descriptions; a map of the field with the covered slice highlighted, and a sentence saying what is and isn't presented | One part per chapter or paper; methods backed by others' work | Acknowledgments, specific (who did what), then the conclusion slide, last; backup slides for the rest of the thesis |
-| Course lecture | Title; outline with descriptions; what students will be able to do | Short sections; side cards allowed; procedures as step slides | Summary slide, then one slide for the next session, homework, readings or links |
+| Thesis defence | Title; outline; a map of the field with the covered slice highlighted, and a sentence saying what is and isn't presented | One part per chapter or paper; methods backed by others' work | Acknowledgments, specific (who did what), then the conclusion slide, last; backup slides for the rest of the thesis |
+| Course lecture | Title; outline; what students will be able to do | Short sections; side cards allowed; procedures as step slides | Summary slide, then one slide for the next session, homework, readings or links |
 | Group meeting | Title; the question of the week | Results with their leads; open problems stated as sentences | The decision or help needed |
 | Team design review | Title; the requirement or customer need | Concepts, criteria table, selection step by step; one section per speaker with clean hand-offs; a demonstration where possible | Recommendation as the conclusion |
 | Internship or industry report | Title; the problem in the company's terms | What was done, measured savings or results | Conclusion slide with the recommendation |
@@ -109,29 +111,32 @@ central concept** clearly, with a picture of it.
 
 ## 4. Structure
 
-- **Title slide.** A specific title (field, then what sets the work apart),
-  a subtitle that says what the talk shows, presenter, affiliation and
-  date. The plain centered page (logo, then the text) is the default. Add
-  an **orienting image** (the setting, the scope, or why the work matters)
-  when a good one exists: AE recommends it, and it suits conference talks
-  and seminars more often than defences and lectures. Stay on the title
-  slide while you introduce the topic. The talk's first sentence is learnt
-  by heart.
+- **Title slide.** Use a specific title, presenter, affiliation and date.
+  Center these elements below the logo group. Give presenter, affiliation and
+  date the same near-black text style. Omit the subtitle by default: it often
+  repeats the title or opening sentence and competes with both. Retain one only
+  when it adds necessary context, such as a defence designation, course session,
+  or joint-project label. Treat it as an exception, not a summary of the talk.
+
+  The title-page logo group can differ from the small header logo. For mixed teams,
+  arrange several logos horizontally, vertically or in a grid, normalized to
+  one height or width. Add an **orienting image** only when it clarifies the
+  setting, scope or importance. That explicit variant places text on the left
+  and the image on the right. Stay on the title slide during the introduction.
+  Learn the talk's first sentence by heart.
 - **Outline.** Call the page "Outline" ("Plan" in French, 目录 / 目錄 in
   Chinese). The traditional list is the default, because committees expect
   it. Three styles:
-  - `"parts"`: sections, each with an optional one-line **description**
-    under its name (teaching and seminars: yes; defences and conference
-    talks: usually none);
+  - `"parts"`: numbered section names without explanatory notes.
   - `"thesis"`: sections and subsections with dotted leaders and slide
     numbers;
   - `"map"`: AE's mapping slide, one picture per section. Repeat each
     picture on that section's section page. Good for short talks.
   Leave "Introduction", "Conclusion" and "Questions" out of a map.
 - **Section pages** open every section, the first one included. They repeat
-  the outline with the current section in the primary color (its
-  description black) and the others gray. A section image may sit to the
-  right.
+  the outline with the current section in the primary color and the others
+  gray. Do not place explanations below section names on outlines or section
+  pages. Speak those explanations instead. A section image may sit to the right.
 - **One idea per slide.** A slide that needs two ideas becomes two slides.
 - **Step-by-step procedures** get one slide per step: title
   `Platform · n/N · Step name`, one instruction line, one full-window
@@ -161,7 +166,8 @@ central concept** clearly, with a picture of it.
     total and show their number alone.
 - **Numbering.** The title page counts as slide 1 but shows no number, so
   the outline shows "2 / N". Pause steps don't add numbers. The footer
-  locator reads "2 Results · 5 / 7".
+  locator reads "2 Results   5 / 7" with a fixed gap. Content and section
+  pages place the number at the same coordinates.
 
 ## 5. Writing a slide
 
@@ -192,9 +198,15 @@ central concept** clearly, with a picture of it.
   slides show 35–40. Count them in review; it is a target, not a hard rule.
 - Any other text block holds at most two lines. Most people read a one- or
   two-line block; more than half skip longer ones.
-- **Credit line:** small, dark gray, bottom left: `[Author, year]`, package
-  names and versions, "illustrative data". The full reference goes in the
-  notes.
+- **No detached explanations.** Do not add bottom-left notes about the chart,
+  code, data or interpretation. Explain them orally and keep them in the
+  speaker notes. This preserves space and prevents overlap with footnotes.
+  A short status label such as `Illustrative data` may stay directly below its
+  evidence. It records provenance rather than interpretation.
+- **References:** attach a numbered footnote to the cited words or image.
+  Format `[1] Author. Title. Source. Year` in the user's citation style.
+  Include a rigorous reference, not `(Book 1.1)` or a bare author-year label.
+  Shorten long entries without losing the fields needed to identify the work.
 - No italics, underlining or capitals for emphasis on slides. Use the
   primary color or bold. In Chinese, use color, never italics.
 
@@ -242,7 +254,9 @@ cards, each at most 25 words. Longer material needs its own slide.
   the script and speaks from the phrases. Mark the talk's **first and last
   sentences** "learn by heart".
 - **Secondary details** belong in the notes, not on the slide: background,
-  sub-assertions, caveats, and **full references**.
+  sub-assertions, caveats, illustrative-data labels and citation context.
+  Keep the identifying reference itself in the slide's numbered footnote.
+  Its number is independent of the bibliography's entry number.
 - **Notes handout.** AE slides plus their notes make a better handout than
   bullet slides. In Typst, compile with `handout: "notes"` (or
   `--input handout=notes`): each page shows the slide above its notes. In
@@ -259,8 +273,8 @@ cards, each at most 25 words. Longer material needs its own slide.
 
 - One primary color (default `#00561F`) for titles, highlighted section
   names, bullets, emphasis, links and the footer's section name.
-  Near-black text (`#141414`). Gray `#6E6E6E` for labels, descriptions and
-  inactive sections; `#505050` for credit lines; `#3C3C3C` for slide
+  Near-black text (`#141414`). Gray `#6E6E6E` for labels and inactive
+  sections; `#505050` for footnotes; `#3C3C3C` for slide
   numbers. A hairline (`luma(205)`) under titles. White background, no
   gradients, shadows or decoration.
 - **Every text color keeps at least 4.5:1 contrast on white**, so people
@@ -270,7 +284,8 @@ cards, each at most 25 words. Longer material needs its own slide.
   Calibri in PowerPoint). Serif on request (Noto Serif, Cambria). Code in
   Noto Sans Mono or Consolas. Chinese in Noto Sans/Serif SC or TC (DengXian
   or SimSun in PowerPoint).
-- Placeholders are green text in square brackets: `[Presenter name]`.
+- Placeholders are green text in square brackets: `[Presenter name]`. This
+  editing color is an exception to the uniform title-metadata rule for final content.
 
 ### Sizes
 
@@ -284,23 +299,31 @@ slide.
 | Body, call-outs | 20 pt (18–24) | 23 pt |
 | Code | 15 pt (dense listings down to 12) | 17 pt |
 | Side-card text | 17 pt | 19.4 pt |
-| Outline: names / descriptions | 26 / 18 pt | 29.6 / 20.5 pt |
-| Credit line | 13 pt | 14.8 pt |
+| Outline: section names | 26 pt | 29.6 pt |
+| Footnote references | 13 pt | 14.8 pt |
 | Footer: section (primary, medium) and number | 14 pt | 16 pt |
-| Title page: title / subtitle | 34 / 22 pt | 38.8 / 25 pt |
+| Title page: title / optional subtitle | 34 / 22 pt | 38.8 / 25 pt |
+| Title page: presenter, affiliation, date | 20 pt | 22.8 pt |
 
 ### Geometry (Typst page 841.89 × 473.56 pt; PowerPoint × 960 / 841.89)
 
-- Side margins 40 pt. Logo small at the top right; `show-logo: false` on a
-  slide whose evidence needs the space, or `logo-on: "title-closing"`.
+- Side margins 40 pt. Show the small header logo on content, outline and
+  section pages by default. `logo-on: "content"` omits it on outline, section
+  and closing pages. `"title-closing"` keeps it on conclusion, contact and
+  closing pages. `none` disables it. Use `show-logo: false` for one slide.
+  Small monochrome marks suit `"all"` or `"content"`. Detailed multicolor
+  crests usually suit `"title-closing"` or `none`. Configure title-page logos
+  independently with `title-logos`.
 - Title level with the logo, ending at y ≈ 49; hairline at y = 58; the
   lead follows at once. With `section-label: "top"` the band keeps room for
   the label: hairline at y = 80.
-- Evidence fills the space between the lead and the credit line, centered
+- Evidence fills the space below the lead and above any footnotes, centered
   vertically. Space goes between elements, not into wide margins.
-- Footer: the locator "2 Results · 5 / 7" at the bottom right, the section
-  in the primary color and the number in dark gray; the credit line at the
-  bottom left.
+- Footer: the locator "2 Results   5 / 7" sits at the bottom right. A fixed
+  gap replaces the dot. The section is primary and the number dark gray.
+  Section and content pages use the same number position. Footnotes sit at the
+  bottom left with their rule, in a separate vertical region above the footer.
+  Long references wrap before the page counter. No credit line sits below them.
 
 ### Layout
 
@@ -330,7 +353,7 @@ A minimal deck:
 ```typst
 #import "@preview/sci-propos-presentation:0.1.0": *
 #show: presentation-theme.with(
-  config-info(title: [A specific title], subtitle: [What the talk shows],
+  config-info(title: [A specific title],
     author: [#ph[Presenter name]], institution: [#ph[Department] · #ph[University]],
     date: datetime.today()),
   lang: "en",               // "fr", "zh-Hans", "zh-Hant"
@@ -338,18 +361,16 @@ A minimal deck:
   contact: (lines: [#ph[Group] · #ph[email\@example.org]], qr: "https://example.org"),
   files: p => path(p),      // lets the theme open your logo and screenshots
 )
-#title-slide(image: image("setting.jpg"))
+#title-slide()  // centered and no subtitle; `image:` is the explicit alternative
 #speaker-note[First sentence, learnt by heart. …]
 #outline-slide()
 
 = Results
-what the measurements show          // the section's description
 #section-image(image("results.png", width: 100%, height: 100%, fit: "cover"))
 
 == Heat transfer
-#lead[At 20 % turbulence, heat transfer rises by 35 %, which the correlations miss]
+#lead[At 20 % turbulence, heat transfer rises by 35 %, which the correlations miss#footnote[Author. Title. Journal (Year).]]
 #image("stanton.svg", height: 220pt)
-#credit[[Author, year]]
 #speaker-note[Script … Key phrases: 20 % · 35 % · correlations miss it.]
 
 #conclusion-slide(
@@ -373,33 +394,43 @@ README is the full reference; the essentials follow.
 - Look: `primary`, `base-size`, `lead-size`, `lead-weight`, `title-color`,
   `title-rule`, `content-align`.
 - Structure: `slide-level` (2, or 3 for subsections), `outline-style`
-  (`"parts"`, `"thesis"`, `"map"`), `descriptions`, `numbering`,
-  `section-label` (`"footer"`, `"top"`, `none`), `count-title`.
-- Logo and files: `logo`, `logo-on` (`"all"`, `"title-closing"`), `files`,
-  `shots`, `frame-images`.
+  (`"parts"`, `"thesis"`, `"map"`), `numbering`, `section-label`
+  (`"footer"`, `"top"`, `none`), `count-title`. Section descriptions are not
+  rendered.
+- Logo and files: `logo` for the header, `title-logos` for independent title
+  logos, `logo-on` (`"all"`, `"content"`, `"title-closing"`, or `none`), `files`,
+  `shots`, `frame-images`. A `title-logos` dictionary takes `items`, `layout`
+  (`"horizontal"`, `"vertical"`, `"grid"`), `fit` (`"height"`, `"width"`),
+  `size`, `columns` and `gutter`.
 - Ending and checks: `contact: (photo:, lines:, qr:)`, `checks` (the lead
   flag).
 - Handout: `handout: true` (no pause steps) or `"notes"` (slide above its
   notes).
 
-**Slides:** `title-slide()` (centered) or `title-slide(image:)` (text left,
-picture right), `outline-slide()`, automatic section
-pages from `= Section`, `== Title` or `slide(title:, section-label:,
-text-size:, show-logo:, …)[…]`, `conclusion-slide(lead:, points:, figures:,
-image:, contact:, questions:)`, `contact-slide(lead:, photo:, lines:, qr:)`,
-`black-slide()`, `focus-slide[…]`, `empty-slide[…]`,
-`thanks-slide(title:, qr:)[links]`, `resources-slide(qr:)[links]`,
+**Slides:** `title-slide()` centers the title and hides the subtitle.
+Use `title-slide(subtitle: auto)` to opt into `config-info`. Use
+`title-slide(image:)` for left text and a right picture. Override its logo
+group with `logos:`. Other slides are `outline-slide()`, automatic section
+pages from `= Section`, and `== Title`. Use `slide(title:, section-label:,
+text-size:, show-logo:, …)[…]` for direct control. Use
+`conclusion-slide(lead:, points:, figures:, image:, contact:, questions:)`
+and `contact-slide(lead:, photo:, lines:, qr:)` for endings. Utility slides
+are `black-slide()`, `focus-slide[…]`, `empty-slide[…]`,
+`thanks-slide(title:, qr:)[links]`, `resources-slide(qr:)[links]`, and
 `bibliography-slide(bib:)`. Backup slides follow `#show: appendix`.
 
-**Helpers:** `lead`, `credit`, `annotate(picture, (x:, y:, dx:, dy:,
+**Helpers:** `lead` and built-in `footnote` handle slide messages and
+references. `footcite(<key>)` inserts a full bibliography-style reference.
+Other helpers are `annotate(picture, (x:, y:, dx:, dy:,
 label:), …)` for call-outs, `two-columns`, `aside`, `card`, `term`,
 `card-deck`, `code-panel`, `labelled`, `demo`, `numbered`,
 `algorithm-figure`, `shot`, `step`, `pipeline`, `remaining`, `qr-code`,
-`ph`, `pkg`, `citet`, `citep`, `footcite`, `small`, `tiny`, `large`.
+`ph`, `pkg`, `small`, `tiny`, and `large`. Reserve `citet` and `citep` for
+prose or notes, not slide sources.
 
 **Building.** `typst compile deck.typ` always works; missing files show as
 placeholders. Tell the theme what exists with options or inputs:
-`logo: image("logo.svg")` or `--input logo=logo.svg`; `shots: ("win-1",)`
+`logo: image("header.svg")` or `--input logo=header.svg`; `shots: ("win-1",)`
 or `--input shots=win-1,win-2`; installed fonts with
 `--input fonts="$(typst fonts | paste -sd, -)"` (PowerShell:
 `"fonts=$((typst fonts) -join ',')"`); fonts carried with the deck with
@@ -410,10 +441,10 @@ or `--input shots=win-1,win-2`; installed fonts with
   slide**. Scope it: `#[ #set text(17pt) … ]`, `slide(text-size:)` or
   `slide(setting: body => { … })`. Deck-wide rules go right after the
   theme's `#show`.
-- `lead` and `credit` move to their places only at the top level of a slide
-  body, not inside grids.
-- Text right after `= Section` is the section's description;
-  `#section-image(…)` there sets its picture.
+- `lead` moves to the top only at the top level of a slide body, not inside
+  grids. Keep each footnote attached to its cited content.
+- `#section-image(…)` immediately after `= Section` sets its picture. Section
+  explanations belong in `#speaker-note[…]`, not in paragraphs on the slide.
 - `layout` gives the whole slide body; use `remaining(size => …)` to fill
   what is left.
 - Dense code: shrink one panel's `size:` (down to 12 pt), widen its column,
@@ -425,19 +456,26 @@ or `--input shots=win-1,win-2`; installed fonts with
 ## 9. PowerPoint: the sci-propos templates
 
 `powerpoint/presentation-sans.potx` and `presentation-serif.potx` have one
-master and 20 layouts: Title, Title with Image, Outline, Outline Map,
-Section, Section with Image, Title and Content, Two Content, Picture with
-Call-outs, Code and Output, Content with Aside, Step, Title Only,
+master and 21 layouts: Title, Title with Image, Outline, Outline Map,
+Section, Section with Image, Title and Content, Title and Content with
+Footnotes, Two Content, Picture with Call-outs, Code and Output, Content with Aside, Step, Title Only,
 Conclusion, Contact, Closing, Thank You, Focus, Black and Blank. Their style
 guide is a short AE talk with notes on every slide.
 
 **Using them.** Start a deck from the template, then:
 - open with the Title layout (centered) or Title with Image;
-- replace the `[Logo]` box once in View › Slide Master;
+- replace `Header logo` on the Slide Master and `Title logo` on the title
+  layouts independently. Use the `finish.py` title-logo options for a group.
 - type the short title and the lead into their placeholders; the lead
   doesn't shrink, so a third line means a shorter sentence;
 - set the footer locator with Insert › Header & Footer › Footer ("2
-  Results ·"), per part;
+  Results"), per part. Keep the fixed gap before the number.
+- use Title and Content with Footnotes for a slide with source notes. Its
+  evidence area ends at 388 pt, and two reference lines end at 441 pt. The
+  reference text never shrinks. For a conclusion or custom layout, set
+  `addFootnote`'s `y` and `bottom` around the existing content.
+- keep short status labels such as `Illustrative data` directly below their
+  evidence. Do not restore detached credit lines.
 - copy outlines, call-outs, cards and the three-line table from the style
   guide; edit native charts by double-clicking them;
 - leave empty placeholders alone: they don't show in the slide show;
@@ -452,7 +490,8 @@ the writing rules (§5) inside it.
 - python-pptx: open the `.potx`, switch its content type back to a
   presentation, delete the style-guide slides, add slides by layout name;
 - pptxgenjs with `source/style.js` (layouts and helpers such as `addTitle`,
-  `addCallout`, `addCard`, `addCode`, `outlineRuns`), then
+  `addCallout`, `addCard`, `addCode`, `outlineRuns`, `footnoteRef`,
+  `addFootnote`, `addEvidenceLabel`), then
   `python3 finish.py raw.pptx deck.pptx --theme theme.json --total`.
 
 `powerpoint/README.md` gives the rebuild commands and `finish.py` options.
@@ -462,12 +501,14 @@ paragraph; text `margin` is in points, `rectRadius` in inches.
 
 python-pptx doesn't copy a layout's footer and slide-number placeholders
 into new slides: copy them from the layout yourself, or the deck has no
-numbers and no locator.
+numbers and no locator. Run `powerpoint/source/validate.py` after builds to
+check slide-to-layout indices, types and geometry.
 
 **Porting a Typst deck.** Keep text, lists, outlines and simple tables
 native. Insert rendered outputs (formulae, plots) as pictures cropped from
-the Typst PDF at 300 dpi. Copy the notes. List the deviations: Office fonts,
-pictures instead of native objects, a static total.
+the Typst PDF at 300 dpi. Recreate each numbered footnote and its marker.
+Copy the notes. List the deviations: Office fonts, pictures instead of native
+objects, a static total.
 
 ## 10. LaTeX Beamer (guidance)
 
@@ -477,8 +518,13 @@ pictures instead of native objects, a static total.
 - Short frame title, then the lead as the first line of the frame body at
   22/20 of the body size, in medium weight.
 - Section pages: `\AtBeginSection{\begin{frame}\tableofcontents[currentsection]\end{frame}}`.
-- Title frame `[plain]`; footer `\insertframenumber/\inserttotalframenumber`;
-  backup slides after `\appendix` with `appendixnumberbeamer`.
+  Show section names without explanatory paragraphs.
+- Center the title frame `[plain]` and omit its subtitle by default. Use
+  `biblatex`'s `\footfullcite` for full numbered references. Use
+  `\insertsectionhead` before a fixed gap and
+  `\insertframenumber/\inserttotalframenumber`. Keep that footer at one
+  position on content and section pages. Put backup slides after `\appendix`
+  with `appendixnumberbeamer`.
 - `minted` for code (`[fragile]` frames), `booktabs` for tables,
   `tcolorbox` with `borderline west` for cards, `\note{…}` for notes, and
   `\setbeameroption{show notes on second screen=bottom}` for a notes
@@ -490,7 +536,7 @@ pictures instead of native objects, a static total.
    presenter.
 2. **Spec** when someone else builds the deck: one `DESIGN.md` with a
    version log, the global rules, and per slide its ID, title, lead,
-   evidence, credit, script and time.
+   evidence, footnote references, script and time.
 3. **Build** on the package or template.
 4. **Render and look.** Render every page to PNG
    (`pdftoppm -r 40 -png deck.pdf tmp/p`) and view every image; contact
@@ -516,8 +562,8 @@ Story (from Alley's critique sheet):
    background, establishes credibility, and maps the talk.
 5. Each content slide makes one point, stated in its lead; the evidence
    supports it and the script explains it; nothing extraneous.
-6. Terms are defined at first use; key limitations are stated; sources are
-   acknowledged on the slide (`[Author, year]`) and in full in the notes.
+6. Terms are defined at first use; key limitations are stated. Each source has
+   a rigorous numbered footnote at the cited content in the requested style.
 7. The ending summarises the assertions and gives closure; a research talk
    ends on its conclusion slide.
 
@@ -532,9 +578,12 @@ Slides:
     data; tables three-line; code highlighted and unwrapped; the shown code
     produced the shown output.
 12. Sizes meet §7; no slide inherits another slide's `#set`.
-13. Section pages open every section with the right highlighting; the
-    title is counted with its number hidden; backup slides don't raise the
-    total.
+13. Section pages open every section with the right highlighting and no
+    explanatory notes. The centered title has no subtitle unless a subtitle
+    adds necessary context. Its number stays hidden. Backup slides don't
+    raise the total.
+    Content and section page numbers share one position. Footnotes and footer
+    elements do not overlap.
 
 Script and facts:
 14. Every slide has a script, a time and key phrases; the first and last
