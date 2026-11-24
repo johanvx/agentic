@@ -85,7 +85,7 @@ _(Reminder: Never use generative AI to synthesize, alter, or enhance numerical r
 
 ## 5. Measure the prose, do not eyeball it
 
-Run this block on the section you just wrote, before you claim a polish pass. It reads Markdown, drops code, math, figures, and tables, then prints four numbers.
+Run this block on the English text you just wrote, before you claim a polish pass. It reads Markdown, drops code, math, figures, tables, and headings, then prints four numbers. Run it on `paper/draft.md`, never on `paper/outline.md`: the bilingual outline puts a Chinese paragraph below each English one, and the sentence splitter folds the two together.
 
 ```bash
 md=paper/draft.md   # the file or section to measure
@@ -118,11 +118,15 @@ print(f"over 35 words {long_sentences} ({long_sentences / len(sentences):.0%}) |
 PY
 ```
 
+A file that holds only equations or code stops with `no prose found` and exit code 1. That message means empty input, not a failed check.
+
 | Metric | Target | Why |
 | :--- | :--- | :--- |
-| Mean sentence length | under 20 words | Alley's measurement put AI text at 22 words against 20 for human text |
+| Mean sentence length | under 20 words | Alley, Hobrom, and Sijwali measured AI summaries at 22.2 words per sentence against 19.9 in the reports they summarized |
 | Sentences over 35 words | none | One long sentence hides a second claim |
-| Letters per word | watch the trend between drafts | Alley measured 6.1 for AI text and 4.9 for human text. Reactor-physics terms raise both numbers, so compare drafts, not an absolute cutoff |
-| Subject-first openers | about half or fewer | Every sentence that opens on its subject reads as a list |
+| Letters per word | watch the trend between drafts | The same study measured 6.1 characters per word for AI text and 4.9 for the reports. This script counts letters, so do not compare its number with those two: reactor-physics terms raise it, and the right comparison is between drafts |
+| Subject-first openers | about half or fewer | In the same study, 85% of the AI sentences began with the subject, which leaves fewer chances to connect sentences |
 
 The opener count is a rough keyword test. Read the flagged sentences before you rewrite them. Report the four numbers when the user asks for a polish pass, and compare them with the previous draft. A number that moves the wrong way is a reason to look, not a reason to rewrite a correct sentence.
+
+The study behind these figures rewrote reports from one engineering course and compared the summaries with the originals. It supports the direction of each target, not a hard cutoff for a reactor physics manuscript: M. Alley, H. Hobrom, and S. Sijwali, "Three Stylistic Weaknesses of AI Writing in Engineering Documents and Prompts to Address Those Weaknesses," extended abstract, 2026 ASEE St. Lawrence Regional Conference, Ithaca, NY, 25 April 2026, summarized at <https://www.craftscicom.org/chatgpt_style_summaries.html>.
