@@ -25,7 +25,7 @@ Consider axial flux variation near a control rod. The axial approximation in a 2
 Write the citation in the sentence: `[@boyd2014_openmoc]` or `[@key1; @key2]`. The advisor reads a claim and its support together, and stage 2C inherits the same position. Then list every key once in References, one key per line, with a Chinese line below it that says which claim it supports or qualifies. Keep the exact page anchor in `paper/context/05_lit_matrix.md`, not in the outline.
 
 - Use 12 to 18 keys in the section. Discuss four to six of them in detail and cite the rest in groups.
-- Every background assertion carries a key. A sentence that states a fact about the field without one is either obvious or unsupported: delete it or cite it.
+- Every external literature claim carries a key, and every key must genuinely support that exact claim. Never attach decorative or mismatched citations to textbook definitions or to your own benchmark parameters (such as step sizes).
 - A quoted sentence needs its page anchor, written as `[@key, p. 12]`.
 - Group work by the limitation it shares. “A did this, B did that” is a list, not a critique.
 - Do not open on “recent advances”, “with the development of”, “in recent years”, or an appeal to deep learning. State the problem.
