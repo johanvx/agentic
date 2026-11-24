@@ -25,13 +25,14 @@ Read `references/revision_protocols.md` before any revision. Read `references/su
 
 | Input | Role | Required |
 | :--- | :--- | :--- |
-| `paper/draft.md` | SSOT manuscript, edited in place | yes |
+| `paper/draft.md` (or `paper/outline.md`) | SSOT manuscript (or bilingual outline after an `outline`-mode audit), edited in place | yes |
 | `paper/review/_inline_directives.md` | `D#` worklist from the extractor below | yes |
 | `paper/context/` (`01_facts.md`–`05_lit_matrix.md`) | sole number, equation and citation ground truth | yes |
 | `paper/review/comments.md` | `C#` / `TC#` advisor feedback, written by stage 06 | if present |
 | `paper/review/audit_report.md` | `A#` Reviewer #2 findings, written by stage 04 | if present |
 | `paper/gap_backlog.md` | `E#`/`F#`/`T#`/`L#` stub tracker | if present |
-| `references/ane_pne_style_policy.md` | Anti-AI-Slop cleanup and journal tone | `--pass 3` |
+| `references/ane_pne_style_policy.md` | Lexical & structural Anti-AI-Slop cleanup and journal tone | `--pass 3` / outline polish |
+| `references/storytelling_and_naming_checklist.md` | Cross-section consistency, storytelling closure, and terminology hygiene | `--pass 1`, `--pass 3`, outline revision |
 
 Tracking IDs, the freeze matrix, the six-surface checklist, and the change log template are in `references/revision_protocols.md`.
 

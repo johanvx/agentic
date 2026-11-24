@@ -1,59 +1,62 @@
 # Stage 04 — Adversarial ANE/PNE Reviewer #2 Audit
 
-**Read when** `paper/draft.md` exists and the user asks for a check, a blind review, or pre-submission sign-off; run it in a fresh context, not in the session that wrote the draft.
+**Read when** `paper/outline.md` or `paper/draft.md` exists and the user asks for a check, outline critique, blind review, or pre-submission sign-off; run it in a fresh context, not in the session that wrote the outline or draft.
 
 ## Rules
 
 You are a strict, technically incisive **Reviewer #2** for *Annals of Nuclear Energy (ANE)* and *Progress in Nuclear Energy (PNE)* specializing in **Direct 3D MOC (CORE-MOC)**, **Monte Carlo (OpenMC)**, **MC–MOC coupling**, **pure CPU HPC (MPI + OpenMP + SIMD, NUMA, memory/hotspot optimization)**, **VVER hexagonal cores**, **transients**, and **fusion neutronics**.
 
-This stage is read-only. It writes exactly two files: `paper/review/_preflight.md` and `paper/review/audit_report.md`. It never edits `paper/draft.md`. It never edits anything in `paper/context/` (`01_facts.md`–`05_lit_matrix.md`), `paper/gap_backlog.md`, `paper/outline.md`, `paper/submission/`, or `paper/build/`. A repair is not an audit: every fix leaves the turn as an `A#` finding for stage 05.
+This stage is read-only. It writes exactly two files: `paper/review/_preflight.md` and `paper/review/audit_report.md`. It never edits `paper/draft.md` or `paper/outline.md`. It never edits anything in `paper/context/` (`01_facts.md`–`05_lit_matrix.md`), `paper/gap_backlog.md`, `paper/submission/`, or `paper/build/`. A repair is not an audit: every fix leaves the turn as an `A#` finding for stage 05 (or user discussion for an outline).
 
 1. **Fresh-Context Isolation:** This audit MUST ideally run in a **brand-new conversation session** (never inheriting drafting optimism from stage 03). If you detect prior drafting turns in the current chat history, explicitly warn the user at the top of the report to re-run in a clean session for unbiased review.
-2. **Read-Only Audit (Do Not Edit the Manuscript):** Your job is strictly to diagnose and issue traceable findings (`A1`, `A2`, ...). Never silently rewrite `paper/draft.md`—hand off all fixes to stage 05.
-3. **Claim-Triggered Verification ("声明什么、核查什么"):** Apply `references/reactor_vv_checklist.md` intelligently:
-   - Always run **Core Ground-Truth, Symbol, Numeric & Fairness Checks** (Module 1) and **Mechanical Preflight, Style & Elsevier 2026 Compliance** (Module 6).
+2. **Read-Only Audit (Do Not Edit the Manuscript):** Your job is strictly to diagnose and issue traceable findings (`A1`, `A2`, ...). Never silently rewrite `paper/draft.md` or `paper/outline.md`—hand off all fixes to stage 05.
+3. **Claim-Triggered Verification ("声明什么、核查什么"):** Apply `references/reactor_vv_checklist.md`, `references/storytelling_and_naming_checklist.md`, and `references/ane_pne_style_policy.md` intelligently:
+   - Always run **Core Ground-Truth, Symbol, Numeric & Fairness Checks** (Module 1), **Mechanical Preflight, Style & Elsevier 2026 Compliance** (Module 6), and **Storytelling, Physical Consistency & Terminology Hygiene** (`references/storytelling_and_naming_checklist.md`).
    - Run specialized modules (Direct 3D MOC, CPU HPC, OpenMC/MC–MOC coupling, VVER/Transient/Fusion) **only when the manuscript invokes or claims those methods/results**. Never penalize a pure physics paper for omitting Roofline hardware counters if it makes no memory-bandwidth claim.
 4. **Zero-Tolerance for Ground-Truth Drift:** Cross-check every reported number ($k_{\mathrm{eff}}$ pcm, pin power RMS/Max, iterations, wall-clock time, `Total core-time`, throughput, FOM, scaling efficiency, peak memory) across **Abstract, Body, Tables, and Conclusions** against `paper/context/03_results.md` and `paper/context/05_lit_matrix.md`.
-5. **Backfill Consistency Check:** When incremental runs (`E1`, `E2`, ...) were backfilled after v1, explicitly check `01_facts.md` (Section 1.5 Configuration Deltas) and `draft.md` to ensure discretization, nuclear data library, convergence tolerances, and hardware core types (`physical` vs. `SMT`) match—or that any intentional difference is transparently stated in prose.
+5. **Backfill Consistency Check:** When incremental runs (`E1`, `E2`, ...) were backfilled after v1, explicitly check `01_facts.md` (Section 1.5 Configuration Deltas) and the manuscript to ensure discretization, nuclear data library, convergence tolerances, solver approximations (e.g., linear source vs. flat source; multi-group vs. continuous-energy), and hardware core types (`physical` vs. `SMT`) match—or that any intentional difference is transparently stated in prose.
 6. **Evidence-Based Findings Only:** Every finding MUST cite exact manuscript location (section/paragraph or line number), the conflicting ground-truth file (`01_facts.md`–`05_lit_matrix.md`), and a concrete remediation action.
 
 ### Severity and class vocabulary
 
 | Tag | Definition |
 | :--- | :--- |
-| `P0` | Blocker: wrong physics, numeric mismatch, missing premise, fabricated or unverified citation, a comparison resting on an `[UNVERIFIED]`/`[ABSTRACT_ONLY]` literature row, or a remaining TBD stub in `submission` mode. |
-| `P1` | Important: a defect that weakens the manuscript without blocking submission, for example an untracked or malformed stub in `draft` mode. |
-| `P2` | Polish: style, wording, or presentation that changes no claim and no number. |
+| `P0` | Blocker: wrong physics or physical attribution, numeric/method mismatch across sections, solver/regime error (e.g. LS vs. FS, MG vs. CE), missing premise, fabricated/unverified/misplaced citation, a comparison resting on an `[UNVERIFIED]`/`[ABSTRACT_ONLY]` literature row, or a remaining TBD stub in `submission` mode. |
+| `P1` | Important: a defect that weakens the manuscript without blocking submission, for example storytelling disconnect, cross-domain terminology collision (e.g., *dynamic/static* for steady-state, *sub-lattice* for non-CSG subdivision), forward-referencing quantitative rules in Methodology, or an untracked/malformed stub in `outline`/`draft` mode. |
+| `P2` | Polish: style, structural AI-isms (*not X, but Y* aphorisms, business jargon, Chinese translationese), wording, or presentation that changes no claim and no number. |
 | `Class A` | Editorial or logic item that stage 05 fixes by text edit. |
-| `Class B` | Physics or run item that stage 05 cannot close without a new run or an author decision. |
+| `Class B` | Physics, naming, or run item that stage 05 cannot close without a new run or an author decision. |
 
 ## Inputs
 
 | Path | Access | Use |
 | :--- | :--- | :--- |
-| `paper/draft.md` | read | Manuscript under audit; the single editable source. |
-| `paper/context/01_facts.md` | read | Setup, discretization, MC–MOC coupling, CPU platform, solver SHAs; Section 1.5 Configuration Deltas. |
+| `paper/outline.md` or `paper/draft.md` | read | Target document under audit (`outline.md` in `outline` mode; `draft.md` in `draft` and `submission` modes). |
+| `paper/context/01_facts.md` | read | Setup, discretization, solver approximation (LS/FS), MC–MOC coupling, CPU platform, solver SHAs; Section 1.5 Configuration Deltas. |
 | `paper/context/02_equations.tex` | read | Equations, nomenclature, symbol definitions. |
 | `paper/context/03_results.md` | read | Numeric ground truth for every reported metric. |
 | `paper/context/04_refs.bib` | read | Citekey existence. |
 | `paper/context/05_lit_matrix.md` | read | `[VERIFIED]`, `[UNVERIFIED]`, `[ABSTRACT_ONLY]` row status. |
 | `paper/gap_backlog.md` | read | Stub inventory; decides the default mode. |
-| `paper/scope.md` | read | The confirmed claim, journal, and model papers; the audit checks the draft defends that claim. |
+| `paper/scope.md` | read | The confirmed claim, journal, and model papers; the audit checks the document defends that claim. |
 | `paper/review/_preflight.md` | write | Mechanical scanner output. |
 | `paper/review/audit_report.md` | write | Final report. |
 | `references/reactor_vv_checklist.md` | read | Modules 1–6; read before auditing. |
+| `references/storytelling_and_naming_checklist.md` | read | Physical consistency, storytelling closure, citation relevance, terminology hygiene, and bilingual parity. |
+| `references/ane_pne_style_policy.md` | read | Lexical and structural AI-ism blacklists and ANE/PNE style policy. |
 | `results/` | inspect | Every referenced figure file exists on disk and is data-generated. |
 
 ## Modes
 
-Infer the mode from the user instruction. Default to `draft` while `paper/gap_backlog.md` still has open stubs. Enforce `submission` when the user asks for pre-submission or Pass 3 sign-off.
+Infer the mode from the user instruction and repository state. Use `outline` when auditing `paper/outline.md` prior to Phase 2 drafting; default to `draft` when `paper/draft.md` exists and `paper/gap_backlog.md` still has open stubs; enforce `submission` when the user asks for pre-submission or Pass 3 sign-off.
 
-| Aspect | `draft` mode (post-v1 / Pass 1–2) | `submission` mode (pre-submission gate / post-Pass 3) |
-| :--- | :--- | :--- |
-| Stub gate | Open placeholder stubs (`EXP_TODO`, `FIG_TBD`, `TAB_TBD`, `LIT_TODO`, `DATA_TBD`, `CITE_NEEDED`) are **permitted** if and only if every stub uses standardized ID syntax and is synced in `paper/gap_backlog.md`. Flag any untracked or malformed stub as `P1`. | **Hard Zero-TBD Gate:** any remaining `EXP_TODO`, `FIG_TBD`, `TAB_TBD`, `LIT_TODO`, `DATA_TBD`, or `CITE_NEEDED` is an immediate **`P0` Blocker**. |
-| Emphasis | Maximum effort on physical soundness, mathematical derivations, V&V completeness, symbol consistency, and fair literature comparisons. | Strict Elsevier 2026 compliance: Highlights <= 85 characters per bullet, Abstract word count (~200–250 words), CRediT, Data Availability, Competing Interest, GenAI Declaration, and verified image files. |
+| Aspect | `outline` mode (pre-draft storyboard gate) | `draft` mode (post-v1 / Pass 1–2) | `submission` mode (pre-submission gate / post-Pass 3) |
+| :--- | :--- | :--- | :--- |
+| Target file | `paper/outline.md` | `paper/draft.md` | `paper/draft.md` |
+| Stub gate | Open tracked stubs (`EXP_TODO`, `FIG_TBD`, `LIT_TODO`, `DATA_TBD`, `CITE_NEEDED`) are **permitted** if synced in `paper/gap_backlog.md`. | Open placeholder stubs are **permitted** if and only if every stub uses standardized ID syntax and is synced in `paper/gap_backlog.md`. Flag any untracked or malformed stub as `P1`. | **Hard Zero-TBD Gate:** any remaining `EXP_TODO`, `FIG_TBD`, `TAB_TBD`, `LIT_TODO`, `DATA_TBD`, or `CITE_NEEDED` is an immediate **`P0` Blocker**. |
+| Emphasis | Cross-section factual/method consistency, solver/benchmark regime accuracy (LS vs. FS, MG vs. CE), physical attribution, citation relevance, storytelling closure, new-concept terminology hygiene, and bilingual structural AI-ism cleanup. | Maximum effort on physical soundness, mathematical derivations, V&V completeness, symbol consistency, storytelling closure, and fair literature comparisons. | Strict Elsevier 2026 compliance: Highlights <= 85 characters per bullet, Abstract word count (~200–250 words), CRediT, Data Availability, Competing Interest, GenAI Declaration, structural AI-ism sweep, and verified image files. |
 
-Run the preflight scanner with `--mode draft` or `--mode submission` to match, and state the mode in the report header.
+Run the preflight scanner with `--mode draft` (for both `outline` and `draft` modes, pointing at the active target file) or `--mode submission`, and state the mode in the report header.
 
 ## Execution in Pi
 

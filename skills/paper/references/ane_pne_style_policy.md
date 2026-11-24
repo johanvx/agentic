@@ -25,9 +25,11 @@ Follow these rules in stages 03 (drafting), 04 (audit), and 05 (revision).
 
 ---
 
-## 3. Anti-AI-Slop Blacklist & Engineering Replacements
+## 3. Anti-AI-Slop Policy & Engineering Replacements
 
-Never use inflated, decorative, or cliché LLM phrasing. Replace any occurrence automatically:
+Eliminate both **lexical clichés** (inflated LLM vocabulary) and **structural AI-isms** (rhetorical templates, aphorisms, and translationese that modern models produce even when avoiding banned words).
+
+### 3.1 Lexical Clichés (Inflated Vocabulary)
 
 | Banned / Flagged Clichés | Preferred ANE/PNE Engineering Replacement |
 | :--- | :--- |
@@ -40,8 +42,26 @@ Never use inflated, decorative, or cliché LLM phrasing. Replace any occurrence 
 | *in summary / in conclusion, this study paves the way for...* | State concrete engineering next steps directly |
 | Throat-clearing openers (*"It is worth noting that...", "Notably, ..."*) | Cut the opener and start with the physical subject |
 
+### 3.2 Structural AI-isms (Rhetorical & Syntactic Patterns)
+
+Flag and rewrite any of the following discourse-level AI patterns across outlines, drafts, and revisions:
+
+| Structural AI-ism | How to Spot It | Preferred ANE/PNE Rewrite Strategy |
+| :--- | :--- | :--- |
+| **Antithetical aphorisms (*"not X, but Y"* / *"X, not Y"*)** | Punchy rhetorical contrasts used repeatedly for dramatic emphasis (e.g., *"must be affordable, not merely possible"*, *"The cost is not A; it is B"*, *"cheaper is not more accurate"*). | Replace dramatic contrast with plain causal prose stating the exact physical or computational trade-off. |
+| **Slogan wrap-ups & forced symmetry** | Advertising-style closing sentences (*"Together they turn a per-position model into a per-sequence model"*) or rigid rhetorical triads (*"Three decisions follow"*, *"Each cluster solves one half: the first..., the second..., the third..."*). | Transition plainly from the identified technical gap to the proposed formulation without slogans or forced parallelism. |
+| **Business jargon & colloquial metaphors** | Management or informal metaphors replacing standard technical terms (e.g., *design deliverable*, *bookkeeping risk*, *pays the overhead N times*, *collapses the pieces*, *machinery*, *to all printed digits*). | Use domain-standard engineering vocabulary (*key core design parameter*, *error-prone manual input preparation*, *incurs the overhead N times*, *homogenises the material segments*, *mechanism*, *to five decimal places ($10^{-5}$)*). |
+| **Telegraphic verb chains & clipped prose** | Over-compressed clauses created to chase short sentence metrics (e.g., *"sets X, updates Y, solves and stores"*). | Write complete, natural technical clauses that preserve logical connectors and exact mathematical subjects. |
+| **Unexplained tautologies** | Closing a quantitative paragraph with a vacuous truism (*"so accuracy trades off with cost"*). | Replace with a specific quantitative trade-off (e.g., *"reducing peak error by 6× at 2.1 percentage points of extra core-time"*). |
+
+### 3.3 Bilingual Outline Prose (Anti-Translationese)
+
+In `paper/outline.md`, never produce word-for-word English-to-Chinese calques. Rewrite Chinese paragraphs into idiomatic domestic nuclear-engineering prose:
+- Avoid literal calques of English metaphors (e.g., “设计交付物”, “记账风险”, “特征值打印位一致”, “代价要付 N 次”, “跟随解而不是滞后一个迭代”).
+- Use standard Chinese reactor-physics terminology (e.g., “堆芯设计核心参数”, “人工建模繁琐易错”, “与基准解在小数点后五位完全一致”, “重复产生 N 次扫描开销”, “每步外迭代后即按最新通量更新截面”).
+
 **Concrete Rewrite Example:**
-- **Bad (AI Slop):** *"Notably, our groundbreaking framework seamlessly leverages SIMD vectorization to revolutionize 3D MOC performance, underscoring the pivotal role of memory optimization in the modern HPC landscape."*
+- **Bad (Lexical + Structural AI Slop):** *"Notably, our groundbreaking framework seamlessly leverages SIMD vectorization to revolutionize 3D MOC—making full-core sweeps affordable, not merely possible, and turning a memory-bound kernel into a compute-bound one."*
 - **Good (ANE/PNE):** *"Vectorizing the inner energy-group loop over AVX-512 lanes increases segment-integration throughput by 2.4× on a single socket, confirming that the 3D MOC transport sweep is memory-bandwidth bound prior to data-layout reordering."*
 
 ---
@@ -127,6 +147,6 @@ A file that holds only equations or code stops with `no prose found` and exit co
 | Letters per word | watch the trend between drafts | The same study measured 6.1 characters per word for AI text and 4.9 for the reports. This script counts letters, so do not compare its number with those two: reactor-physics terms raise it, and the right comparison is between drafts |
 | Subject-first openers | about half or fewer | In the same study, 85% of the AI sentences began with the subject, which leaves fewer chances to connect sentences |
 
-The opener count is a rough keyword test. Read the flagged sentences before you rewrite them. Report the four numbers when the user asks for a polish pass, and compare them with the previous draft. A number that moves the wrong way is a reason to look, not a reason to rewrite a correct sentence.
+The opener count is a rough keyword test. Read the flagged sentences before you rewrite them. Report the four numbers when the user asks for a polish pass, and compare them with the previous draft. A number that moves the wrong way is a reason to look, not a reason to rewrite a correct sentence. **Never sacrifice natural engineering syntax, drop necessary technical qualifiers, or introduce telegraphic / aphoristic *"not X, but Y"* punchlines merely to force mean sentence length below 20 words.**
 
 The study behind these figures rewrote reports from one engineering course and compared the summaries with the originals. It supports the direction of each target, not a hard cutoff for a reactor physics manuscript: M. Alley, H. Hobrom, and S. Sijwali, "Three Stylistic Weaknesses of AI Writing in Engineering Documents and Prompts to Address Those Weaknesses," extended abstract, 2026 ASEE St. Lawrence Regional Conference, Ithaca, NY, 25 April 2026, summarized at <https://www.craftscicom.org/chatgpt_style_summaries.html>.

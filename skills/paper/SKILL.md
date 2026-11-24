@@ -1,6 +1,6 @@
 ---
 name: paper
-description: "Six gated stages for ANE/PNE nuclear engineering manuscripts: page-anchored literature matrix, solver-log ground truth, evidence-led Introduction outline for advisor or peer discussion, bilingual storyboard and reverse-order English draft, adversarial fresh-context audit, minimal-diff three-pass revision with cross-section ripple sync, native-OMML DOCX and elsarticle builds, advisor comment and tracked-change extraction. Use for a Direct 3D MOC, OpenMC, or CPU HPC reactor physics paper, including the former paper-01-lit through paper-06-docx stages, and when asked to draft, audit, revise, compile, or submit one."
+description: "Six gated stages for ANE/PNE nuclear engineering manuscripts: page-anchored literature matrix, solver-log ground truth, evidence-led Introduction outline for advisor or peer discussion, bilingual storyboard and reverse-order English draft, adversarial fresh-context audit (outline, draft, submission), minimal-diff three-pass revision with cross-section ripple sync, native-OMML DOCX and elsarticle builds, advisor comment and tracked-change extraction. Use for a Direct 3D MOC, OpenMC, or CPU HPC reactor physics paper, including the former paper-01-lit through paper-06-docx stages, and when asked to draft, audit, revise, compile, or submit one."
 compatibility: "pandoc and pandoc-crossref for DOCX and LaTeX builds; poppler (pdftotext) to index PDFs; Python 3 standard library for every script; network access for the literature verifier and the first DOCX build."
 ---
 
@@ -20,8 +20,9 @@ Read the paper repository before acting. The stage follows from the files that e
 | `paper/lit/pdfs/` holds PDFs, and `paper/context/05_lit_matrix.md` is thin or missing | 01 literature |
 | `paper/context/01_facts.md` is missing, or `logs/` and `results/` hold new inputs | 02 ground truth |
 | `paper/context/` is complete, and `paper/outline.md` is missing | 03 drafting, phase 1 storyboard |
+| `outline.md` exists and the user wants a check, critique, or polish before drafting | 04 audit (`outline` mode), then 05 revision if edits are requested |
 | `outline.md` exists and is approved, and `draft.md` is missing or partial | 03 drafting, phase 2 draft |
-| `draft.md` exists and the user wants a check | 04 audit |
+| `draft.md` exists and the user wants a check | 04 audit (`draft` or `submission` mode) |
 | `review/audit_report.md`, `review/comments.md`, an inline `<!-- AI: ... -->` directive, or an open ID in `gap_backlog.md` | 05 revision |
 | `draft.md` is ready for Word or LaTeX | 06 build |
 
@@ -50,8 +51,8 @@ The full contract, including the repository layout, the Elsevier invariants, and
 | 01 literature | `references/stages/01-lit.md` | `Init`, `Append` | `context/04_refs.bib`, `context/05_lit_matrix.md`, `lit/verify_queue.md` | a human flips `[UNVERIFIED]` to `[VERIFIED]` |
 | 02 ground truth | `references/stages/02-context.md` | `Init`, `Sync` | `context/01_facts.md`, `02_equations.tex`, `03_results.md` | every number has a source path |
 | 03 drafting | `references/stages/03-draft.md` | phase 0 intake, phase 1, phase 2 | `scope.md`, `outline.md`, `draft.md`, `gap_backlog.md` | scope confirmed, then human approval after the outline, then four sub-stages |
-| 04 audit | `references/stages/04-audit.md` | `draft`, `submission` | `review/_preflight.md`, `review/audit_report.md` | read-only, findings only |
-| 05 revision | `references/stages/05-revise.md` | `--backfill`, `--pass 1`, `2`, `3` | patched `draft.md`, `review/changelog_vN.md`, `submission/*` | `git diff` reviewed before commit |
+| 04 audit | `references/stages/04-audit.md` | `outline`, `draft`, `submission` | `review/_preflight.md`, `review/audit_report.md` | read-only, findings only |
+| 05 revision | `references/stages/05-revise.md` | `--backfill`, `--pass 1`, `2`, `3` | patched `outline.md`/`draft.md`, `review/changelog_vN.md`, `submission/*` | `git diff` reviewed before commit |
 | 06 build | `references/stages/06-docx.md` | docx, elsarticle, comments | `build/*.docx`, `build/*.tex`, `review/comments.md` | a Zero-TBD audit before the submission build |
 
 After you load a stage file, read the domain references that stage names. Each stage file lists them.

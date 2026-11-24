@@ -23,7 +23,8 @@ You are a senior nuclear reactor physics technical writer. The target journal is
 - `references/introduction.md` — the five-paragraph Introduction, its word budgets, inline citation discipline, and the outline-stage requirement. Read it before writing `Sec. 1` in phase 1 and again at stage 2C.
 - `paper/context/01_facts.md`, `02_equations.tex`, `03_results.md`, `04_refs.bib`, `05_lit_matrix.md` — the only ground truth. Read all available files before drafting.
 - `references/storyboard_template.md` — paragraph-level skeleton, stub table, and crossref anchor conventions. Follow it for `paper/outline.md`.
-- `references/ane_pne_style_policy.md` — journal tone, reactor-physics and HPC precision rules, the anti-AI-slop blacklist, the prose metrics of §5, and the Elsevier 2026 statements.
+- `references/ane_pne_style_policy.md` — journal tone, reactor-physics and HPC precision rules, lexical and structural anti-AI-slop blacklists, the prose metrics of §5, and the Elsevier 2026 statements.
+- `references/storytelling_and_naming_checklist.md` — cross-section consistency, solver/benchmark fidelity, storytelling closure, citation relevance, new-concept terminology hygiene, and bilingual outline parity. Check every item before presenting `paper/outline.md` or finishing Phase 2.
 - `references/manuscript-contract.md` — repository layout, ID vocabulary, and Elsevier invariants.
 - Phase 2 inputs are the approved `paper/outline.md` and `paper/gap_backlog.md`. Treat `paper/context/` as read-only.
 
@@ -80,6 +81,7 @@ For Sec. 1, use `references/introduction.md` to develop the argument and identif
 
 Present a brief summary of the outline structure and the open backlog IDs (`E#`, `F#`, `T#`, `L#`, plus `[DATA_TBD]` and `[CITE_NEEDED]`). Tell the user they can now:
 
+- run a fresh-context **stage 04 audit in `outline` mode** (`references/stages/04-audit.md`) to catch factual/physical contradictions, storytelling gaps, terminology collisions, and structural AI-isms before advisor review;
 - edit `paper/outline.md` directly, or compile `outline.md` to DOCX through stage 06 for advisor sign-off;
 - reply **"Approve outline / 开始写初稿"** (with any adjustments) to unlock phase 2.
 
