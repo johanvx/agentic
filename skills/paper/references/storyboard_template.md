@@ -16,7 +16,8 @@ before writing the outline, so the Word file needs no repair afterwards.
    still says plan, draft, outline, storyboard, 待定, 草稿, or 提纲 stops the build.
 2. **One paragraph is 1 to 3 English sentences.** The next line is the Chinese
    translation of that paragraph. No `[EN]` or `[ZH]` marker, no `要点`, `占位`, or
-   `P1` label, and no explanatory sentence about the paragraph.
+   `P1` label, and no explanatory sentence about the paragraph. The Introduction is
+   the exception: its own rule is rule 10.
 3. **One list level.** Contributions and Highlights may be lists. A body paragraph
    is never a list item. Flatten any indented list.
 4. **Highlights are 3 to 5 English bullets**, each at most 85 characters including
@@ -27,11 +28,20 @@ before writing the outline, so the Word file needs no repair afterwards.
 6. **Every anchor gets one explanation line.** The first time `@eq:`, `@fig:`, or
    `@tbl:` appears, add a line below the Chinese line. The line starts with the
    anchor, then one Chinese sentence that says what the object contains.
-7. **Citations appear only in References.** No inline note in the body. List each
-   citekey on its own line, with a Chinese line below it that gives its use.
+7. **A citation sits in the sentence and again in References.** Write
+   `[@boyd2014_openmoc]` or `[@key1; @key2]` in the English sentence and in its
+   Chinese line, so the advisor reads the claim and its support together. Then list
+   each key once in References, on its own line, with a Chinese line below it that
+   gives its use. No other inline note.
 8. **A decision for the author is an HTML comment**, written after the Chinese
    line. The DOCX renders it as a gray italic `注：` line.
 9. **No `---` separator.** Headings separate sections.
+10. **The Introduction runs five full paragraphs.** Follow
+    `references/introduction.md`: the five reader questions with their word
+    budgets, 12 to 18 citekeys, and inline citations. A topic-sentence list does not
+    satisfy this section. The outline version is provisional, because stage 2C
+    rewrites it against the final results; keep `[DATA_TBD]` and `[CITE_NEEDED]`
+    inside the sentence while the evidence is missing.
 
 ## Placeholder tags
 
@@ -47,7 +57,9 @@ before writing the outline, so the Word file needs no repair afterwards.
 Every ID also appears in `paper/gap_backlog.md`. Stage 03 runs
 `extract_gap_backlog.py` to sync it.
 
-For Sec. 1, follow `references/introduction.md`. The short example below illustrates formatting, not the required depth of argument. Its numbers are illustrative, not manuscript evidence.
+For Sec. 1, follow `references/introduction.md` and rule 10. The short example
+below illustrates formatting, not the required depth of argument. Its numbers are
+illustrative, not manuscript evidence.
 
 ## Copyable skeleton
 
@@ -92,9 +104,9 @@ strongly heterogeneous control rods.
 <!-- 确认是否保留 2D/1D 对比：审稿人可能要求定量说明轴向泄漏误差。 -->
 
 This work couples a Direct 3D MOC solver with a rod-movement model and measures
-both accuracy and throughput on the C5G7 benchmark.
+both accuracy and throughput on the C5G7 benchmark [@boyd2014_openmoc].
 
-本文把 Direct 3D MOC 求解器与控制棒移动模型耦合，在 C5G7 基准题上同时测量精度与吞吐量。
+本文把 Direct 3D MOC 求解器与控制棒移动模型耦合，在 C5G7 基准题上同时测量精度与吞吐量 [@boyd2014_openmoc]。
 
 # 2. Methodology
 

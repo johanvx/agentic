@@ -32,6 +32,7 @@ The outline has a gate of its own. When the author describes the work only in ch
 | `references/stages/05-revise.md` | Minimal-diff revision, backfill, ripple sync, submission pack |
 | `references/stages/06-docx.md` | DOCX build, `elsarticle` export, advisor comment extraction |
 | `references/intake.md` | Pre-outline interview: starting state, question batches, keywords, model papers, `paper/scope.md` schema |
+| `references/introduction.md` | Introduction argument, five-paragraph budgets, citation discipline, reader review |
 | `references/manuscript-contract.md` | The per-repository contract, copied to `AGENTS.md` |
 | `references/lit_matrix_schema.md` | 12-column literature matrix and queue templates |
 | `references/context_templates.md` | `01_facts.md`, `02_equations.tex`, `03_results.md` sections |

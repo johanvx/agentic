@@ -20,6 +20,8 @@ Follow these rules in stages 03 (drafting), 04 (audit), and 05 (revision).
 4. **Core-Time & Hardware Transparency:** When reporting **Total core-time** (`core·s` or `core·h`), state the exact core count (`MPI ranks × OpenMP threads`) and whether cores are **physical cores** or **SMT logical threads**.
 5. **Cross-Paper Fairness:** Never compare wall-clock times or speedups against prior literature without explicitly noting differences in discretization (ray spacing, angles, energy groups, convergence tolerance) and hardware generation.
 6. **Symbol Discipline:** Define every symbol upon first appearance in prose and keep notation 100% consistent with `paper/context/02_equations.tex`.
+7. **No False Precision:** Report a number at the precision the comparison supports. A difference of one or two significant digits is written with those digits, for example `0.3 pcm`, not `0.312 pcm`. The log may carry more digits than the claim can defend.
+8. **Percent versus Percentage Point:** A change from 91% to 85% is six **percentage points**, not six percent. A relative change is a percentage. State which one the sentence reports. These reporting rules follow Heiser's benchmarking guidance.
 
 ---
 

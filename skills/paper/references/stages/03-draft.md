@@ -20,6 +20,7 @@ You are a senior nuclear reactor physics technical writer. The target journal is
 
 - `paper/scope.md` — the confirmed claim, target journal, literature position, and model papers. Phase 0 writes it.
 - `references/intake.md` — question batches, keyword axes, scoping search, and the scope schema. Read it before phase 0.
+- `references/introduction.md` — the five-paragraph Introduction, its word budgets, inline citation discipline, and the outline-stage requirement. Read it before writing `Sec. 1` in phase 1 and again at stage 2C.
 - `paper/context/01_facts.md`, `02_equations.tex`, `03_results.md`, `04_refs.bib`, `05_lit_matrix.md` — the only ground truth. Read all available files before drafting.
 - `references/storyboard_template.md` — paragraph-level skeleton, stub table, and crossref anchor conventions. Follow it for `paper/outline.md`.
 - `references/ane_pne_style_policy.md` — journal tone, reactor-physics and HPC precision rules, the anti-AI-slop blacklist, the prose metrics of §5, and the Elsevier 2026 statements.
@@ -58,7 +59,8 @@ Run this before any storyboard work when `paper/scope.md` is missing, or when th
 2. **Ask for the claim and the journal.** One sentence the paper must defend, and ANE or PNE. Do not answer either question for the author.
 3. **Run the literature pass when no survey exists.** Derive two to four keyword sets, confirm them with the author, run the scoping search, group the candidates, and keep the nearest works and the gap. This pass screens titles and abstracts only. The full-text 12-column matrix stays stage 01.
 4. **Pick two or three model papers.** One for structure, one as the comparison baseline, one for figures and tables. Record why each was chosen.
-5. **Write `paper/scope.md` and stop.** Present it and wait for confirmation.
+5. **Dissect the structure model's Introduction.** Read that paper's Introduction paragraph by paragraph. Record in `paper/scope.md` under `Model paper introduction anatomy` what action each paragraph performs and how many citations it carries. Follow `references/introduction.md` §"Dissect one model paper before writing".
+6. **Write `paper/scope.md` and stop.** Present it and wait for confirmation.
 
 **Gate:** no `paper/outline.md` is written before `paper/scope.md` exists and the author confirms the claim, the journal, and the model papers. An unanswered question stays `[USER_CONFIRM]`, and the agent never answers one for the author.
 
@@ -66,7 +68,7 @@ Phase 0 runs even when `paper/context/` is incomplete. Stage 02 fills the number
 
 ## Phase 1 — bilingual paragraph storyboard
 
-For Sec. 1, use `references/introduction.md` to develop the argument and identify the decision to discuss. Apply this also when revisiting an unapproved outline.
+For Sec. 1, use `references/introduction.md` to develop the argument and identify the decision to discuss. Write it as five full paragraphs of complete sentences with inline citations, not as a topic-sentence list, and state in the outline that stage 2C rewrites it against the final results. Apply this also when revisiting an unapproved outline.
 
 1. **Audit context readiness.** Check which files in `paper/context/` exist. Flag any `[UNVERIFIED]` rows in `05_lit_matrix.md` and any `[USER_CONFIRM]` items in `01_facts.md`.
 2. **Write the storyboard in the draft layout.** Follow `references/storyboard_template.md` exactly. The first H1 is the final paper title, then Abstract, Keywords, Highlights, the numbered sections, the back matter, and References. Each paragraph is one to three English sentences, with its Chinese translation on the next line and no label of any kind. Anchor lines, Highlights, and References follow the template.
@@ -103,8 +105,9 @@ Never generate an entire paper in a single unstructured pass from Title to Concl
 ### Stage 2C — Introduction & Related Work (`Sec. 1`)
 
 - Now that Methodology and Results are locked, write `Sec. 1` using only verified entries from `04_refs.bib` and `05_lit_matrix.md`.
-- Preserve the approved argument from the outline. Recheck its proposed answer against the actual results. Narrow claims that the results do not support.
-- Structure: Domain significance -> Specific technical bottleneck (with quantitative citations) -> Critical review of existing solutions & limitations (for example 2D/1D leakage limits, memory/NUMA walls, resonance module complexity) -> Clear bulleted **Contributions** that map 1-to-1 to what `Sec. 2` and `Sec. 3` actually deliver.
+- Follow `references/introduction.md`. The section runs five paragraphs: the operational requirement, the mechanism-level and literature obstacles, the clustered critique of prior work, this paper's design decisions, and the contributions with the paper organization.
+- Rewrite the outline's provisional Introduction against the final results. Keep the sequence of arguments and the design decisions, recheck the proposed answer, and replace every `[DATA_TBD]` and `[CITE_NEEDED]` with verified content. Narrow any claim that the results do not support.
+- Cite 12 to 18 keys inside the paragraphs, discuss four to six of them in detail, and cite the rest in groups. Every contribution maps to a methods paragraph and to a criterion, figure, or table in `Sec. 2` or `Sec. 3`.
 - If a background claim needs an extra paper not in `04_refs.bib`, insert `[CITE_NEEDED: <topic>]`.
 
 ### Stage 2D — Title, Abstract, Conclusions, Highlights & Elsevier Back Matter

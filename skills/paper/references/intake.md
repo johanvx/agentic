@@ -50,6 +50,7 @@ If the opening message already answers an item, record it and do not ask again. 
 
 6. 这个方法与谁比较最合适，你手头有没有想对标的文章？
 7. 有没有你喜欢的行文或作图风格的文章，给一两个标题即可。
+8. 有没有你欣赏的引言写法，给一篇例文或标题即可。
 
 Never answer these questions for the author. An unknown stays `[USER_CONFIRM]` in `paper/scope.md`.
 
@@ -124,6 +125,12 @@ One sentence the paper must defend.
 - `[@key]` — structure.
 - `[@key]` — comparison baseline.
 - `[@key]` — figures and tables.
+
+## Model paper introduction anatomy
+
+- P1 — action, citation count.
+- P2 — action, citation count.
+- ... one line per paragraph of the model introduction.
 
 ## Keyword sets used
 
