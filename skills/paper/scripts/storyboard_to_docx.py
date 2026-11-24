@@ -68,19 +68,28 @@ LEGACY_PAIR_RE = re.compile(
 CHAR_COUNT_RE = re.compile(r"\s*[（(]\s*`?\s*\d*\s*chars?\s*`?\s*[)）]", re.IGNORECASE)
 CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 
-STUB_RE = re.compile(
-    r"\[((?:EXP_TODO|FIG_TBD|TAB_TBD|LIT_TODO|DATA_TBD|CITE_NEEDED)[^\]\n]*)\]"
-)
-CITE_SPAN_RE = re.compile(r"\[(@[A-Za-z0-9_:.\-]+(?:\s*;\s*@[A-Za-z0-9_:.\-]+)*)\]")
-ANCHOR_SPAN_RE = re.compile(r"(?<![\w\[@\\])@((?:fig|tbl|eq|sec|lst):[A-Za-z0-9_\-]+)")
-BARE_CITE_SPAN_RE = re.compile(r"(?<![\w\[@\\])@([a-z][a-z0-9]*\d{4}_[A-Za-z0-9_]+)")
-# Tags are often wrapped in backticks in older outlines. The backticks mark code,
-# not content, so they are removed before the run is coloured.
-TICKED_TAG_RE = re.compile(
-    r"`(\[@[A-Za-z0-9_:.\-; @]+?\]"
-    r"|@(?:fig|tbl|eq|sec|lst):[A-Za-z0-9_\-]+"
-    r"|@[a-z][a-z0-9]*\d{4}_[A-Za-z0-9_]+"
-    r"|\[(?:EXP_TODO|FIG_TBD|TAB_TBD|LIT_TODO|DATA_TBD|CITE_NEEDED)[^`\n]*\])`"
+# The tag patterns are assembled once, so the colouring below can match all of them
+# in a single pass. A stub spec may itself hold a citekey, as in
+# `[CITE_NEEDED: @boyd2014_openmoc]`, so the stub branch must win at that position.
+STUB_PATTERN = r"\[(?:EXP_TODO|FIG_TBD|TAB_TBD|LIT_TODO|DATA_TBD|CITE_NEEDED)[^\]\n]*\]"
+CITE_PATTERN = r"\[@[A-Za-z0-9_:.\-]+(?:\s*;\s*@[A-Za-z0-9_:.\-]+)*\]"
+ANCHOR_PATTERN = r"(?<![\w\[@\\])@(?:fig|tbl|eq|sec|lst):[A-Za-z0-9_\-]+"
+BARE_CITE_PATTERN = r"(?<![\w\[@\\])@[a-z][a-z0-9]*\d{4}_[A-Za-z0-9_]+"
+TAG_UNIT = f"(?:{STUB_PATTERN}|{CITE_PATTERN}|{ANCHOR_PATTERN}|{BARE_CITE_PATTERN})"
+# A code span that holds nothing but tags. Those backticks mark content, not code,
+# so the span loses them and keeps the colour.
+TAG_ONLY_RE = re.compile(rf"\s*{TAG_UNIT}(?:\s*[,;]?\s*{TAG_UNIT})*\s*")
+# One pass, one pattern. re.sub never rescans its own replacement, so a run inserted
+# for a citation cannot be matched again by a later pattern, and no XML is escaped
+# twice. The code-span branch comes first, so inline code such as `Geometry.cpp` is
+# protected from tag matching. Two chained passes used to keep the backticks of
+# `[@a] [@b]` in the DOCX, and the span then swallowed the rest of the sentence.
+TAG_RE = re.compile(
+    rf"(?P<code>`(?P<codeinner>[^`\n]*)`)"
+    rf"|(?P<stub>{STUB_PATTERN})"
+    rf"|(?P<cite>{CITE_PATTERN})"
+    rf"|(?P<anchor>{ANCHOR_PATTERN})"
+    rf"|(?P<bare>{BARE_CITE_PATTERN})"
 )
 # A title that still says any of these is not a final name.
 UNFINAL_TITLE_RE = re.compile(
@@ -140,13 +149,22 @@ def split_notes(line: str) -> tuple[str, list[str]]:
 
 
 def colorize(text: str) -> str:
-    """Marks stub tags red bold and citation or reference tags dark blue."""
-    text = TICKED_TAG_RE.sub(lambda m: m.group(1), text)
-    text = CITE_SPAN_RE.sub(lambda m: xml_run("[" + m.group(1) + "]", REF_COLOR), text)
-    text = ANCHOR_SPAN_RE.sub(lambda m: xml_run("@" + m.group(1), REF_COLOR), text)
-    text = BARE_CITE_SPAN_RE.sub(lambda m: xml_run("@" + m.group(1), REF_COLOR), text)
-    text = STUB_RE.sub(lambda m: xml_run("[" + m.group(1) + "]", PLACEHOLDER_COLOR, bold=True), text)
-    return text
+    """Marks stub tags red bold and citation or reference tags dark blue, in one pass.
+
+    A code span protects its content. A span that holds only tags loses its
+    backticks and keeps the colour, because those backticks mark a tag that an older
+    outline wrapped in code style, not code.
+    """
+
+    def replace(match: re.Match[str]) -> str:
+        if match.group("code") is not None:
+            inner = match.group("codeinner")
+            return colorize(inner) if TAG_ONLY_RE.fullmatch(inner) else match.group(0)
+        if match.group("stub") is not None:
+            return xml_run(match.group("stub"), PLACEHOLDER_COLOR, bold=True)
+        return xml_run(match.group("cite") or match.group("anchor") or match.group("bare"), REF_COLOR)
+
+    return TAG_RE.sub(replace, text)
 
 
 def drop_legacy_markers(text: str) -> str:
