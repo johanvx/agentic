@@ -25,7 +25,7 @@ Read `references/revision_protocols.md` before any revision. Read `references/su
 
 | Input | Role | Required |
 | :--- | :--- | :--- |
-| `paper/draft.md` (or `paper/outline.md`) | SSOT manuscript (or bilingual outline after an `outline`-mode audit), edited in place | yes |
+| `paper/draft.md` (or `paper/outline.md`) | SSOT manuscript (or outline after an `outline`-mode audit), edited in place | yes |
 | `paper/review/_inline_directives.md` | `D#` worklist from the extractor below | yes |
 | `paper/context/` (`01_facts.md`–`05_lit_matrix.md`) | sole number, equation and citation ground truth | yes |
 | `paper/review/comments.md` | `C#` / `TC#` advisor feedback, written by stage 06 | if present |

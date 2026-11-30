@@ -88,6 +88,6 @@ Before ending the turn, verify:
 
 ## Next stage
 
-Stage 03 reads `paper/context/` as its only ground truth. It produces the bilingual storyboard (`paper/outline.md`) behind the human gate, then the English draft (`paper/draft.md`). It cites only the metrics that prove the thesis, so `03_results.md` stays broader than the manuscript.
+Stage 03 reads `paper/context/` as its only ground truth. It produces the advisor overview outline (`paper/outline.md`) behind the human gate, then the English draft (`paper/draft.md`). It cites only the metrics that prove the thesis, so `03_results.md` stays broader than the manuscript.
 
 End the turn with three items: the artifacts written (`01_facts.md`, `02_equations.tex`, `03_results.md`, plus `_parsed_logs.md`), the quality gate result, and the single next action. Reply in the user's language.

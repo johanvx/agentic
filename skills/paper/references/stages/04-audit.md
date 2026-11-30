@@ -22,8 +22,8 @@ This stage is read-only. It writes exactly two files: `paper/review/_preflight.m
 | Tag | Definition |
 | :--- | :--- |
 | `P0` | Blocker: wrong physics or physical attribution, numeric/method mismatch across sections, solver/regime error (e.g. LS vs. FS, MG vs. CE), missing premise, fabricated/unverified/misplaced citation, a comparison resting on an `[UNVERIFIED]`/`[ABSTRACT_ONLY]` literature row, or a remaining TBD stub in `submission` mode. |
-| `P1` | Important: a defect that weakens the manuscript without blocking submission, for example storytelling disconnect, cross-domain terminology collision (e.g., *dynamic/static* for steady-state, *sub-lattice* for non-CSG subdivision), forward-referencing quantitative rules in Methodology, or an untracked/malformed stub in `outline`/`draft` mode. |
-| `P2` | Polish: style, structural AI-isms (*not X, but Y* aphorisms, business jargon, Chinese translationese), wording, or presentation that changes no claim and no number. |
+| `P1` | Important: a defect that weakens the manuscript without blocking submission, for example storytelling disconnect, cross-domain terminology collision (e.g., *dynamic/static* for steady-state, *sub-lattice* for non-CSG subdivision), unverified non-standard journal terminology (e.g., *cusping mitigation* instead of *cusping correction*/*treatment*/*decusping*), forward-referencing quantitative rules in Methodology, bare topical outline headings without takeaways, or an untracked/malformed stub in `outline`/`draft` mode. |
+| `P2` | Polish: style, English structural AI-isms (*not X, but Y* aphorisms, business jargon), Chinese domain AI-isms (policy/corporate buzzwords such as “治理策略”“痛点”“协同”“洞察”“核心权衡”“零XX”, slogan headers, inflated modifiers), wording, or presentation that changes no claim and no number. |
 | `Class A` | Editorial or logic item that stage 05 fixes by text edit. |
 | `Class B` | Physics, naming, or run item that stage 05 cannot close without a new run or an author decision. |
 
@@ -42,19 +42,19 @@ This stage is read-only. It writes exactly two files: `paper/review/_preflight.m
 | `paper/review/_preflight.md` | write | Mechanical scanner output. |
 | `paper/review/audit_report.md` | write | Final report. |
 | `references/reactor_vv_checklist.md` | read | Modules 1–6; read before auditing. |
-| `references/storytelling_and_naming_checklist.md` | read | Physical consistency, storytelling closure, citation relevance, terminology hygiene, and bilingual parity. |
-| `references/ane_pne_style_policy.md` | read | Lexical and structural AI-ism blacklists and ANE/PNE style policy. |
+| `references/storytelling_and_naming_checklist.md` | read | Physical consistency, storytelling closure, citation relevance, ANE/PNE terminology verification, and outline quality. |
+| `references/ane_pne_style_policy.md` | read | English and Chinese anti-AI-slop rules, journal-corpus terminology verification, and ANE/PNE style policy. |
 | `results/` | inspect | Every referenced figure file exists on disk and is data-generated. |
 
 ## Modes
 
 Infer the mode from the user instruction and repository state. Use `outline` when auditing `paper/outline.md` prior to Phase 2 drafting; default to `draft` when `paper/draft.md` exists and `paper/gap_backlog.md` still has open stubs; enforce `submission` when the user asks for pre-submission or Pass 3 sign-off.
 
-| Aspect | `outline` mode (pre-draft storyboard gate) | `draft` mode (post-v1 / Pass 1–2) | `submission` mode (pre-submission gate / post-Pass 3) |
+| Aspect | `outline` mode (pre-draft overview gate) | `draft` mode (post-v1 / Pass 1–2) | `submission` mode (pre-submission gate / post-Pass 3) |
 | :--- | :--- | :--- | :--- |
 | Target file | `paper/outline.md` | `paper/draft.md` | `paper/draft.md` |
 | Stub gate | Open tracked stubs (`EXP_TODO`, `FIG_TBD`, `LIT_TODO`, `DATA_TBD`, `CITE_NEEDED`) are **permitted** if synced in `paper/gap_backlog.md`. | Open placeholder stubs are **permitted** if and only if every stub uses standardized ID syntax and is synced in `paper/gap_backlog.md`. Flag any untracked or malformed stub as `P1`. | **Hard Zero-TBD Gate:** any remaining `EXP_TODO`, `FIG_TBD`, `TAB_TBD`, `LIT_TODO`, `DATA_TBD`, or `CITE_NEEDED` is an immediate **`P0` Blocker**. |
-| Emphasis | Cross-section factual/method consistency, solver/benchmark regime accuracy (LS vs. FS, MG vs. CE), physical attribution, citation relevance, storytelling closure, new-concept terminology hygiene, and bilingual structural AI-ism cleanup. | Maximum effort on physical soundness, mathematical derivations, V&V completeness, symbol consistency, storytelling closure, and fair literature comparisons. | Strict Elsevier 2026 compliance: Highlights <= 85 characters per bullet, Abstract word count (~200–250 words), CRediT, Data Availability, Competing Interest, GenAI Declaration, structural AI-ism sweep, and verified image files. |
+| Emphasis | Cross-section factual/method consistency, solver/benchmark regime accuracy (LS vs. FS, MG vs. CE), physical attribution, citation relevance, storytelling closure, ANE/PNE journal-corpus terminology verification, 2–3 page decision-ready outline discipline (no bare topical ToC or *"results will be discussed"* lines, V&V-hierarchy ordering rather than chronological, benchmark data-readiness tags, 1-line figure/table specs with takeaways, expected outcomes on pending runs, upfront decisions, no metric repetition, internal self-checks omitted), and English/Chinese domain anti-AI-slop cleanup. | Maximum effort on physical soundness, mathematical derivations, V&V completeness, symbol consistency, storytelling closure, and fair literature comparisons. | Strict Elsevier 2026 compliance: Highlights <= 85 characters per bullet, Abstract word count (~200–250 words), CRediT, Data Availability, Competing Interest, GenAI Declaration, structural AI-ism sweep, and verified image files. |
 
 Run the preflight scanner with `--mode draft` (for both `outline` and `draft` modes, pointing at the active target file) or `--mode submission`, and state the mode in the report header.
 
@@ -100,10 +100,10 @@ Use this map to turn manuscript claims into triggered modules:
 | Core numbers, symbols, citations, format | Module 1 and Module 6, always applied |
 
 1. Run the deterministic preflight scanner first, so mechanical defects are caught with 100% precision. Read `paper/review/_preflight.md` before the manuscript; it seeds the mechanical counts, not the verdict.
-2. Read `paper/draft.md`, all files in `paper/context/` (`01_facts.md`–`05_lit_matrix.md`), and `paper/gap_backlog.md`.
+2. Read `paper/draft.md` (or `paper/outline.md` in `outline` mode), all files in `paper/context/` (`01_facts.md`–`05_lit_matrix.md`), and `paper/gap_backlog.md`.
 3. Build a claim inventory: list every method, result, and metric the manuscript claims, and the module each one triggers. A claim with no trigger is not checked.
 4. Run Module 1 and Module 6 on the whole manuscript. Run Modules 2–5 only on triggered claims, and record `Applied` or `N/A` for each in the scorecard.
-5. Perform the deep physics, mathematical, V&V, CPU HPC, and literature-fairness audit per `references/reactor_vv_checklist.md`.
+5. Perform the deep physics, mathematical, V&V, CPU HPC, terminology, and literature-fairness audit per `references/reactor_vv_checklist.md` and `references/storytelling_and_naming_checklist.md`.
 6. Assign each finding a sequential `A#` ID, one severity (`P0`/`P1`/`P2`), one class (`A`/`B`), an exact location, its ground-truth file, and a concrete remediation.
 7. Write the consolidated report to `paper/review/audit_report.md` in the mandatory format below, then run the quality gate.
 
@@ -114,7 +114,7 @@ Write `paper/review/audit_report.md` exactly as follows. Assign sequential, stab
 ```markdown
 # ANE / PNE Reviewer #2 Audit Report
 
-> Audit Date: YYYY-MM-DD | Mode: `draft` / `submission` | Target: ANE / PNE
+> Audit Date: YYYY-MM-DD | Mode: `outline` / `draft` / `submission` | Target: ANE / PNE
 > Recommendation: **Ready for Advisor / Ready to Submit / Minor Revision Required / Major Revision Required**
 > Issue Summary: `P0 Blockers: X` | `P1 Important: Y` | `P2 Polish: Z` | `Preflight Mechanical Alerts: W`
 

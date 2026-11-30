@@ -1,9 +1,8 @@
 ---
 name: paper
-description: "Six gated stages for ANE/PNE nuclear engineering manuscripts: page-anchored literature matrix, solver-log ground truth, evidence-led Introduction outline for advisor or peer discussion, bilingual storyboard and reverse-order English draft, adversarial fresh-context audit (outline, draft, submission), minimal-diff three-pass revision with cross-section ripple sync, native-OMML DOCX and elsarticle builds, advisor comment and tracked-change extraction. Use for a Direct 3D MOC, OpenMC, or CPU HPC reactor physics paper, including the former paper-01-lit through paper-06-docx stages, and when asked to draft, audit, revise, compile, or submit one."
+description: 'Six gated stages for ANE/PNE nuclear engineering manuscripts: page-anchored literature matrix, solver-log ground truth, concise single-language advisor overview outline (or optional bilingual storyboard), reverse-order English draft, adversarial fresh-context audit (outline, draft, submission), minimal-diff three-pass revision with cross-section ripple sync, native-OMML DOCX and elsarticle builds, advisor comment and tracked-change extraction. Use for a Direct 3D MOC, OpenMC, or CPU HPC reactor physics paper, including the former paper-01-lit through paper-06-docx stages, and when asked to draft, audit, revise, compile, or submit one.'
 compatibility: "pandoc and pandoc-crossref for DOCX and LaTeX builds; poppler (pdftotext) to index PDFs; Python 3 standard library for every script; network access for the literature verifier and the first DOCX build."
 ---
-
 # Paper — ANE/PNE reactor physics manuscript pipeline
 
 This skill turns a paper repository into six gated stages. Each stage reads the ground truth in `paper/context/`, writes named artifacts, and hands a hard gate to the next stage. The stages are not independent tasks: they share one source of truth, one ID vocabulary, and one set of freeze rules.
@@ -19,7 +18,7 @@ Read the paper repository before acting. The stage follows from the files that e
 | The author describes the work only in chat, and `paper/scope.md` is missing | 03 drafting, phase 0 intake, then 01 for the corpus |
 | `paper/lit/pdfs/` holds PDFs, and `paper/context/05_lit_matrix.md` is thin or missing | 01 literature |
 | `paper/context/01_facts.md` is missing, or `logs/` and `results/` hold new inputs | 02 ground truth |
-| `paper/context/` is complete, and `paper/outline.md` is missing | 03 drafting, phase 1 storyboard |
+| `paper/context/` is complete, and `paper/outline.md` is missing | 03 drafting, phase 1 outline |
 | `outline.md` exists and the user wants a check, critique, or polish before drafting | 04 audit (`outline` mode), then 05 revision if edits are requested |
 | `outline.md` exists and is approved, and `draft.md` is missing or partial | 03 drafting, phase 2 draft |
 | `draft.md` exists and the user wants a check | 04 audit (`draft` or `submission` mode) |
@@ -41,7 +40,7 @@ An empty repository with only `AGENTS.md` is a stage-00 problem: fill the `[...]
 5. **Do not start stage 05 on your own initiative.** Revision mutates the manuscript, so it starts only from an explicit user request. Stage 04 is read-only and may run when the user asks for a check.
 6. **The audit must not inherit drafting context.** Run stage 04 in a fresh session or delegate it with the `subagent` tool. Never run the audit inline in the session that just wrote the draft, and warn the user when such a review is biased.
 7. **Stage 06 never edits prose.** Builds and comment extraction are mechanical.
-8. **Global anti-AI-slop and terminology hygiene.** All prose written in stages 01–05 (literature notes, ground-truth claims, `scope.md`, bilingual `outline.md`, `draft.md`, and every revision pass) must obey `references/ane_pne_style_policy.md` §3 (no lexical clichés, no structural AI-isms such as repeated *"not X, but Y"* aphorisms, slogan wrap-ups, business metaphors, or Chinese translationese) and `references/storytelling_and_naming_checklist.md` §5 (no cross-domain terminology collisions). Heavy gate checks (prose metrics, full six-dimension audit) run at stage 03 handoff, stage 04, and stage 05 `--pass 3`, but clean engineering prose is enforced from stage 01 onward.
+8. **Global anti-AI-slop, domain terminology verification, and naming hygiene.** All prose written in stages 01–05 (literature notes, ground-truth claims, `scope.md`, `outline.md`, `draft.md`, and every revision pass) must obey `references/ane_pne_style_policy.md` §3 (no English lexical clichés or structural AI-isms; no Chinese policy/corporate buzzwords such as “治理策略”“痛点”“协同”“洞察”“保真度”“核心权衡”“零XX”, slogan-style bold bullet headers, or excessive intensifiers) and `references/storytelling_and_naming_checklist.md` §5 (no cross-domain terminology collisions). Before locking any key or newly proposed technical term, verify established journal usage against ANE/PNE titles and abstracts (and domestic nuclear-engineering journals for Chinese terms) rather than accepting unattested LLM coinages (e.g., verify `cusping correction` / `cusping treatment` / `decusping` instead of `cusping mitigation`). Heavy gate checks (prose metrics, full six-dimension audit) run at stage 03 handoff, stage 04, and stage 05 `--pass 3`, but clean domain prose is enforced from stage 01 onward.
 
 The full contract, including the repository layout, the Elsevier invariants, and the ID syntax, is in `references/manuscript-contract.md`. Copy it to `<paper repo>/AGENTS.md` when the repository has none, and fill its `[...]` fields once per manuscript.
 
@@ -80,7 +79,7 @@ The DOCX build reads `assets/ane_style_template.docx` and `assets/elsevier-with-
 - **Fresh-context audit.** Delegate with the `subagent` tool, which starts a child with a fresh context. The prompt carries only repository paths and the audit request. A child run costs a model call, so name the cost and wait for the user to accept.
 - **One stage at a time.** State the stage plan in one line and keep one stage in progress. A full pass spans several stages, so do not open the next stage before the current gate passes.
 - **Deliverables.** Report the absolute path of each file the user must open: DOCX, LaTeX, and submission-pack files. Do not paste a compiled manuscript into the reply.
-- **Reporting.** End each stage with the artifacts written, the quality gate result, and the single next action. Reply in the user's language. The manuscript stays in English, and the outline stays bilingual.
+- **Reporting.** End each stage with the artifacts written, the quality gate result, and the single next action. Reply in the user's language. The manuscript (`paper/draft.md`) stays in English; by default, `paper/outline.md` is a concise single-language overview (Chinese-primary or English-primary, retaining bilingual pairs for newly proposed and key domain concepts), with full bilingual paragraph storyboards used only when explicitly requested.
 - **Skill edits.** This skill lives in a local Pi package, so `/reload` picks up a change to a stage or a reference. Do not copy the skill to another directory.
 
 ## Dependencies

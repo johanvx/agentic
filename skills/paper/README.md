@@ -27,7 +27,7 @@ The outline has a gate of its own. When the author describes the work only in ch
 | `SKILL.md` | Stage detection, shared rules, script paths, session mechanics |
 | `references/stages/01-lit.md` | Literature survey, page-anchored matrix, verification queue |
 | `references/stages/02-context.md` | Repository-as-context ground truth from logs and solver source |
-| `references/stages/03-draft.md` | Draft-shaped bilingual storyboard, human gate, reverse-order draft |
+| `references/stages/03-draft.md` | Concise single-language advisor overview (default) or bilingual storyboard, human gate, reverse-order draft |
 | `references/stages/04-audit.md` | Adversarial Reviewer #2 audit, read-only |
 | `references/stages/05-revise.md` | Minimal-diff revision, backfill, ripple sync, submission pack |
 | `references/stages/06-docx.md` | DOCX build, `elsarticle` export, advisor comment extraction |
@@ -36,8 +36,8 @@ The outline has a gate of its own. When the author describes the work only in ch
 | `references/manuscript-contract.md` | The per-repository contract, copied to `AGENTS.md` |
 | `references/lit_matrix_schema.md` | 12-column literature matrix and queue templates |
 | `references/context_templates.md` | `01_facts.md`, `02_equations.tex`, `03_results.md` sections |
-| `references/storyboard_template.md` | Draft-shaped bilingual outline template and skeleton |
-| `references/ane_pne_style_policy.md` | Banned phrases, metric wording, prose metrics, Elsevier 2026 statements |
+| `references/storyboard_template.md` | Concise single-language overview (default) and optional bilingual outline template |
+| `references/ane_pne_style_policy.md` | English/Chinese anti-AI-slop rules, ANE/PNE terminology verification, metric wording, prose metrics, Elsevier 2026 statements |
 | `references/reactor_vv_checklist.md` | Claim-triggered V&V modules for the audit |
 | `references/revision_protocols.md` | Pass freeze boundaries and changelog template |
 | `references/submission_pack_templates.md` | Highlights, cover letter, statements, checklist |

@@ -25,11 +25,11 @@
 
 ---
 
-## 3. Anti-AI-Slop Policy & Engineering Replacements
+## 3. Anti-AI-Slop Policy, Chinese Domain Hygiene & Terminology Verification
 
-Eliminate both **lexical clichés** (inflated LLM vocabulary) and **structural AI-isms** (rhetorical templates, aphorisms, and translationese that modern models produce even when avoiding banned words).
+Eliminate **lexical clichés**, **structural AI-isms**, **Chinese AI/corporate buzzwords**, and **unattested terminology coinages** across both English and Chinese prose.
 
-### 3.1 Lexical Clichés (Inflated Vocabulary)
+### 3.1 English Lexical Clichés (Inflated Vocabulary)
 
 | Banned / Flagged Clichés | Preferred ANE/PNE Engineering Replacement |
 | :--- | :--- |
@@ -54,11 +54,33 @@ Flag and rewrite any of the following discourse-level AI patterns across outline
 | **Telegraphic verb chains & clipped prose** | Over-compressed clauses created to chase short sentence metrics (e.g., *"sets X, updates Y, solves and stores"*). | Write complete, natural technical clauses that preserve logical connectors and exact mathematical subjects. |
 | **Unexplained tautologies** | Closing a quantitative paragraph with a vacuous truism (*"so accuracy trades off with cost"*). | Replace with a specific quantitative trade-off (e.g., *"reducing peak error by 6× at 2.1 percentage points of extra core-time"*). |
 
-### 3.3 Bilingual Outline Prose (Anti-Translationese)
+### 3.3 Anti-Translationese (When Bilingual Mode Is Used)
 
-In `paper/outline.md`, never produce word-for-word English-to-Chinese calques. Rewrite Chinese paragraphs into idiomatic domestic nuclear-engineering prose:
+Never produce word-for-word English-to-Chinese calques. Rewrite Chinese sentences into idiomatic domestic nuclear-engineering prose:
 - Avoid literal calques of English metaphors (e.g., “设计交付物”, “记账风险”, “特征值打印位一致”, “代价要付 N 次”, “跟随解而不是滞后一个迭代”).
 - Use standard Chinese reactor-physics terminology (e.g., “堆芯设计核心参数”, “人工建模繁琐易错”, “与基准解在小数点后五位完全一致”, “重复产生 N 次扫描开销”, “每步外迭代后即按最新通量更新截面”).
+
+### 3.4 Chinese Nuclear-Engineering Anti-AI-Slop (Outlines, Notes & Reports)
+
+Even when writing directly in Chinese without English translation, strip LLM policy/corporate jargon, slogan headers, and inflated modifiers:
+
+| Flagged Chinese AI-ism | Preferred Reactor-Physics Chinese Replacement |
+| :--- | :--- |
+| 治理 / 治理策略（如“尖齿效应治理”） | 修正 / 修正方法 / 处理方法（如“尖齿效应修正”“尖齿效应处理方法”） |
+| 痛点 / 抓手 / 赋能 / 闭环 / 协同（如“多棒组协同移动”） | 开销 / 局限 / 瓶颈 / 支持 / 同时移动 |
+| 洞察 / 关键洞察 / 底层逻辑 | 主要结果分析 / 物理原因 / 机理 |
+| 精度—核时权衡 / 核心权衡（高频重复） | 精度与计算开销 / 精度与核时特点 |
+| 保真度（泛用） / 解耦验证设计 / 两档选型准则 | 曲线精度 / 曲线形态 / 双算例验证设计 / 工程选型建议 |
+| 口号式“零XX”（零失配、零附加误差、零网格增长） | 无材料—网格失配 / 未引入额外误差 / 不增加网格规模 |
+| 口号式加粗短句小标题（`**一次扫描、运行时更新**：...`） | 平实的完整工程陈述句 |
+| 堆砌程度副词（大幅、剧烈、高度贴合、激增、刻意激发、免除） | 用具体数值和中性动词替代（减少、放大、接近、增加、用于测试、避免） |
+
+### 3.5 Journal-Corpus Terminology Verification (ANE / PNE)
+
+Before locking any key technical phrase, section title, or newly proposed term in `scope.md`, `outline.md`, or `draft.md`:
+1. **Search ANE and PNE titles/abstracts** (plus existing `paper/context/04_refs.bib` entries) to confirm how the reactor-physics community actually names the concept.
+2. **Verify Chinese equivalents** against domestic nuclear-engineering journals (*Nuclear Power Engineering* 《核动力工程》, *Atomic Energy Science and Technology* 《原子能科学技术》) when writing Chinese outlines.
+3. **Reject unattested LLM coinages** (e.g., `cusping mitigation` / “尖齿治理”) in favor of verified journal usage (e.g., `cusping correction` / `cusping treatment` / `decusping`; “尖齿效应修正” / “尖齿效应处理方法”).
 
 **Concrete Rewrite Example:**
 - **Bad (Lexical + Structural AI Slop):** *"Notably, our groundbreaking framework seamlessly leverages SIMD vectorization to revolutionize 3D MOC—making full-core sweeps affordable, not merely possible, and turning a memory-bound kernel into a compute-bound one."*
@@ -105,7 +127,7 @@ _(Reminder: Never use generative AI to synthesize, alter, or enhance numerical r
 
 ## 5. Measure the prose, do not eyeball it
 
-Run this block on the English text you just wrote, before you claim a polish pass. It reads Markdown, drops code, math, figures, tables, and headings, then prints four numbers. Run it on `paper/draft.md`, never on `paper/outline.md`: the bilingual outline puts a Chinese paragraph below each English one, and the sentence splitter folds the two together.
+Run this block on the English text you just wrote, before you claim a polish pass. It reads Markdown, drops code, math, figures, tables, and headings, then prints four numbers. Run it on `paper/draft.md`, never on a Chinese or bilingual `paper/outline.md`.
 
 ```bash
 md=paper/draft.md   # the file or section to measure
