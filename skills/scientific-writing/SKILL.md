@@ -330,8 +330,14 @@ Follow the instructor's order if it differs. Usually:
 Whitesides' process, which Alley recommends:
 
 - **Write from outlines** of data: figures with captions, tables,
-  equations, section headings, little text. Iterate the outline with the
-  co-authors before drafting prose.
+  equations, section headings, little text. Start figure-outlining around
+  80 % data (never wait for 100 %) so gaps surface early, and match claim
+  generality to the evidence you actually have. Iterate a 2–3 page outline
+  with co-authors or an advisor before drafting prose: use full-phrase
+  entries and 1-sentence figure/table takeaways (never 1–2 word topical
+  headings or "results will be discussed"), tag sections with readiness
+  status (`[Done]` / `[Running]` / `[Planned]`), and state what pending
+  runs are expected to show and what changes if they fail.
 - **Order by importance**, not chronology.
 - **Introduction:** the first sentence states the objective and why it
   matters; then the background (who did what), the gap, the approach, and
@@ -698,8 +704,9 @@ that §10.1 applies, are in
 ## Related skills
 
 `paper` runs the gated pipeline for an ANE/PNE reactor physics manuscript:
-literature matrix, ground truth from solver logs, bilingual storyboard, audit,
-three-pass revision, and DOCX or `elsarticle` build. Use it when the document is
+literature matrix, ground truth from solver logs, concise 2–3 page advisor
+overview (or optional bilingual storyboard), audit, three-pass revision, and
+DOCX or `elsarticle` build. Use it when the document is
 a journal manuscript with code and data behind it. This skill still supplies the
 style, grammar, and format rules that the manuscript has to pass.
 
@@ -738,6 +745,11 @@ The text paraphrases the sources. It reproduces no text or templates from them.
   laboratory reports, documentation).
 - G. M. Whitesides, "Whitesides' Group: Writing a Paper", *Advanced
   Materials* 16(15), 2004.
+- Argonne National Laboratory, *Communicating Science* ("Mapping Out Your
+  Science Report" and "Guide to Formatting Research Reports").
+- MIT Communication Lab (NSE, ChemE, CEE, MechE CommKits) and MIT NSE
+  22.THT (*Undergraduate Thesis Tutorial*, OCW).
+- K. M. Hanson (LANL, ret.), "Writing for Publication" workshop slides.
 - Nature Portfolio, editorial policy on artificial intelligence.
 
 The case studies and the failure table in §12 draw on these sources. Full links
