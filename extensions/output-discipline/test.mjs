@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { existsSync, readFileSync } from 'node:fs';
 import outputDiscipline, { OFF_NOTE, SECTION_NAME } from './index.ts';
 
 // Drive the registered Pi callbacks. No provider, session file, or subprocess is needed.
@@ -100,4 +101,37 @@ test('legacy entries, whole-message toggles and the advisory check still work', 
   assert.ok(h.project([system, user]));
   await h.emit('input', { source: 'rpc', text: 'Turn off output discipline for this session!' });
   assert.equal(await h.section(), OFF_NOTE);
+});
+
+const reply = { type: 'message', message: { role: 'assistant', content: '分析结果；记录数据。' } };
+
+test('check handles the Windows alias, displays findings, and removes the private file', async () => {
+  const commands = [];
+  let file;
+  const h = host({}, false, async (command, args) => {
+    commands.push(command);
+    file = args.at(-1);
+    assert.equal(readFileSync(file, 'utf8').trim(), reply.message.content);
+    if (process.platform === 'win32' && command === 'python3') return {code: 9009, stderr: '', stdout: ''};
+    assert.deepEqual(args.slice(-5, -2), ['-I', '-X', 'utf8']);
+    if (command === 'uv') assert.ok(args.includes('--no-python-downloads') && args.includes('--offline'));
+    return {code: 0, stdout: `${file}:1: ZHSEMI: 分析结果`, stderr: `${file}: 1 blocking`};
+  });
+  h.branch.push(reply);
+  await h.command('check');
+  assert.deepEqual(commands, process.platform === 'win32' ? ['python3', 'uv'] : ['python3']);
+  assert.equal(h.widgets.at(-1)[1], 'reply:1: ZHSEMI: 分析结果');
+  assert.equal(existsSync(file), false);
+});
+
+test('a checker error retains its diagnostic and does not trigger a second launch', async () => {
+  const commands = [];
+  const h = host({}, false, async command => {
+    commands.push(command);
+    return {code: 2, stdout: '', stderr: 'cannot read reply'};
+  });
+  h.branch.push(reply);
+  await h.command('check');
+  assert.deepEqual(commands, ['python3']);
+  assert.match(h.notices.at(-1), /check failed: cannot read reply/);
 });

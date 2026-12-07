@@ -27,7 +27,7 @@ Technical prose keeps the ASD-STE100 Issue 9 calibration: 20 words per step, 25 
 
 `context_with_system` adds a short reminder when the last non-system message is a new user request or a declared worker completion. The reminder stays out of session history. Ordinary tool results do not trigger it. Turning reminders off reduces the extension to its standing section.
 
-The optional checker needs `python3` on `PATH` and the bundled [`ste-writing` skill](../../skills/ste-writing/SKILL.md). It reads the reply from a private temporary file, reports up to ten findings in the UI, and deletes the file. It does not judge correctness, rewrite replies, or certify STE compliance.
+The optional checker uses `python3` and the bundled [`ste-writing` skill](../../skills/ste-writing/SKILL.md). If Windows cannot start `python3`, the checker uses `uv` on `PATH` to find a local Python interpreter. It does not download Python or install dependencies. It reads the reply from a private temporary file, reports up to ten findings in the UI, and deletes the file. It does not judge correctness, rewrite replies, or certify STE compliance.
 
 ## Worker integrations select their role explicitly
 

@@ -249,15 +249,22 @@ async function checkLastReply(pi: ExtensionAPI, ctx: ExtensionCommandContext): P
 			encoding: "utf8",
 			mode: 0o600,
 		});
-		const result = await pi.exec("python3", [CHECKER, file], {
-			cwd: ctx.cwd,
-			timeout: 30_000,
-			maxBuffer: 4 * 1024 * 1024,
-		});
+		// Run outside the workspace and emit UTF-8 even when Windows redirects stdout.
+		const args = ["-I", "-X", "utf8", CHECKER, file];
+		const options = { cwd: directory, timeout: 30_000, maxBuffer: 4 * 1024 * 1024 };
+		let result = await pi.exec("python3", args, options);
+		// The WindowsApps python3 alias can exit 9009 without starting Python.
+		// Retry only a missing launcher, never an error from the checker itself.
+		const missingLauncher = process.platform === "win32" &&
+			(result.code === 9009 || (result.code === 1 && /spawn python3 ENOENT/i.test(result.stderr)));
+		if (missingLauncher) {
+			result = await pi.exec("uv", ["run", "--no-project", "--no-config", "--offline",
+				"--no-python-downloads", "python", ...args], options);
+		}
 		if (result.code !== 0) {
-			const detail =
-				result.stderr.trim() || result.stdout.trim() || `exit code ${result.code}`;
-			notify(ctx, `Output discipline check failed: ${detail}`, "error");
+			const detail = result.stderr.trim() || result.stdout.trim() || `exit code ${result.code}`;
+			const hint = missingLauncher ? " Windows could not start python3. Check that uv can find a local Python 3 interpreter." : "";
+			notify(ctx, `Output discipline check failed:${hint} ${detail}`, "error");
 			return;
 		}
 
