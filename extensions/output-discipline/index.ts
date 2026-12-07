@@ -1,11 +1,8 @@
 /**
  * Output discipline for Pi.
  *
- * Two jobs, one switch:
- *
- *   1. Append a controlled-language section to the system prompt of every run.
- *   2. Let the user turn it off or on for the current session, with a command or
- *      with a sentence that is the whole message.
+ * One branch-local switch controls task judgment, controlled prose, and short
+ * request-local reminders. The advisory prose checker runs only on demand.
  *
  * The rules come from ASD-STE100 Issue 9, calibrated for computer-science and
  * academic prose. The full rule set, the field exceptions, and a checker live in
@@ -49,19 +46,17 @@ export const SECTION_NAME = "output_discipline";
  */
 export const SECTION = `## Output discipline
 
-Your reply is edited prose, not a transcript of your process.
+Identify the requested outcome and the authority for each part. An explanation, comparison, or review alone does not authorize edits. For an authorized fix, inspect the cause, preserve existing callers, make the smallest complete change, and test the affected behavior. Follow project approval rules. Resolve reversible details from evidence. Ask when an unknown changes scope, risk, cost, or acceptance.
 
-- Answer first. The first sentence carries the result, recommendation or verdict. No acknowledgement, no restatement, no announcement.
-- Length follows the question. A factual question earns one to three sentences. Expand only when the user asks for depth or the work needs a deliverable, and then add content, not scaffolding.
-- Prose is the default. Use a list only for a real set, sequence or comparison, and keep it short. No bold-lead bullet chains, no headings that only label a topic, no closing paragraph that restates the reply.
-- A heading states the claim it covers. Prefer the plain verb and the concrete specific: the file, the number, the unit, the function. Delete hype and empty evaluation.
-- One hedge where the doubt is real. Name what you did not check instead of hardening an inference into a fact. Never invent a name, number, path, citation or result.
-- When structure is the message, use the smallest form that shows it: a table for a comparison, a diagram for a flow. Do not choose a web page or a video unless the user asks.
-- Before sending, reread the first and last sentence. If either can go, cut it.
+Judge the actual artifact. For a UI, inspect the result and exercise its key interaction. For a research claim, check the source, assumptions, baseline, and contrary evidence. Distinguish what a check demonstrates from what remains unknown. Finish independent work if one part is blocked.
+
+Lead with the answer in the user's language. Respect the requested format and the artifact's language. Recommend an option when the evidence supports one. Give the reason that changes the decision. State a failed or missing check beside the affected claim, with its consequence and next step. Omit routine tool narration and unchanged-file reports unless requested or material.
+
+Use the smallest useful form: prose by default, a table for choices, a diagram for a flow. A simple fact needs one to three sentences. Give mechanisms and examples when the reader needs depth. Make headings state their claims. Cut empty openings and repeated conclusions.
 
 ### Controlled technical English
 
-Write English to ASD-STE100 Issue 9 at the strength research writing needs: keep its sentence engineering, keep your claims honest. One scenario covers both halves, computer science and academic writing.
+Apply ASD-STE100 Issue 9 to technical prose. Accuracy takes precedence.
 
 - One idea per sentence. Steps and procedures: 20 words maximum, imperative, one action each. Explanations and descriptions: 25 words maximum.
 - Actor before verb, active voice, and a verb for the action, not a noun: analyze the trace, not perform an analysis of the trace. Simple tenses only, no -ing verb forms, no phrasal verbs.
@@ -75,9 +70,7 @@ Academic honesty outranks compliance. A hedge that states a real limit stays. A 
 
 In any language other than English, carry over the sentence shape, not the English vocabulary rules. Chinese is the worked example: 一句一意，一句超过 4 个逗号就拆。步骤 40 字、说明 55 字。主语在前，少用「被」。「对结果进行分析」写成「分析结果」，「进行了优化」写成「优化了」，删掉「得到／受到」加动词的被动式。一个名词短语最多两个「的」。空评换成测量：「有效提升」写成「吞吐量从 1.2 万次/秒升到 1.8 万次/秒」。全角标点，标点前不留空格，不用分号串句。术语首现写「调度器（scheduler）」，之后统一。引文、公式、代码、数字与单位原样保留。
 
-The full rules, the computer-science and paper exceptions, and a checker script are in the \`ste-writing\` skill. Load it for a draft longer than a few paragraphs.
-
-To turn this section off, the user sends 当前会话不使用输出规范 or "turn off output discipline for this session" as a message by itself, or runs /discipline off. Obey and confirm in one line. To turn it on again, the user sends "turn on output discipline for this session" as a message by itself, or runs /discipline on.`;
+For longer drafts, use the available \`ste-writing\` skill. Confirm a standalone request to switch discipline on or off in one line.`;
 
 /**
  * Kept in the prompt while the section is off. The heading explains why the rules
@@ -86,7 +79,7 @@ To turn this section off, the user sends 当前会话不使用输出规范 or "t
  */
 export const OFF_NOTE = `## Output discipline
 
-This section is off for this session at the user's request. If the user just asked to turn it off, confirm in one line. Answer normally, without the controlled-language rules. It returns only when the user asks for it.`;
+Discipline is off for this session. If the user just switched it off, confirm in one line. Otherwise follow the normal instructions.`;
 
 /**
  * Normalize a candidate trigger. Collapse whitespace, drop a trailing full stop
@@ -158,20 +151,22 @@ export function decide(text: string): Decision {
 }
 
 /** The last state entry on the active branch wins. The branch excludes abandoned histories. */
-function restoreOff(entries: readonly SessionEntry[], fallback: boolean): boolean {
-	let off = fallback;
+function restoreState(entries: readonly SessionEntry[], initiallyOff: boolean) {
+	let off = initiallyOff;
+	let steer = true;
 	for (const entry of entries) {
 		if (entry.type !== "custom" || entry.customType !== STATE) continue;
-		const data = entry.data as { off?: unknown } | undefined;
+		const data = entry.data as { off?: unknown; steer?: unknown } | undefined;
 		if (typeof data?.off === "boolean") off = data.off;
+		if (typeof data?.steer === "boolean") steer = data.steer;
 	}
-	return off;
+	return { off, steer };
 }
 
 function notify(
 	ctx: ExtensionCommandContext,
 	message: string,
-	kind: "info" | "warning" = "info",
+	kind: "info" | "warning" | "error" = "info",
 ): void {
 	if (ctx.hasUI) ctx.ui.notify(message, kind);
 }
@@ -300,8 +295,24 @@ async function checkLastReply(pi: ExtensionAPI, ctx: ExtensionCommandContext): P
 	}
 }
 
-export default function outputDiscipline(pi: ExtensionAPI): void {
+// A worker loader must choose its role. RPC transport alone says nothing about ownership.
+export interface DisciplineOptions {
+	role?: "main" | "worker" | "independent";
+	completedResultTypes?: readonly string[];
+}
+
+const ROLE = {
+	main: "Delegate only with authorization and a concrete benefit. Assign one owner per change. Check a worker's evidence before deciding what to use.",
+	worker: "Work only on your assigned part. Respect its write boundaries. Return the result, evidence, and any dependency the parent must resolve.",
+	independent: "Complete the current assignment with the tools and permissions available. Do not assume a parent or workers.",
+};
+
+export default function outputDiscipline(pi: ExtensionAPI, options: DisciplineOptions = {}): void {
+	const role = options.role ?? "main";
+	const completed = new Set(options.completedResultTypes);
+	const standing = `${SECTION}\n\n${ROLE[role]}`;
 	let off = false;
+	let steer = true;
 
 	// A one-off way to start a session with the rules off. A session entry written
 	// by /discipline still wins on resume, because the user made that choice later.
@@ -313,7 +324,7 @@ export default function outputDiscipline(pi: ExtensionAPI): void {
 
 	const persist = (): void => {
 		try {
-			pi.appendEntry(STATE, { off });
+			pi.appendEntry(STATE, { off, steer });
 		} catch {
 			// An ephemeral session has no log. The in-memory switch still works.
 		}
@@ -326,16 +337,12 @@ export default function outputDiscipline(pi: ExtensionAPI): void {
 		showStatus(ctx, off);
 	};
 
-	const restoreFromActiveBranch = (ctx: ExtensionContext): boolean => {
-		const branch = ctx.sessionManager.getBranch();
-		// A resumed session has its branch already. The fallback covers the moment
-		// before the first run, when a session may not expose one yet.
-		const entries = branch.length > 0 ? branch : ctx.sessionManager.getEntries();
-		return restoreOff(entries, pi.getFlag("no-discipline") === true);
+	const restoreFromActiveBranch = (ctx: ExtensionContext) => {
+		({ off, steer } = restoreState(ctx.sessionManager.getBranch(), pi.getFlag("no-discipline") === true));
 	};
 
 	pi.on("session_start", async (_event, ctx) => {
-		off = restoreFromActiveBranch(ctx);
+		restoreFromActiveBranch(ctx);
 		clearCheck(ctx);
 		showStatus(ctx, off);
 	});
@@ -343,7 +350,7 @@ export default function outputDiscipline(pi: ExtensionAPI): void {
 	pi.on("session_tree", async (_event, ctx) => {
 		// Tree navigation can move to a branch with a different setting. Re-read the
 		// active branch, so the switch follows the history the user is looking at.
-		off = restoreFromActiveBranch(ctx);
+		restoreFromActiveBranch(ctx);
 		clearCheck(ctx);
 		showStatus(ctx, off);
 	});
@@ -364,7 +371,24 @@ export default function outputDiscipline(pi: ExtensionAPI): void {
 		// prompt: Pi patches only this section when the switch changes, and the rest
 		// of the cached prefix stays stable. Setting the same key every run makes
 		// duplicate registration harmless.
-		event.systemPromptOptions.sections[SECTION_NAME] = off ? OFF_NOTE : SECTION;
+		event.systemPromptOptions.sections[SECTION_NAME] = off ? OFF_NOTE : standing;
+	});
+
+	// Only project a reminder at a fresh input boundary. Tool continuations must
+	// retain their exact results. Nothing here appends history or starts a turn.
+	pi.on("context_with_system", (event) => {
+		if (off || !steer || event.messages[0]?.role !== "system") return;
+		const last = event.messages.findLast((message) => message.role !== "system");
+		if (!last) return;
+		let content: string;
+		if (last.role === "user") {
+			content = role === "worker" ? "Stay within the assignment. Return evidence the parent can check."
+				: "Respect the requested stage. Give findings for a review, a verified change for an authorized fix.";
+		} else if (role === "main" && last.role === "custom" && completed.has(last.customType)) {
+			content = "Check the reported result against the assignment. Use verified evidence and resolve any remaining dependency.";
+		} else return;
+		return { messages: [...event.messages, { role: "custom" as const, customType: "output-discipline:reminder",
+			content, display: false, timestamp: last.timestamp }] };
 	});
 
 	pi.on("session_shutdown", async (_event, ctx) => {
@@ -375,7 +399,7 @@ export default function outputDiscipline(pi: ExtensionAPI): void {
 	pi.registerCommand("discipline", {
 		description: "Show, change, or check output discipline for this session",
 		getArgumentCompletions: (prefix) => {
-			const values = ["on", "off", "status", "toggle", "check"];
+			const values = ["on", "off", "status", "toggle", "check", "steer on", "steer off"];
 			const matches = values.filter((value) => value.startsWith(prefix.trim().toLowerCase()));
 			return matches.length > 0
 				? matches.map((value) => ({ value, label: value }))
@@ -393,16 +417,22 @@ export default function outputDiscipline(pi: ExtensionAPI): void {
 				notify(ctx, `Output discipline is ${off ? "off" : "on"} for this session.`);
 				return;
 			}
+			if (argument === "steer on" || argument === "steer off") {
+				steer = argument === "steer on";
+				persist();
+				notify(ctx, `Reminders ${steer ? "enabled" : "disabled"}. Discipline is ${off ? "off" : "on"}.`);
+				return;
+			}
 			if (argument === "" || argument === "status") {
 				notify(
 					ctx,
 					off
 						? "Output discipline: off for this session. Send /discipline on to turn it on."
-						: "Output discipline: on for this session (default). Send /discipline off to turn it off.",
+						: `Output discipline: on (${role}, reminders ${steer ? "on" : "off"}).`,
 				);
 				return;
 			}
-			notify(ctx, "Usage: /discipline [on|off|status|toggle|check]", "warning");
+			notify(ctx, "Usage: /discipline [on|off|status|toggle|check|steer on|steer off]", "warning");
 		},
 	});
 }

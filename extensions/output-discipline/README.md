@@ -1,138 +1,46 @@
-# Output discipline
+# Output discipline for Pi
 
-Keep every reply edited and controlled. The extension adds one section to the
-system prompt of every run. It asks for an edited reply: answer first, prose over
-decorative lists, measured claims. It applies ASD-STE100 Issue 9 sentence limits
-at the strength research writing needs. The extension is on by default.
+Use one extension for scoped work and controlled prose. It applies to any selected model. It does not add tools, launch workers, change permissions, or make extra model calls.
 
-The section is the last word on presentation. The full 53-rule set, the
-computer-science and paper exceptions, and a checker live in the
-[`ste-writing`](../../skills/ste-writing/SKILL.md) skill.
+For example, ask: “Review the retry logic without changing it. Update the README for callers.” The instructions tell Pi to report bugs without editing the implementation, update the guide, and check the documented behavior. If the server used in production is unavailable, Pi should explain which claim the local check cannot establish. It need not list unrelated files it left alone.
 
-## Turn it off and on
+## One switch controls the session
 
-```text
-/discipline                show the state
-/discipline off            turn the rules off for this session
-/discipline on             turn them on again
-/discipline toggle         switch the other way
-/discipline check          run the checker on the last reply
-```
+The Agentic package loads this extension by default. To load it directly instead, run `pi -e ./extensions/output-discipline`. Use `/reload` after a local update. You do not need a separate GPT with Taste installation.
 
-Two sentences also work, but only as the whole message:
+| Command | Effect |
+| --- | --- |
+| `/discipline` or `/discipline status` | Show the current state. |
+| `/discipline off`, `/discipline on`, `/discipline toggle` | Switch both the work instructions and the prose rules. |
+| `/discipline steer off`, `/discipline steer on` | Disable or enable short reminders without changing the standing rules. |
+| `/discipline check` | Check the last assistant reply on the active branch, even when discipline is off. |
 
-- Chinese: `当前会话不使用输出规范` turns it off. `当前会话恢复使用输出规范` turns it on.
-- English: `turn off output discipline for this session` turns it off.
-  `turn on output discipline for this session` turns it on.
+New sessions start with discipline and reminders on. `pi --no-discipline` starts with both inactive. A saved switch on the active branch takes precedence. The switches follow that branch across resume, fork, compaction, and `/tree`. A new session must record a message before Pi saves the session file.
 
-A longer message that quotes or discusses one of these sentences does not change
-the switch. That is why the sentence is safe to document in this README.
+A whole English or Chinese message can also switch discipline: `turn off output discipline for this session` or `当前会话不使用输出规范`. Use `turn on output discipline for this session` or `当前会话恢复使用输出规范` to restore it. Quoted examples in longer messages do not switch it.
 
-Start a session with the rules off:
+## What reaches the model
 
-```sh
-pi --no-discipline
-```
+`before_agent_start` sets one named system section. It distinguishes investigation from implementation, ties verification to the requested result, and gives the reader a decision and its basis. Repository instructions and approval rules still apply. The extension intentionally leaves provider payloads alone. A template that forces the entire system prompt can bypass the standing section.
 
-The footer shows `discipline: off` while the switch is off. A clean footer means
-the rules are on.
+Technical prose keeps the ASD-STE100 Issue 9 calibration: 20 words per step, 25 per explanation, and one term per concept. Chinese uses limits of 40 and 55 characters. A shorter sentence must still preserve the evidence, uncertainty, units, and identifiers.
 
-## Check the last reply
+`context_with_system` adds a short reminder when the last non-system message is a new user request or a declared worker completion. The reminder stays out of session history. Ordinary tool results do not trigger it. Turning reminders off reduces the extension to its standing section.
 
-`/discipline check` runs the skill's advisory checker on the last assistant reply
-in the current branch. It shows a summary notification and up to ten findings in
-a widget above the editor. The check works whether the rules are on or off.
+The optional checker needs `python3` on `PATH` and the bundled [`ste-writing` skill](../../skills/ste-writing/SKILL.md). It reads the reply from a private temporary file, reports up to ten findings in the UI, and deletes the file. It does not judge correctness, rewrite replies, or certify STE compliance.
 
-The check needs `python3` on `PATH` and the `ste-writing` skill. The reply goes to
-a private temporary file, which the extension deletes after the check. The
-checker names candidates. It does not rewrite the reply.
+## Worker integrations select their role explicitly
 
-## What the section does
+The default entry uses the main role. A child loader can import the same factory and call `outputDiscipline(pi, { role: "worker" })`. Use `role: "independent"` for a standalone assignment without a parent or workers. Load the wrapper **instead of** the default entry in that process. Each process has its own session switch.
 
-The first half controls the reply as a document:
+A parent integration can pass `{ completedResultTypes: ["my-worker:completed"] }` to the factory. Use a custom message type that your integration emits only for completed results. The extension preserves that result and asks the parent to check the evidence. It never infers completion from a tool name or message text.
 
-- The first sentence carries the result, recommendation, or verdict.
-- Length follows the question. A factual answer takes one to three sentences.
-- Prose is the default. Lists are for a real set, sequence, or comparison.
-- A heading states its claim. Delete hype and empty evaluation.
-- Keep one hedge where the doubt is real. Never invent a specific.
-- Use the smallest structure that shows the message: a table or a diagram, not a
-  web page or a video.
+## Sources and tests
 
-The second half controls the sentence:
+The work instructions draw on [GPT with Taste](https://github.com/NB-Corp/gpt-with-taste/tree/ac106c4) and its [Pi adapter](https://github.com/NB-Corp/gpt-with-taste/blob/ac106c4/docs/harnesses/pi.md). This extension uses its own prompt and event handlers. It does not bundle the upstream adapter. The prose rules paraphrase [ASD-STE100 Issue 9](https://www.asd-ste100.org/) without reproducing its dictionary.
 
-- One idea per sentence. 20 words in a step, 25 in an explanation.
-- Actor before verb, active voice, and a verb for the action.
-- Three words maximum in a multi-word noun.
-- One term per concept.
-- No semicolons and no Latin abbreviations in running prose.
-- One topic per paragraph, six sentences maximum.
-
-Academic honesty outranks compliance. A hedge that states a real limit stays.
-Citations, formulas, identifiers, commands, quoted text, and reported numbers
-stay exactly as given. The rules simplify around them, never in them.
-
-Chinese carries the sentence shape, not the English dictionary. Use one idea per
-sentence. A step takes 40 characters and an explanation takes 55. Put the actor
-before the verb, use fewer 被 sentences, remove shell verbs and 的 chains, and
-use full-width punctuation. The same shape transfers to other languages. See the
-skill's language-porting reference.
-
-## Customize
-
-For a standing instruction that applies whether the rules are on or off, use
-`--append-system-prompt` or a project `AGENTS.md`. For example, "Reply in
-Chinese, but keep code comments in English." The switch controls only this
-section.
-
-## State
-
-The switch is a custom session entry. It survives resume, fork, and compaction
-because it travels with the session file, and it applies only to that session. A
-new session starts on. Subagents are separate sessions, so they start on unless
-you start them with `--no-discipline`.
-
-The current branch wins. An abandoned branch cannot restore an old setting, and
-`/tree` navigation re-reads the active branch.
-
-Pi writes a session file after the first user or assistant message. A toggle made
-in a brand-new session before any message lives in memory only. Send one message
-first when you need the setting to survive a restart.
-
-## Cost
-
-The section is about 575 words, roughly 750 tokens per run. That is the price of
-being always on. The off-state note is about 45 words. The rules are not injected
-while the switch is off.
-
-## Install
-
-The Agentic package discovers `extensions/` automatically, so this extension
-loads when the package loads. In a Pi instance that does not load the package,
-load this extension directly:
+Run the model-free handler tests with Node.js 24 from the repository root:
 
 ```sh
-pi -e ~/dev/personal/agentic/extensions/output-discipline
+node --test extensions/output-discipline/test.mjs
 ```
-
-Run `/reload` after editing the extension. The skill loads from
-`skills/ste-writing/` and is available as `/skill:ste-writing`.
-
-## Limits
-
-The extension conditions generation. It does not intercept, rewrite, or score the
-reply. `/discipline check` reports findings after the fact, and the checker is
-advisory. It reports long sentences, semicolons, Latin abbreviations,
-nominalizations, and the common Chinese failure modes. It does not know a
-technical noun from a common noun.
-
-A forced system prompt (`forceSystemPrompt`, used by some custom templates)
-bypasses the named-section patch, because the caller replaced the whole prompt.
-The switch still works when the normal prompt is in use.
-
-## Source
-
-The rules paraphrase ASD-STE100 Simplified Technical English, Issue 9
-(15 January 2025), https://www.asd-ste100.org/. Copyright protects the standard's
-controlled dictionary. This package does not reproduce it. The checker is
-advisory and does not certify compliance.

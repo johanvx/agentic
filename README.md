@@ -20,7 +20,7 @@ with `/reload` after editing a skill. Git installations can be refreshed with
 
 | Extension | What it does | Load |
 | --- | --- | --- |
-| [output-discipline](extensions/output-discipline/README.md) | Keep replies edited and controlled: answer first, prose, ASD-STE100 sentence limits, with a per-session switch and an advisory check of the last reply. On by default. | `pi -e ./extensions/output-discipline` |
+| [output-discipline](extensions/output-discipline/README.md) | Keep reviews read-only, verify authorized changes, and write precise English or Chinese. Includes role-specific reminders and an advisory prose checker. | `pi -e ./extensions/output-discipline` |
 | [save-response](extensions/save-response/README.md) | Copy the last assistant response to the clipboard, or save it to a file. Defaults to clipboard. | `pi -e ./extensions/save-response` |
 
 The output-discipline extension loads with the package and is on by default for
