@@ -29,9 +29,9 @@ the shape of an email, report, or paper. This skill decides how to build each
 remaining sentence. Run the document skill first. A sentence that should not
 exist is not worth rewriting.
 
-The `output-discipline` extension injects the short form of these rules into every
+In Pi, the optional `output-discipline` extension injects the short form of these rules into every
 reply while the switch is on. This skill carries the full rule set, the field
-exceptions, and the checker for a draft longer than a few paragraphs.
+exceptions, and the standalone checker for any draft longer than a few paragraphs.
 
 ## The strength setting
 
@@ -218,14 +218,20 @@ that are specific to it.
 
 ## The editing pass
 
-Run the checker before reading the draft again. When the `output-discipline`
-extension is loaded, `/discipline check` runs this checker on the last reply.
+Run the checker before reading the draft again. (In Pi, when the optional
+`output-discipline` extension is loaded, `/discipline check` runs this checker
+on the last reply.)
+
+The agent's skill catalog reports this skill's absolute directory. Call the
+bundled script by that absolute path because the working directory is the user's
+project, not the skill directory:
 
 ```sh
-python3 scripts/ste_check.py draft.md           # descriptive cap, 25 words
-python3 scripts/ste_check.py --proc draft.md    # procedural cap, 20 words
-python3 scripts/ste_check.py --check draft.md   # non-zero exit when it finds a violation
-python3 scripts/ste_check.py --zh-cap 45 draft.md   # tighter Chinese cap
+SKILL="<absolute directory of the ste-writing skill, from the skill catalog>"
+python3 "$SKILL/scripts/ste_check.py" draft.md           # descriptive cap, 25 words
+python3 "$SKILL/scripts/ste_check.py" --proc draft.md    # procedural cap, 20 words
+python3 "$SKILL/scripts/ste_check.py" --check draft.md   # non-zero exit when it finds a violation
+python3 "$SKILL/scripts/ste_check.py" --zh-cap 45 draft.md   # tighter Chinese cap
 ```
 
 It skips fenced code, inline code, headings and table rows. For English it flags
