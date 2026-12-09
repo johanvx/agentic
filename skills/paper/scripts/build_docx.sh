@@ -22,6 +22,8 @@ LITERAL_REFS="false"
 BIB_FILE="paper/context/04_refs.bib"
 CSL_FILE="${ASSETS_DIR}/elsevier-with-titles.csl"
 TEMPLATE_DOCX="${ASSETS_DIR}/ane_style_template.docx"
+CUSTOM_CSL="false"
+CUSTOM_TEMPLATE="false"
 
 usage() {
   cat <<'EOF'
@@ -64,10 +66,12 @@ while [[ $# -gt 0 ]]; do
       ;;
     --csl)
       CSL_FILE="$2"
+      CUSTOM_CSL="true"
       shift 2
       ;;
     --template)
       TEMPLATE_DOCX="$2"
+      CUSTOM_TEMPLATE="true"
       shift 2
       ;;
     --literal-refs)
@@ -108,7 +112,6 @@ if ! command -v pandoc >/dev/null 2>&1; then
 fi
 
 mkdir -p "$(dirname "${OUTPUT_FILE}")"
-mkdir -p "${ASSETS_DIR}"
 
 # Auto-detect elsarticle export if output file ends with .tex
 if [[ "${OUTPUT_FILE}" == *.tex ]]; then
@@ -185,17 +188,44 @@ fi
 # ==============================================================================
 # Mode A: ANE/PNE Editable DOCX Build
 # ==============================================================================
+# Resolve a writable asset cache directory when default skill assets are missing
+# (falls back into the workspace output directory under read-only/sandboxed hosts).
+FALLBACK_ASSETS_DIR="$(dirname "${OUTPUT_FILE}")/.paper-assets"
+
+ensure_writable_asset_path() {
+  local target_path="$1"
+  local fallback_name="$2"
+  local target_dir
+  target_dir="$(dirname "${target_path}")"
+  if mkdir -p "${target_dir}" 2>/dev/null && [[ -w "${target_dir}" ]]; then
+    printf '%s\n' "${target_path}"
+  else
+    mkdir -p "${FALLBACK_ASSETS_DIR}"
+    printf '%s/%s\n' "${FALLBACK_ASSETS_DIR}" "${fallback_name}"
+  fi
+}
+
 if [[ ! -f "${TEMPLATE_DOCX}" ]]; then
-  echo "[INFO] Reference template not found; generating ${TEMPLATE_DOCX} ..."
-  python3 "${SCRIPT_DIR}/make_ane_template.py" --generate "${TEMPLATE_DOCX}"
+  if [[ "${CUSTOM_TEMPLATE}" == "false" ]]; then
+    TEMPLATE_DOCX="$(ensure_writable_asset_path "${TEMPLATE_DOCX}" "ane_style_template.docx")"
+  fi
+  if [[ ! -f "${TEMPLATE_DOCX}" ]]; then
+    echo "[INFO] Reference template not found; generating ${TEMPLATE_DOCX} ..."
+    python3 "${SCRIPT_DIR}/make_ane_template.py" --generate "${TEMPLATE_DOCX}"
+  fi
 fi
 
 if [[ ! -f "${CSL_FILE}" ]]; then
-  echo "[INFO] Attempting one-time download of official elsevier-with-titles.csl ..."
-  if command -v curl >/dev/null 2>&1; then
-    curl -fsSL --max-time 10 \
-      "https://raw.githubusercontent.com/citation-style-language/styles/master/elsevier-with-titles.csl" \
-      -o "${CSL_FILE}" 2>/dev/null || rm -f "${CSL_FILE}"
+  if [[ "${CUSTOM_CSL}" == "false" ]]; then
+    CSL_FILE="$(ensure_writable_asset_path "${CSL_FILE}" "elsevier-with-titles.csl")"
+  fi
+  if [[ ! -f "${CSL_FILE}" ]]; then
+    echo "[INFO] Attempting one-time download of official elsevier-with-titles.csl ..."
+    if command -v curl >/dev/null 2>&1; then
+      curl -fsSL --max-time 10 \
+        "https://raw.githubusercontent.com/citation-style-language/styles/master/elsevier-with-titles.csl" \
+        -o "${CSL_FILE}" 2>/dev/null || rm -f "${CSL_FILE}"
+    fi
   fi
 fi
 
