@@ -22,9 +22,9 @@ file says otherwise.
 
 | Format | What to use |
 |---|---|
-| Typst + Touying | The `sci-propos-presentation` package (with `sci-propos-core`), §8 |
-| PowerPoint | `presentation-sans.potx` or `presentation-serif.potx`, §9 |
-| LaTeX Beamer | Guidance only, §10 |
+| Typst + Touying | The `sci-propos-presentation` package (with `sci-propos-core`), [references/typst.md](references/typst.md) |
+| PowerPoint | `presentation-sans.potx` or `presentation-serif.potx`, [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md) |
+| LaTeX Beamer | Guidance in [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md) |
 
 ## 1. Find the tools first
 
@@ -54,10 +54,10 @@ Old decks on `touying-diapos` port by changing two lines: the import becomes
 The package README's migration table covers removed `descriptions` and
 `credit`, hidden subtitles, full `footcite` references, and `show-logo`.
 
-Work files (renders, contact sheets, extracted text) go in the project's
-`tmp/` folder, never beside the user's sources. For Python steps, use `uv`
-(`uv run --with python-pptx python …`). If `uv` is missing, stop and ask
-which Python to use.
+Work files (renders, contact sheets, extracted text) go in the session scratch
+directory (when available) or the project's `tmp/` folder, never beside the
+user's sources. For Python steps, use `uv` (`uv run --no-project --with
+python-pptx ...`). If `uv` is missing, stop and ask which Python to use.
 
 ## 2. Settle the brief
 
@@ -267,289 +267,35 @@ cards, each at most 25 words. Longer material needs its own slide.
   pause in silence instead of filling; for questions, make sure you
   understood, then answer honestly and briefly.
 
-## 7. Visual style
+## 7. Visual style & format references
 
-### Palette and type
+Keep one primary color (default `#00561F`), near-black text (`#141414`), at least 4.5:1 contrast on white, sans-serif by default, at most two columns, and one PDF page per planned slide/step. Read the targeted reference before building or inspecting layout:
 
-- One primary color (default `#00561F`) for titles, highlighted section
-  names, bullets, emphasis, links and the footer's section name.
-  Near-black text (`#141414`). Gray `#6E6E6E` for labels and inactive
-  sections; `#505050` for footnotes; `#3C3C3C` for slide
-  numbers. A hairline (`luma(205)`) under titles. White background, no
-  gradients, shadows or decoration.
-- **Every text color keeps at least 4.5:1 contrast on white**, so people
-  with weaker sight can read it from the back of the room. Don't use
-  lighter grays for text.
-- **Sans by default** for slides, as AE recommends (Noto Sans in Typst,
-  Calibri in PowerPoint). Serif on request (Noto Serif, Cambria). Code in
-  Noto Sans Mono or Consolas. Chinese in Noto Sans/Serif SC or TC (DengXian
-  or SimSun in PowerPoint).
-- Placeholders are green text in square brackets: `[Presenter name]`. This
-  editing color is an exception to the uniform title-metadata rule for final content.
+- **Palette, font sizes, geometry, and layout rules:** [references/visual-style.md](references/visual-style.md)
+- **Typst (`sci-propos-presentation` API, options, pitfalls):** [references/typst.md](references/typst.md)
+- **PowerPoint templates, programmatic builds, porting, and LaTeX Beamer:** [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md)
 
-### Sizes
-
-On the standard 16:9 page. Never enlarge the page to fit content; split the
-slide.
-
-| Element | Typst (474 pt high) | PowerPoint (540 pt high) |
-|---|---|---|
-| Slide title, bold, primary | 28 pt | 32 pt |
-| Lead line, medium, near-black | 22 pt | 25 pt |
-| Body, call-outs | 20 pt (18–24) | 23 pt |
-| Code | 15 pt (dense listings down to 12) | 17 pt |
-| Side-card text | 17 pt | 19.4 pt |
-| Outline: section names | 26 pt | 29.6 pt |
-| Footnote references | 13 pt | 14.8 pt |
-| Footer: section (primary, medium) and number | 14 pt | 16 pt |
-| Title page: title / optional subtitle | 34 / 22 pt | 38.8 / 25 pt |
-| Title page: presenter, affiliation, date | 20 pt | 22.8 pt |
-
-### Geometry (Typst page 841.89 × 473.56 pt; PowerPoint × 960 / 841.89)
-
-- Side margins 40 pt. Show the small header logo on content, outline and
-  section pages by default. `logo-on: "content"` omits it on outline, section
-  and closing pages. `"title-closing"` keeps it on conclusion, contact and
-  closing pages. `none` disables it. Use `show-logo: false` for one slide.
-  Small monochrome marks suit `"all"` or `"content"`. Detailed multicolor
-  crests usually suit `"title-closing"` or `none`. Configure title-page logos
-  independently with `title-logos`.
-- Title level with the logo, ending at y ≈ 49; hairline at y = 58; the
-  lead follows at once. With `section-label: "top"` the band keeps room for
-  the label: hairline at y = 80.
-- Evidence fills the space below the lead and above any footnotes, centered
-  vertically. Space goes between elements, not into wide margins.
-- Footer: the locator "2 Results   5 / 7" sits at the bottom right. A fixed
-  gap replaces the dot. The section is primary and the number dark gray.
-  Section and content pages use the same number position. Footnotes sit at the
-  bottom left with their rule, in a separate vertical region above the footer.
-  Long references wrap before the page counter. No credit line sits below them.
-
-### Layout
-
-- **At most two columns.** The usual exceptions are a three-box pipeline
-  and a row of map tiles or cards.
-- **Every slide fits one page.** The PDF page count must equal the planned
-  slides plus pause steps; an extra page means overflow.
-- Columns start at the same top. Captions sit right under their picture.
-  Plot legends never cover data.
-- **Code panels:** light gray (`#F6F6F6`), syntax highlighting on, lines
-  never wrap. A label above a panel (`Typst`, `Output`) is small, bold and
-  gray.
-- **Tables:** three-line style (rules above and below the header and at the
-  end; on slides the top and bottom rules 2 pt, the one under the header
-  0.6 pt, so the difference shows on screen too), no vertical lines, bold
-  header.
-- **Screenshots:** full window, as large as the slide allows, no border by
-  default. Missing images show a placeholder with their expected path.
-- **Cards:** a frame on one side only (solid for note, definition, intro;
-  dashed for recap; dotted for reminder), filled with the primary color at
-  95 % lightness.
-
-## 8. Typst: `sci-propos-presentation`
-
-A minimal deck:
-
-```typst
-#import "@preview/sci-propos-presentation:0.1.0": *
-#show: presentation-theme.with(
-  config-info(title: [A specific title],
-    author: [#ph[Presenter name]], institution: [#ph[Department] · #ph[University]],
-    date: datetime.today()),
-  lang: "en",               // "fr", "zh-Hans", "zh-Hant"
-  style: "sans",            // or "serif"
-  contact: (lines: [#ph[Group] · #ph[email\@example.org]], qr: "https://example.org"),
-  files: p => path(p),      // lets the theme open your logo and screenshots
-)
-#title-slide()  // centered and no subtitle; `image:` is the explicit alternative
-#speaker-note[First sentence, learnt by heart. …]
-#outline-slide()
-
-= Results
-#section-image(image("results.png", width: 100%, height: 100%, fit: "cover"))
-
-== Heat transfer
-#lead[At 20 % turbulence, heat transfer rises by 35 %, which the correlations miss#footnote[Author. Title. Journal (Year).]]
-#image("stanton.svg", height: 220pt)
-#speaker-note[Script … Key phrases: 20 % · 35 % · correlations miss it.]
-
-#conclusion-slide(
-  lead: [In summary, high turbulence raises heat transfer well beyond the correlations],
-  points: ([First point], [Second point], [Third point]),
-  figures: (mini-1, mini-2, mini-3),     // optional miniatures
-)
-#show: appendix
-== Backup: uncertainty
-#lead[The rise exceeds the uncertainty at every level]
-```
-
-`typst init @preview/sci-propos-presentation:0.1.0 my-talk` starts from the
-package's template. The repository's `examples/river-sensor/` is a complete
-10-minute talk, with its notes handout and PowerPoint port. The package
-README is the full reference; the essentials follow.
-
-**Theme options.** Misspelled options stop the build.
-- Language and fonts: `lang`, `style`, `font`, `cjk-font`, `code-font`,
-  `math-font`, `math-align`.
-- Look: `primary`, `base-size`, `lead-size`, `lead-weight`, `title-color`,
-  `title-rule`, `content-align`.
-- Structure: `slide-level` (2, or 3 for subsections), `outline-style`
-  (`"parts"`, `"thesis"`, `"map"`), `numbering`, `section-label`
-  (`"footer"`, `"top"`, `none`), `count-title`. Section descriptions are not
-  rendered.
-- Logo and files: `logo` for the header, `title-logos` for independent title
-  logos, `logo-on` (`"all"`, `"content"`, `"title-closing"`, or `none`), `files`,
-  `shots`, `frame-images`. A `title-logos` dictionary takes `items`, `layout`
-  (`"horizontal"`, `"vertical"`, `"grid"`), `fit` (`"height"`, `"width"`),
-  `size`, `columns` and `gutter`.
-- Ending and checks: `contact: (photo:, lines:, qr:)`, `checks` (the lead
-  flag).
-- Handout: `handout: true` (no pause steps) or `"notes"` (slide above its
-  notes).
-
-**Slides:** `title-slide()` centers the title and hides the subtitle.
-Use `title-slide(subtitle: auto)` to opt into `config-info`. Use
-`title-slide(image:)` for left text and a right picture. Override its logo
-group with `logos:`. Other slides are `outline-slide()`, automatic section
-pages from `= Section`, and `== Title`. Use `slide(title:, section-label:,
-text-size:, show-logo:, …)[…]` for direct control. Use
-`conclusion-slide(lead:, points:, figures:, image:, contact:, questions:)`
-and `contact-slide(lead:, photo:, lines:, qr:)` for endings. Utility slides
-are `black-slide()`, `focus-slide[…]`, `empty-slide[…]`,
-`thanks-slide(title:, qr:)[links]`, `resources-slide(qr:)[links]`, and
-`bibliography-slide(bib:)`. Backup slides follow `#show: appendix`.
-
-**Helpers:** `lead` and built-in `footnote` handle slide messages and
-references. `footcite(<key>)` inserts a full bibliography-style reference.
-Other helpers are `annotate(picture, (x:, y:, dx:, dy:,
-label:), …)` for call-outs, `two-columns`, `aside`, `card`, `term`,
-`card-deck`, `code-panel`, `labelled`, `demo`, `numbered`,
-`algorithm-figure`, `shot`, `step`, `pipeline`, `remaining`, `qr-code`,
-`ph`, `pkg`, `small`, `tiny`, and `large`. Reserve `citet` and `citep` for
-prose or notes, not slide sources.
-
-**Building.** `typst compile deck.typ` always works; missing files show as
-placeholders. Tell the theme what exists with options or inputs:
-`logo: image("header.svg")` or `--input logo=header.svg`; `shots: ("win-1",)`
-or `--input shots=win-1,win-2`; installed fonts with
-`--input fonts="$(typst fonts | paste -sd, -)"` (PowerShell:
-`"fonts=$((typst fonts) -join ',')"`); fonts carried with the deck with
-`--font-path fonts`.
-
-**Pitfalls learnt:**
-- A top-level `#set` or `#show` inside a slide applies to **every later
-  slide**. Scope it: `#[ #set text(17pt) … ]`, `slide(text-size:)` or
-  `slide(setting: body => { … })`. Deck-wide rules go right after the
-  theme's `#show`.
-- `lead` moves to the top only at the top level of a slide body, not inside
-  grids. Keep each footnote attached to its cited content.
-- `#section-image(…)` immediately after `= Section` sets its picture. Section
-  explanations belong in `#speaker-note[…]`, not in paragraphs on the slide.
-- `layout` gives the whole slide body; use `remaining(size => …)` to fill
-  what is left.
-- Dense code: shrink one panel's `size:` (down to 12 pt), widen its column,
-  or split the slide. `code-panel(size:)` works; a surrounding
-  `#set text(…)` doesn't.
-- Noto CJK names differ: "Noto Sans SC" on macOS and Windows, "Noto Sans
-  CJK SC" on Linux. On Linux set `cjk-font:` or pass `--input fonts`.
-
-## 9. PowerPoint: the sci-propos templates
-
-`powerpoint/presentation-sans.potx` and `presentation-serif.potx` have one
-master and 21 layouts: Title, Title with Image, Outline, Outline Map,
-Section, Section with Image, Title and Content, Title and Content with
-Footnotes, Two Content, Picture with Call-outs, Code and Output, Content with Aside, Step, Title Only,
-Conclusion, Contact, Closing, Thank You, Focus, Black and Blank. Their style
-guide is a short AE talk with notes on every slide.
-
-**Using them.** Start a deck from the template, then:
-- open with the Title layout (centered) or Title with Image;
-- replace `Header logo` on the Slide Master and `Title logo` on the title
-  layouts independently. Use the `finish.py` title-logo options for a group.
-- type the short title and the lead into their placeholders; the lead
-  doesn't shrink, so a third line means a shorter sentence;
-- set the footer locator with Insert › Header & Footer › Footer ("2
-  Results"), per part. Keep the fixed gap before the number.
-- use Title and Content with Footnotes for a slide with source notes. Its
-  evidence area ends at 388 pt, and two reference lines end at 441 pt. The
-  reference text never shrinks. For a conclusion or custom layout, set
-  `addFootnote`'s `y` and `bottom` around the existing content.
-- keep short status labels such as `Illustrative data` directly below their
-  evidence. Do not restore detached credit lines.
-- copy outlines, call-outs, cards and the three-line table from the style
-  guide; edit native charts by double-clicking them;
-- leave empty placeholders alone: they don't show in the slide show;
-- make QR codes elsewhere and insert them as pictures.
-
-Fonts come with Office (Calibri or Cambria, Consolas, DengXian or SimSun).
-For Traditional Chinese, change the theme fonts or rebuild with
-`SP_CJK=Hant`. If a company template is required, keep its look and apply
-the writing rules (§5) inside it.
-
-**Building decks in code.** Two ways:
-- python-pptx: open the `.potx`, switch its content type back to a
-  presentation, delete the style-guide slides, add slides by layout name;
-- pptxgenjs with `source/style.js` (layouts and helpers such as `addTitle`,
-  `addCallout`, `addCard`, `addCode`, `outlineRuns`, `footnoteRef`,
-  `addFootnote`, `addEvidenceLabel`), then
-  `python3 finish.py raw.pptx deck.pptx --theme theme.json --total`.
-
-`powerpoint/README.md` gives the rebuild commands and `finish.py` options.
-pptxgenjs quirks to remember: put `fontSize` on runs, not on placeholder
-options; put paragraph options and `align` on every run of a multi-run
-paragraph; text `margin` is in points, `rectRadius` in inches.
-
-python-pptx doesn't copy a layout's footer and slide-number placeholders
-into new slides: copy them from the layout yourself, or the deck has no
-numbers and no locator. Run `powerpoint/source/validate.py` after builds to
-check slide-to-layout indices, types and geometry.
-
-**Porting a Typst deck.** Keep text, lists, outlines and simple tables
-native. Insert rendered outputs (formulae, plots) as pictures cropped from
-the Typst PDF at 300 dpi. Recreate each numbered footnote and its marker.
-Copy the notes. List the deviations: Office fonts, pictures instead of native
-objects, a static total.
-
-## 10. LaTeX Beamer (guidance)
-
-- `\documentclass[aspectratio=169]{beamer}`, the default theme, no
-  navigation symbols, the primary color via `\setbeamercolor`, Noto through
-  `fontspec` (XeLaTeX or LuaLaTeX).
-- Short frame title, then the lead as the first line of the frame body at
-  22/20 of the body size, in medium weight.
-- Section pages: `\AtBeginSection{\begin{frame}\tableofcontents[currentsection]\end{frame}}`.
-  Show section names without explanatory paragraphs.
-- Center the title frame `[plain]` and omit its subtitle by default. Use
-  `biblatex`'s `\footfullcite` for full numbered references. Use
-  `\insertsectionhead` before a fixed gap and
-  `\insertframenumber/\inserttotalframenumber`. Keep that footer at one
-  position on content and section pages. Put backup slides after `\appendix`
-  with `appendixnumberbeamer`.
-- `minted` for code (`[fragile]` frames), `booktabs` for tables,
-  `tcolorbox` with `borderline west` for cards, `\note{…}` for notes, and
-  `\setbeameroption{show notes on second screen=bottom}` for a notes
-  handout.
-
-## 11. Workflow
+## 8. Workflow
 
 1. **Brief** (§2), **storyboard** of lead sentences (§3), agreed with the
    presenter.
 2. **Spec** when someone else builds the deck: one `DESIGN.md` with a
    version log, the global rules, and per slide its ID, title, lead,
    evidence, footnote references, script and time.
-3. **Build** on the package or template.
+3. **Build** on the package or template (using the matching reference above).
 4. **Render and look.** Render every page to PNG
-   (`pdftoppm -r 40 -png deck.pdf tmp/p`) and view every image; contact
-   sheets help for long decks. Never judge slides from source. For
-   PowerPoint, convert a copy to PDF first
+   (`pdftoppm -r 40 -png deck.pdf tmp/p`) and view every image with the
+   file-read tool (or inspect the PDF directly when supported, though per-slide
+   PNGs or contact sheets remain best for detailed layout checks). Never judge
+   slides from source. For PowerPoint, convert a copy to PDF first
    (`soffice --headless --convert-to pdf --outdir tmp deck.pptx`). If you
    can't view images, ask the user to check the pages and say so.
-5. **Review** against §12, with findings by slide ID (R1, R2, …), including
+5. **Review** against §9, with findings by slide ID (R1, R2, …), including
    what to keep. Repeat until accepted.
 6. **Rehearsal pack:** the notes handout, plus the scripts with running
    times.
 
-## 12. Acceptance checks
+## 9. Acceptance checks
 
 Build and fit:
 1. The deck builds without errors or unexplained font warnings; the page
@@ -577,7 +323,7 @@ Slides:
 11. At most two columns, top-aligned; captions attached; legends clear of
     data; tables three-line; code highlighted and unwrapped; the shown code
     produced the shown output.
-12. Sizes meet §7; no slide inherits another slide's `#set`.
+12. Sizes meet [references/visual-style.md](references/visual-style.md); no slide inherits another slide's `#set`.
 13. Section pages open every section with the right highlighting and no
     explanatory notes. The centered title has no subtitle unless a subtitle
     adds necessary context. Its number stays hidden. Backup slides don't

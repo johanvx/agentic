@@ -17,11 +17,11 @@ form, and on organization.
 
 | Output | Where |
 |---|---|
-| Email, short message | In the conversation, plain text ready to paste (§6.1) |
-| Letter, memo, internal report | LaTeX (§9.1), Word (§9.2), or Typst (§9.3) |
-| Journal or conference paper | LaTeX with the venue class (§9.1) or Word with the venue template (§9.2). Typst is for drafting only (§9.5). |
-| A paper or report with code, data and figures over several sessions | The `paper` skill for a journal manuscript; §12 for a smaller record |
-| A review of someone's draft | In the draft's own format: Word comments, a marked Typst or LaTeX file, suggestions in Google Docs (§10) |
+| Email, short message | In the conversation, plain text ready to paste ([references/document-types.md](references/document-types.md)) |
+| Letter, memo, internal report | LaTeX, Word, or Typst ([references/building-documents.md](references/building-documents.md)) |
+| Journal or conference paper | LaTeX with the venue class or Word with the venue template ([references/building-documents.md](references/building-documents.md)). Typst is for drafting only. |
+| A paper or report with code, data and figures over several sessions | The `paper` skill for a journal manuscript; §9 for a smaller record |
+| A review of someone's draft | In the draft's own format: Word comments, a marked Typst or LaTeX file, suggestions in Google Docs (§7) |
 
 ## 1. Find the tools first
 
@@ -37,7 +37,7 @@ Typst package isn't on Typst Universe yet.
    Otherwise, use `word/sci-propos-report.dotx` (A4) or
    `sci-propos-report-us-letter.dotx` in the checkout.
 3. **Typst.** Use Typst for drafting and preview. Before submission, port the
-   approved draft to the venue's LaTeX class or Word template (§9.5). Do not
+   approved draft to the venue's LaTeX class or Word template ([references/building-documents.md](references/building-documents.md)). Do not
    submit a Typst manuscript unless the venue accepts it. Compile a two-line file:
    `#import "@preview/sci-propos-writing:0.1.0": *` then `#show: report`.
    If the package is missing, look for a `sci-propos` checkout in the user's
@@ -49,8 +49,8 @@ Typst package isn't on Typst Universe yet.
 4. **Nothing found?** Ask for the repository, or build from the rules in
    this file and say so.
 
-Work files go in the project's `tmp/` folder. For Python steps use `uv`
-(`uv run --with python-docx python …`); if `uv` is missing, stop and ask.
+Work files go in the session scratch directory (when available) or the project's `tmp/` folder. For Python steps use `uv`
+(`uv run --no-project --with python-docx ...`); if `uv` is missing, stop and ask.
 
 ## 2. Before writing: audience, purpose, occasion
 
@@ -63,8 +63,8 @@ Settle these first; ask only for what the request and files don't say.
 - **Occasion:** length, formality, format, deadline, politics. A course or
   journal format wins over this skill's defaults.
 - **Language:** English, French, Simplified or Traditional Chinese. The paper
-  workflow (`paper` skill) covers English and Chinese. The conventions of §6–§8
-  change with the language.
+  workflow (`paper` skill) covers English and Chinese. Language-specific
+  conventions are in [references/document-types.md](references/document-types.md) and [references/form-and-format.md](references/form-and-format.md).
 - **AI policy:** ask whether the course, employer or journal has one, and
   follow it (§3).
 - **Placeholders:** never invent names, numbers, sources or results. Mark
@@ -135,7 +135,7 @@ Measure, don't guess, when the text matters. A quick check (paste the text
 into `tmp/text.txt`):
 
 ```sh
-uv run python - <<'EOF'
+uv run --no-project python - <<'EOF'
 import re, statistics as st
 t = open("tmp/text.txt", encoding="utf-8").read()
 s = [x for x in re.split(r"(?<=[.!?])\s+", t) if len(x.split()) > 2]
@@ -236,349 +236,24 @@ said, granted, alternatively).
 - Equations belong to the sentence: punctuate around them and define
   every symbol after them ("where *h* is …").
 
-## 6. Document types
+## 6. Document types, form, format, and build references
 
-### 6.1 Emails
+Read the targeted reference before drafting a specific document type, auditing grammar/format, or compiling a build:
 
-First ask whether email is the right medium. Then:
+- **Document types (emails, letters, memo/design reports, lab reports, research papers, instructions & proposals):** [references/document-types.md](references/document-types.md)
+- **Form and format (grammar, punctuation, usage, citations, typography, and language conventions):** [references/form-and-format.md](references/form-and-format.md)
+- **Building documents (LaTeX, Word, Typst `sci-propos-writing`, porting draft to submission):** [references/building-documents.md](references/building-documents.md)
+- **Worked examples:** [references/worked-examples.md](references/worked-examples.md)
 
-- **Subject line:** the topic and its perspective, from the reader's side
-  ("Request: two days of wind-tunnel time in March for the cylinder
-  tests"), not a one-word label.
-- **Beginning:** the purpose in the first paragraph, ideally the first
-  sentence ("Please consider me for …", "Could you …").
-- **Middle:** one paragraph per supporting point; facts the reader needs.
-- **Ending:** the next step: what you want the reader to do, or what you
-  will do ("With your approval, I will book the tunnel on Monday.").
-- **Length and form:** fits one screen; sentences averaging under 20
-  words; paragraphs under 7 lines; single spacing, a blank line between
-  paragraphs, no indents. Copy (cc) anyone named or directly affected.
-- **Tone:** balance *I* and *you*; respect titles (Dr., Professor); never
-  "Hey"; watch exclamation marks.
-
-Conventions by language:
-
-| | Salutation | Closing | Notes |
-|---|---|---|---|
-| English (US) | "Dear Dr. Lee:" (business), "Dear Dr. Lee," (less formal) | "Sincerely," / "Best regards," | Colon after a formal salutation |
-| French | « Madame, » / « Monsieur, » / « Madame, Monsieur, »; « Bonjour Madame Martin, » for routine emails | « Cordialement, » (email); formal letters end with a formule de politesse | Space before : ; ? ! |
-| Simplified Chinese | 尊敬的王教授：/ 王老师：+ 您好！ | 此致 / 敬礼！, or 祝好！; then name and date | Full-width punctuation；正文首行可不缩进 in email |
-| Traditional Chinese | 王教授您好：/ 王教授鈞鑑：(formal) | 敬祝 / 研安 (to a professor), 順頌 / 時祺; 學生 王小明 敬上 | Full-width punctuation |
-
-Deliver an email as plain text in the reply: Subject line, then the body.
-
-### 6.2 Letters
-
-Formal letters (cover letters, recommendations, formal requests). Get to
-the point in the first sentence; one page if possible; sentences under 20
-words on average; paragraphs under 7 lines; the last paragraph says what
-you want the reader to do. Build them with `letter` (§9.3), which sets each
-language's layout:
-
-- **English**, modified block style: your address and the date on the
-  right; the inside address on the left; "Dear …:"; indented paragraphs;
-  "Sincerely," and your name aligned with the date; "Enclosure:", "cc:".
-- **French:** expéditeur en haut à gauche, destinataire à droite, « Ville,
-  le 7 novembre 2026 », « Objet : », « P. J. : », civilité, formule de
-  politesse reprenant la civilité (« Je vous prie d'agréer, Madame,
-  l'expression de mes salutations distinguées. »), signature à droite.
-- **Chinese:** 称呼顶格；问候语「您好！」另起一行；正文首行缩进两字；结尾
-  「此致」缩进两字、「敬礼！」另起一行顶格（繁體常用「敬祝」「研安」）；署名
-  和日期在右下；附件在最后。
-
-### 6.3 Memo reports and design reports
-
-A memo heading (Date, To, From, Subject), then sections. The subject states
-the document type and scope. Alley's model design report shows the moves:
-
-1. **Introduction:** the problem and why it matters (with a sourced
-   number); the client and the assignment; the customer defined precisely;
-   a map of the report.
-2. **Customer needs:** where they came from (interviews, site visits, the
-   project description); primary and secondary needs; one paragraph per
-   primary need, opening with a sentence that names it.
-3. **Metrics and specifications:** a table linking each need to a metric,
-   a target value, the source of the target, and the test with its pass
-   criterion.
-4. **Conclusion:** the needs restated, then the next phase.
-5. **Appendices** (schedule, management plan) and numbered references.
-
-Design reports at later stages follow the design process: customer needs,
-concept generation, concept selection (show the reasoning step by step,
-with a selection matrix), prototypes and tests, final design.
-
-### 6.4 Laboratory reports
-
-Follow the instructor's order if it differs. Usually:
-
-1. **Title and summary (abstract):** an informative synopsis, about 200
-   words, with numbers: set-up, method, findings, their meaning.
-2. **Introduction:** the experiment, its objectives (the conclusions check
-   them), why it matters, the background (often the theory).
-3. **Procedures:** a first-person narrative of what was done, enough to
-   repeat it. For standard procedures, only what could change the result;
-   for new ones, more detail and the reason for each step.
-4. **Results and discussion:** the heart of the report. Analyse; give
-   implications; discuss errors (sources, size, effect on the conclusions);
-   graphs for numbers. Combine results and discussion when one result is
-   needed to understand the next.
-5. **Conclusions:** each objective, and whether it was met; if not, why.
-6. **Appendices:** full data and calibrations, each introduced.
-
-### 6.5 Research papers
-
-Whitesides' process, which Alley recommends:
-
-- **Write from outlines** of data: figures with captions, tables,
-  equations, section headings, little text. Start figure-outlining around
-  80 % data (never wait for 100 %) so gaps surface early, and match claim
-  generality to the evidence you actually have. Iterate a 2–3 page outline
-  with co-authors or an advisor before drafting prose: use full-phrase
-  entries and 1-sentence figure/table takeaways (never 1–2 word topical
-  headings or "results will be discussed"), tag sections with readiness
-  status (`[Done]` / `[Running]` / `[Planned]`), and state what pending
-  runs are expected to show and what changes if they fail.
-- **Order by importance**, not chronology.
-- **Introduction:** the first sentence states the objective and why it
-  matters; then the background (who did what), the gap, the approach, and
-  the expected conclusion.
-- **Results and discussion**, usually combined, organized by topic, with
-  **specific, information-rich subheadings, often full sentences** ("The
-  rate of self-exchange decreases with the polarity of the solvent"), the
-  headline of the assertion-evidence approach applied to a paper.
-- **Conclusions** interpret at a higher level; they don't just summarize.
-- **Write the abstract last.** Past tense for what was done, present tense
-  for what remains true.
-- Mind the journal: its format, word limits, reference style and AI policy
-  override these defaults.
-
-Tao adds: write a rapid prototype first, then revise. Use the introduction to sell
-the key points accurately. Factor the paper into lemmas or sections, and choose
-notation with care. Write in your own voice, with your past self as the audience.
-Aim for a local maximum in the ratio of results to effort, and proofread before
-submission.
-
-Cohn's test for the introduction: explain what the paper is about and what it
-relates to. Say why the reader should care and what techniques the paper uses.
-Do not brag. Let the context make the case.
-
-Define every symbol before first use. Keep a notation table in the methods or
-appendix. Use standard notation unless a new symbol earns its place. Gupta's
-experience: bad notation can spoil a good result.
-
-For a project that runs over several sessions and rests on code or data, use the
-`paper` skill for a journal manuscript, and §12 for a smaller record. Both add a
-claim ledger and verification gates to the outline-of-data method.
-
-### 6.6 Instructions and proposals
-
-Instructions rely on numbered steps, one action per step, with the result
-the user should see. A proposal is an argument for how to solve a problem:
-the problem and its importance, the approach and why it will work, the
-plan, the team, the cost.
-
-## 7. Form: grammar, punctuation, usage
-
-Use these names when flagging an error, so the author can look the rule up.
-
-### 7.1 Grammar
-
-- A **sentence** has a subject and a finite verb and makes a complete
-  thought. A **fragment** lacks one of them.
-- A **run-on** joins two independent clauses wrongly: a **comma splice**
-  ("…, it is used …") or no punctuation at all. Four fixes: a period; a
-  semicolon; a comma and a coordinating conjunction (and, but, or, nor, for,
-  so, yet); or a subordinate clause ("Because …, …"), the most
-  sophisticated. Adverbs such as *however* and *therefore* can't join
-  clauses with a comma.
-- **Misplaced or dangling modifiers**, often participial phrases at the
-  start: "Using a wind tunnel, the number was measured" (the number didn't
-  use it).
-- **Parallelism:** items in a series, and in correlative pairs (both …
-  and, not only … but also, either … or), share one grammatical form.
-- Severity: errors that unsettle every reader (run-ons, fragments,
-  dangling modifiers) come first; "rules" that only some readers enforce
-  (split infinitives, a final preposition) last.
-
-### 7.2 Punctuation
-
-- **Period:** the strongest stop; challenge strings of short, stilted
-  sentences.
-- **Comma:** after introductory phrases and clauses; around parenthetical
-  elements (both commas); before contrasting elements; the serial comma in
-  series of three or more (US technical style; British and French usage
-  often omit it: follow the document's style).
-- **Colon:** the text before it must stand alone as a sentence; it
-  introduces a list, a definition, an equation.
-- **Semicolon:** joins closely linked independent clauses; separates items
-  of a list that contain commas.
-- **Dash:** stronger than a comma, sets off a phrase, often at the end;
-  overuse breaks the flow.
-- **Hyphen:** compound modifiers before a noun ("low-cost sensor", but
-  "the sensor is low cost").
-- **Quotation marks:** US style puts periods and commas inside. French uses
-  « » with spaces inside; Chinese uses “ ” and 「 」 (Traditional).
-- **French spacing:** a space before : ; ? ! and inside « » (narrow
-  no-break spaces where the tool allows). **Chinese:** full-width
-  punctuation (，。：；？！), no spaces around it.
-
-### 7.3 Usage
-
-- **Confused pairs:** affect/effect, amount/number, compose/comprise
-  (the whole comprises the parts), continual/continuous, farther/further,
-  fewer/less (fewer for countable things), its/it's, lead/led,
-  principal/principle, that/which (restrictive *that*; *which* after a
-  comma).
-- **Misused words:** *hopefully* doesn't mean "it is hoped"; *plethora*
-  means too many; *simplistic* means too simple.
-- **Nonsense expressions:** center around → center on; irregardless →
-  regardless; is comprised of → comprises or is composed of; peaked my
-  interest → piqued.
-- **Tense:** past for what was done ("we measured"), present for what
-  remains true ("the correlation overpredicts").
-- **Numbers:** numerals with units ("5 mm"), for values of 10 and more, and
-  in series of values; words for small counts in running text ("three
-  runs"); never start a sentence with a numeral. *Data* is plural.
-- **Agreement and possessives:** the verb agrees with the subject, not the
-  nearest noun.
-
-### 7.4 Citing sources
-
-- Cite others' ideas, measurements, computations, wording and images, and
-  any controversial assertion. Common knowledge (widely known constants,
-  dates) needs none; a specific measurement does.
-- **Paraphrase** more than you quote. Quote only when the wording is
-  unusual and nothing is more precise, when the speaker's authority
-  matters, or when the exact words matter (law). Long quotations (three
-  lines or more) are indented blocks without quotation marks.
-- Alley's default style is **author–year in brackets**: "[Perry and
-  Siebers, 1986]", or "Perry and Siebers [1986]" when the names are part of
-  the sentence; three or more authors as "first author and others";
-  references alphabetical at the end. Use the course's or journal's style
-  instead when it has one (IEEE numbered is common in engineering; GB/T
-  7714 in Chinese).
-
-## 8. Format
-
-- **Type:** serif body text for long documents (Noto Serif, or Cambria in
-  Word), bold sans-serif titles, headings and labels (Noto Sans, Calibri);
-  sans body text is fine for emails and on request. 11 pt Noto Serif (12 pt
-  Times) single column; no all capitals; italics for terms and foreign
-  words.
-- **Headings:** in English, initial capitals (capitalize the first and last
-  words and all others except articles, conjunctions and short
-  prepositions); in French and Chinese, sentence style. Short reports may
-  use the title as the only major heading; formal reports name sections.
-- **Paragraphs:** English and French in block style with space between;
-  Chinese with a two-character first-line indent.
-- **Illustrations:** placed after the paragraph that first mentions them;
-  figure captions below, table titles above; "Figure 1", "Table A-1" in
-  appendices.
-- **Abbreviations:** plurals and decades without apostrophes (CDs, 1970s).
-
-## 9. Building documents
-
-### 9.1 LaTeX
-
-Use the project's class, bibliography style, and build command. Keep the existing
-preamble, macros, labels, and citation keys. Do not convert an existing `.tex`
-project to another format. For a journal, use its class and style files. For a
-report, use `article` or `report` with the project's packages. Compile with the
-project's command (`latexmk`, `pdflatex`, `xelatex`, or `lualatex`) and report
-missing references, figures, and build errors. Edit the `.tex` file in place and
-keep the diff small. If a LaTeX linter is available, use it.
-
-### 9.2 Word
-
-Start from `sci-propos-report.dotx`, or build with python-docx (through
-`uv`) on a copy of it, using its styles: Normal, Title, Subtitle, Document
-Kind, Byline, Summary Heading, Heading 1–3, Caption with Caption Label,
-Three-Line Table, Bibliography, Code, Placeholder. Type heading numbers;
-keep captions below figures and above tables. Use the `docx` skill when available
-for tracked changes, comments, and complex layouts. For a
-journal, use its Word template and keep its styles. To revise an existing
-`.docx`, work on a copy and use its existing styles. Do not rebuild the document
-from scratch.
-
-### 9.3 Typst: `sci-propos-writing`
-
-Typst is a drafting and preview format here. It is fast for equations, figures,
-and layout. Do not submit a Typst manuscript unless the venue explicitly accepts
-it. Port the approved draft to LaTeX or Word (§9.5).
-
-```typst
-#import "@preview/sci-propos-writing:0.1.0": *
-#show: report.with(
-  kind: [Laboratory report],
-  title: [Heat Transfer from a Heated Cylinder in Cross-Flow],
-  authors: ([#ph[Author one]], [#ph[Author two]]),
-  affiliation: [#ph[Course] · #ph[University]],
-  summary: [What was done, how, what was found (with numbers), and what it means.],
-  lang: "en", style: "serif", paper: "a4",
-)
-= Introduction
-...
-#show: appendix
-= Raw Data
-...
-#bibliography("refs.bib", style: "chicago-author-date")
-```
-
-- **`report`**: `kind`, `title`, `subtitle`, `authors`, `affiliation`,
-  `date`, `summary`, `summary-title`, `keywords`, `toc`, `title-page`,
-  `numbered`.
-- **`memo`**: `to`, `from`, `cc`, `date`, `subject`, `kind`, `note`
-  (footer), `numbered` (off).
-- **`letter`**: `sender`, `recipient`, `date`, `place` (French), `subject`,
-  `salutation`, `closing` (`auto` per language; two lines in Chinese),
-  `signature`, `signature-image`, `enclosures`, `cc`.
-- **`paper`**: `title`, `authors` (with `inst(1)`), `affiliations`,
-  `correspondence`, `date`, `abstract`, `keywords`.
-- **Common options:** `lang` (`en`, `fr`, `zh-Hans`, `zh-Hant`), `style`
-  (`serif` default, `sans`), `paper` (`a4`, `us-letter`), `size` (11 pt),
-  `justify` (English ragged, French and Chinese justified), `primary` (the
-  accent color of placeholders and links; green by default), font
-  overrides.
-- **`#show: appendix`** starts appendices: each on a new page as "Appendix
-  A: Title", figures A-1. Figures and tables are referenced with labels
-  (`@fig:nu` gives "Figure 1"); tables get the three-line style.
-- `typst init @preview/sci-propos-writing:0.1.0 my-report` starts from a
-  report template whose comments list what each section needs. The
-  package's `gallery/` has a letter, memo report, lab report and paper in
-  each language.
-- Fonts: pass `--input fonts="$(typst fonts | paste -sd, -)"` to avoid
-  warnings; Noto fonts must be installed.
-
-### 9.4 Other formats
-
-Markdown or Google Docs: apply the same rules with the document's own tools. Edit
-a file the user gave in its own format; don't convert it.
-
-### 9.5 From draft to submission
-
-Typst is a drafting format. LaTeX and Word are the submission formats unless the
-venue says otherwise. Before submission:
-
-1. Ask for the venue's LaTeX class or Word template, bibliography style, and
-   submission checklist. Record them in `SUBMISSION.md`. Do not invent a template.
-2. Freeze the content: claims, numbers, equations, figure captions, labels,
-   citations, author order.
-3. Port the approved draft into the venue template. Do not trust a lossy
-   conversion. Rebuild the structure in the template and preserve the content.
-4. Build and render every page. Compare the final PDF with the approved draft:
-   equations, figures, tables, references, page limits, anonymization, required
-   statements.
-5. Report differences and unresolved template gaps. Do not submit.
-
-## 10. Proofreading and reviewing
+## 7. Proofreading and reviewing
 
 1. **Ask what kind of review** if unclear: a light proofread, a style
    edit, or a full review. Respect the author's voice; never rewrite
    silently.
 2. **Read in passes:** content and organization (title, summary,
    introduction, headings, conclusion, illustrations), then style (§5),
-   then form in the order grammar → punctuation → usage (§7), then format
-   (§8). Report the most serious problems first.
+   then form in the order grammar → punctuation → usage ([references/form-and-format.md](references/form-and-format.md)), then format.
+   Report the most serious problems first.
 3. **Name the rule in every comment**, in brackets, then one sentence of
    explanation and a suggested fix:
    "Run-on (comma splice) [grammar]: two independent clauses joined by a
@@ -605,13 +280,13 @@ venue says otherwise. Before submission:
 The repository's `examples/proofreading/` shows a laboratory-report draft
 returned with twelve such comments.
 
-### 10.1 Auditing an AI-assisted draft
+### 7.1 Auditing an AI-assisted draft
 
 AI-assisted drafts fail in characteristic ways. Check these before a style pass:
 
 - **Trace every number and claim** to the project's ground truth and the check
   that supports it: `paper/context/` under the `paper` skill, or the claim ledger
-  of §12. A number without a path is a defect.
+  of §9. A number without a path is a defect.
 - **Open every citation.** Confirm title, authors, year, venue, and DOI.
 - **Look for parameter tuning.** A parameter changed to make a plot match is not
   a result.
@@ -627,7 +302,7 @@ AI-assisted drafts fail in characteristic ways. Check these before a style pass:
 - **Check the uncertainty budget.** A dropped band or error component is a
   blocking defect.
 - **Compare thresholds, seeds, normalization, and baselines** with the check
-  record and the question statement named in §12.
+  record and the question statement named in §9.
 - **Find zombie sections**, repeated paragraphs, and notation that drifted.
 - **Compare the abstract, results, and conclusion.** They must report the same
   numbers and scope.
@@ -637,13 +312,13 @@ AI-assisted drafts fail in characteristic ways. Check these before a style pass:
   referee.
 
 If the draft is Typst and the venue requires LaTeX or Word, add a porting-risk
-check: equations, figures, references, page limits, and anonymization (§9.5).
+check: equations, figures, references, page limits, and anonymization ([references/building-documents.md](references/building-documents.md)).
 
 The full failure table is in
 [references/ai-research-workflow.md](references/ai-research-workflow.md) §10. The
 red-team prompts are in its §11 and §13.
 
-## 11. Workflow and checks
+## 8. Workflow and checks
 
 For a paper with code, data, and multiple sessions, use the `paper` skill, which
 owns the repository layout, the ground truth, and the gates, before the document
@@ -651,13 +326,14 @@ workflow below.
 
 1. Settle audience, purpose and occasion (§2), and the format.
 2. Outline before prose for anything longer than a page; for papers, an
-   outline of the data (§6.5).
+   outline of the data ([references/document-types.md](references/document-types.md)).
 3. Draft, or revise the author's draft; write summaries and abstracts last.
 4. If the draft is Typst and the venue requires LaTeX or Word, port it into the
-   venue template (§9.5) before the build.
-5. Build; render every page to PNG (`pdftoppm -r 60 -png doc.pdf tmp/p`;
-   for Word, convert a copy with `soffice --headless --convert-to pdf`) and
-   look at each one. If you can't view images, ask the user to check.
+   venue template ([references/building-documents.md](references/building-documents.md)) before the build.
+5. Build; inspect the PDF directly if supported, or render every page to PNG
+   (`pdftoppm -r 60 -png doc.pdf tmp/p`; for Word, convert a copy with
+   `soffice --headless --convert-to pdf`) and open each image with the
+   file-read tool. If you can't view images, ask the user to check.
 6. Check, before delivering:
    - the title specifies the scope; the summary is informative, with
      numbers, and stands alone;
@@ -669,11 +345,11 @@ workflow below.
      invented content; placeholders are marked;
    - sentences average under 20 words; openers vary; no standalone "this";
      no comma splices or dangling modifiers;
-   - the format and language conventions of §6–§8, or the course's or
+   - the format and language conventions in [references/document-types.md](references/document-types.md) and [references/form-and-format.md](references/form-and-format.md), or the course's or
      journal's own;
    - an AI-use statement where one is expected.
 
-## 12. Projects that run over several sessions
+## 9. Projects that run over several sessions
 
 A journal manuscript with code, data, and figures belongs to the `paper` skill.
 That skill owns the repository layout, the ground truth in `paper/context/`, the
@@ -698,7 +374,7 @@ as a finding. If a known limit fails, say so.
 
 For the next step, ask for the interesting claim, the cheapest decisive test,
 and the cost. The case studies behind these rules, and the full failure table
-that §10.1 applies, are in
+that §7.1 applies, are in
 [references/ai-research-workflow.md](references/ai-research-workflow.md).
 
 ## Related skills
@@ -719,8 +395,8 @@ share the sci-propos style.
 
 `ste-writing` applies ASD-STE100 sentence limits and a checker to the same prose.
 Use it after the evidence and structure are in place, not as a substitute for them.
-If the `output-discipline` extension is loaded, `/discipline check` runs that
-checker on the last reply.
+(In Pi, when the optional `output-discipline` extension is loaded, `/discipline check` runs that
+checker on the last reply.)
 
 ## Sources
 
@@ -752,7 +428,7 @@ The text paraphrases the sources. It reproduces no text or templates from them.
 - K. M. Hanson (LANL, ret.), "Writing for Publication" workshop slides.
 - Nature Portfolio, editorial policy on artificial intelligence.
 
-The case studies and the failure table in §12 draw on these sources. Full links
+The case studies and the failure table in §9 draw on these sources. Full links
 and the caveats are in [references/ai-research-workflow.md](references/ai-research-workflow.md).
 
 - A. Gupta, "Effective and cautious use of AI for research," 2026, and the
