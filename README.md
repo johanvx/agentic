@@ -1,10 +1,28 @@
 # Agentic
 
-skills, extensions, and other agent-related files for agents, mainly [Pi]
+skills, extensions, and other agent-related files for [Antigravity CLI](https://antigravity.google/) (`agy`) and [Pi]
 
 [Pi]: https://github.com/earendil-works/pi
 
 ## Install
+
+### Antigravity CLI (`agy`)
+
+Mount `skills/` directly in place via `~/.gemini/config/skills.json` (zero copy, edits take effect without syncing):
+
+```json
+{
+  "entries": [
+    {
+      "path": "~/dev/personal/agentic/skills"
+    }
+  ]
+}
+```
+
+Use `"include_only"` or `"exclude"` inside the entry to load a subset of skills. Do **not** mount `extensions/subagent/skills` in Antigravity CLI (Antigravity has native subagent tools).
+
+### Pi
 
 ```sh
 pi install git:github.com/johanvx/agentic
@@ -59,7 +77,7 @@ name and the `SKILL.md` frontmatter `name` must match.
 | [scientific-poster](skills/scientific-poster/SKILL.md) | Plan, build, and review assertion-evidence posters in Typst or PowerPoint. |
 | [scientific-presentation](skills/scientific-presentation/SKILL.md) | Plan, build, and review assertion-evidence talks in Typst, PowerPoint, or Beamer. |
 | [scientific-writing](skills/scientific-writing/SKILL.md) | Draft, revise, and proofread scientific and engineering documents in Alley's style, with grammar, format, and proofreading guidance. A journal manuscript goes through the `paper` skill. |
-| [skill-development](skills/skill-development/SKILL.md) | Create or review Pi skills. |
+| [skill-development](skills/skill-development/SKILL.md) | Create, review, or improve Agent Skills for Antigravity CLI and Pi. |
 | [ste-writing](skills/ste-writing/SKILL.md) | Apply ASD-STE100 Issue 9 to English or Chinese technical and academic prose, with language-porting guidance. |
 | [tmux](skills/tmux/SKILL.md) | Work with tmux panes, including authenticated SSH shells. |
 | [uv](skills/uv/SKILL.md) | Manage new Python work with `uv` without changing an existing project's tooling. |

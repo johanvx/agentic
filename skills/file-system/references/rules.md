@@ -14,7 +14,7 @@
 - **这份文档是完整的。** 新机器从第 0 节开始；迁移现有机器时，看原目录的 `migration.md`，它不在本技能内。
 - **前四周冻结。** 只使用，不修改。每周五在 `journal/YYYY-MM-DD/friday-review.md` 的第 7 节记录一个失败点。四周后才允许改，一次只改一条。
 - **失败点写在哪里。** 把 `templates/friday-files.md` 粘到当天 `friday-review.md` 的末尾。它和当天的 journal 在一起，不另建日志。
-- **规则正文改在哪里。** 决定改的时候，编辑本目录的 `references/rules.md`，同时改 `references/cheatsheet.md`；然后在 Pi 里运行 `/reload`，或新开一个会话。Pi 直接读这份目录，没有运行副本要同步。没被采纳的候选改动留在 journal，不进规则。
+- **规则正文改在哪里。** 决定改的时候，编辑本目录的 `references/rules.md`，同时改 `references/cheatsheet.md`；Pi 里运行 `/reload` 或新开会话生效，Antigravity CLI 直接读取原目录。两套工具都直接加载这份目录，没有运行副本要同步。没被采纳的候选改动留在 journal，不进规则。
 - **四周后。** 一条规则从未用上，就删掉它。
 
 这套规则的目的，是让你少想文件，不是多一个系统。
@@ -28,7 +28,7 @@
 跑法：
 
 ```bash
-# 技能目录的绝对路径；Pi 会在技能清单里给出，不要假设位置
+# 技能目录的绝对路径；Agent 会在技能清单里给出，不要假设位置
 SKILL="$HOME/dev/personal/agentic/skills/file-system"
 python3 "$SKILL/scripts/fs-audit.py" --root "$HOME"
 ```
@@ -557,13 +557,13 @@ Agent 产出多、命名乱、清理难。规则只有三件事：在哪工作�
 
 ### 工具默认目录
 
-Claude Code、Codex、DSH、Kimi、Pi 都会在 `~/Documents` 或 `~/.<tool>` 下建会话目录。那些是缓存，不是文件。
+Claude Code、Codex、DSH、Kimi、Pi、Antigravity CLI 都会在 `~/Documents` 或 `~/.<tool>` 下建会话目录。那些是缓存，不是文件。
 
 - 启动时把工作目录设到项目根。
 - 工具强制建默认目录时，把要留的产出在会话结束前复制到项目 `output/`。
 - 不要让 `~/Documents/Codex/2026-11-16` 变成第二个 inbox。
 - DSH 的 `default-workspace` 只做临时试验；正式工作从项目根启动。
-- Pi 的会话存在 `~/.pi/agent/sessions/`，按工作目录分组。在项目根启动 `pi`，审查一份产出就在那里做，不要为了“看代码”把 cwd 设到 `~`。
+- Pi 的会话存在 `~/.pi/agent/sessions/`，Antigravity CLI 的会话与 brain 数据存在 `~/.gemini/antigravity-cli/`。在项目根启动 `pi` 或 `agy`，审查一份产出就在那里做，不要为了“看代码”把 cwd 设到 `~`。
 - 云端 Agent 的工作区是临时环境：只把产出拉回项目 `output/`，不要在云端留唯一副本。
 
 ### 能写哪里
@@ -583,11 +583,11 @@ Agent 不许直接改 README 的 `next`，也不许写 journal。它写 `output/
 - Agent 的交付物先到 `output/`；中间草稿留在 `scratch/`。
 - 人确认后，移到 `src/` 或 `assets/`，提交。
 - 不要保留整段对话。要留，就在 `journal/YYYY-MM-DD/session-notes.md` 写五行：任务、结论、改了哪些文件、没解决什么、下一步。
-- 工具自己的状态目录（`~/.claude`、`~/.codex`、`~/.dsh`、`~/.pi/agent`、`~/Documents/Codex`）是应用数据，不是文件。不要纳入 `files` 管理。只备份不可再生的会话；导出目录设到 `~/inbox`。Pi 的会话默认在 `~/.pi/agent/sessions/`，可加 `sessionDir` 改到外部盘。
+- 工具自己的状态目录（`~/.claude`、`~/.codex`、`~/.dsh`、`~/.pi/agent`、`~/.gemini/antigravity-cli`、`~/Documents/Codex`）是应用数据，不是文件。不要纳入 `files` 管理。只备份不可再生的会话；导出目录设到 `~/inbox`。Pi 的会话默认在 `~/.pi/agent/sessions/`，可加 `sessionDir` 改到外部盘。
 
 ### 项目里的 AGENTS.md
 
-每个项目根放一份 `AGENTS.md`，写：先读什么、能改什么、怎么构建、怎么测试、禁止什么。Claude Code 的 `CLAUDE.md` 可以指向它，或内容相同。全局规则放 `~/dev/personal/agentic`，项目规则放项目里。
+每个项目根放一份 `AGENTS.md`，写：先读什么、能改什么、怎么构建、怎么测试、禁止什么。Antigravity CLI 与 Pi 都会自动读取 `AGENTS.md`（Claude Code 的 `CLAUDE.md` 可以指向它，或内容相同）。全局规则放 `~/dev/personal/agentic`，项目规则放项目里。
 
 ## 9. 多设备
 

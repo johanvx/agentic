@@ -18,11 +18,11 @@ for sheet in book:
 book.close()
 ```
 
-Run `uv run --no-project --with openpyxl tmp/xlsx-inspect.py input.xlsx > tmp/xlsx-preview.txt`, then inspect that file with Pi's `read` tool. This is a *sample*, not an assertion that the data ends at row 6 or column H. Inspect additional ranges named by the user; a sheet's used-range dimensions may be inflated by formatting or wrong in read-only mode. Read-only mode does not expose every workbook feature (notably charts and images), so open normally for a structural audit when memory permits. Check hidden sheets, merged cells, tables, named ranges, charts, and input conventions when they matter. Write only to the upper-left anchor of a merged range.
+Run `uv run --no-project --with openpyxl tmp/xlsx-inspect.py input.xlsx > tmp/xlsx-preview.txt`, then inspect that file with the file-read tool. This is a *sample*, not an assertion that the data ends at row 6 or column H. Inspect additional ranges named by the user; a sheet's used-range dimensions may be inflated by formatting or wrong in read-only mode. Read-only mode does not expose every workbook feature (notably charts and images), so open normally for a structural audit when memory permits. Check hidden sheets, merged cells, tables, named ranges, charts, and input conventions when they matter. Write only to the upper-left anchor of a merged range.
 
 ## Create a small editable workbook
 
-Use `openpyxl` for workbooks that need cell formulas, layout, styles, or multiple sheets. Write an ad-hoc script using the `write` tool; for example:
+Use `openpyxl` for workbooks that need cell formulas, layout, styles, or multiple sheets. Write an ad-hoc script using the file-write tool; for example:
 
 ```python
 import sys

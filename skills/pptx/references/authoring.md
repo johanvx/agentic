@@ -6,7 +6,7 @@ Use this reference for new editable decks and ordinary updates to existing PPTX 
 
 A new `Presentation()` uses a default theme and size. Set `slide_width` and `slide_height` *before* adding slides if the requested aspect ratio differs. When starting from a deck, keep its master, dimensions, and theme unless the user requests a change. Inspect the actual `slide_layouts` and their names; indexes in a branded template need not match the defaults. Add slides with an appropriate layout and fill the existing title/content placeholders before drawing everything as independent text boxes.
 
-Write a one-off script under `tmp/` using Pi's `write` tool. For example:
+Write a one-off script in the session scratch directory or under `tmp/` using the file-write tool. For example:
 
 ```python
 import sys

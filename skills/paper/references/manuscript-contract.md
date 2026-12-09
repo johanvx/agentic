@@ -1,6 +1,6 @@
 # Manuscript & Experiment Contract (template)
 
-Copy this file to the root of each paper repository under `~/dev/<area>/`, for example `~/dev/academic/paper-control-rod-movement/AGENTS.md`, and fill in the bracketed `[...]` fields once per manuscript. Also copy `templates/paper-repo/README.md` to `README.md` and `templates/paper-repo/gitignore.txt` to `.gitignore`. Solver repositories normally sit beside it in the same area. Pi loads the repository `AGENTS.md` automatically for every session that works in that repository, so the contract reaches the agent without being repeated in chat.
+Copy this file to the root of each paper repository under `~/dev/<area>/`, for example `~/dev/academic/paper-control-rod-movement/AGENTS.md`, and fill in the bracketed `[...]` fields once per manuscript. Also copy `templates/paper-repo/README.md` to `README.md` and `templates/paper-repo/gitignore.txt` to `.gitignore`. Solver repositories normally sit beside it in the same area. Both Antigravity CLI and Pi load the repository `AGENTS.md` automatically for every session that works in that repository, so the contract reaches the agent without being repeated in chat.
 
 ## 1. Project Identity & Scientific Scope
 - **Working Paper Title:** `[Working Title in English]`
@@ -37,7 +37,7 @@ Copy this file to the root of each paper repository under `~/dev/<area>/`, for e
 ├── <moc-repo>/                   # Solver repo (READ-ONLY; keeps its own dev AGENTS.md)
 ├── <mc-repo>/                    # Solver repo (READ-ONLY; keeps its own dev AGENTS.md)
 └── paper-<topic>/                # This repo, for example paper-control-rod-movement
-    ├── AGENTS.md                 # This contract (auto-loaded by Pi)
+    ├── AGENTS.md                 # This contract (auto-loaded by the agent)
     ├── README.md                 # status and next, per the file-system project template
     ├── .gitignore                # Ignores raw PDFs, parsed cache, temp audit artifacts
     ├── benchmarks/               # Paper-specific input decks, Slurm/PBS job scripts

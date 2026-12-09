@@ -9,14 +9,14 @@ Apply this rule set; do not invent a new layout. The four zones are `~/inbox`, `
 
 ## Resolve bundled files
 
-Pi reports the absolute directory of this skill. Call it `$SKILL`. The working directory is the user's project, not the skill directory, so pass `$SKILL` as an absolute path in every command:
+The agent's skill catalog reports the absolute path of this skill. Call its directory `$SKILL`. The working directory is the user's project, not the skill directory, so pass `$SKILL` as an absolute path in every command:
 
 ```bash
-SKILL="<the absolute skill directory Pi reported for file-system>"
+SKILL="<the absolute directory reported for file-system>"
 python3 "$SKILL/scripts/fs-audit.py" --root "$HOME"
 ```
 
-Read `$SKILL/references/rules.md` before a structural change. Read `$SKILL/references/cheatsheet.md` for a quick lookup. Copy templates from `$SKILL/templates/`. Never invent a rule that is not in these files.
+Read `$SKILL/references/rules.md` before a structural change. Read `$SKILL/references/cheatsheet.md` for a quick lookup. Copy templates from `$SKILL/templates/`. Never invent a rule that is not in these files. In sandboxed shells (such as Antigravity CLI), reading paths outside the active workspace—including scanning `$HOME` with `fs-audit.py`—may require running outside the sandbox with user approval.
 
 ## Boundaries
 
@@ -28,7 +28,7 @@ Read `$SKILL/references/rules.md` before a structural change. Read `$SKILL/refer
 
 ## Workflow
 
-1. **Inspect the actual tree.** Use `bash` and `read`. Determine OS, `$HOME`, whether `~/inbox`, `~/dev`, `~/files` exist, and which projects are present. Do not assume paths and do not infer structure from a template.
+1. **Inspect the actual tree.** Use the shell and file-read tools. Determine OS, `$HOME`, whether `~/inbox`, `~/dev`, `~/files` exist, and which projects are present. Do not assume paths and do not infer structure from a template.
 2. **Classify.**
    - Active, editable, has a next action → `~/dev/<area>/<project>/`
    - Record or reference, no next action → `~/files/<purpose>/<collection>/`

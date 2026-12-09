@@ -10,13 +10,13 @@ The skill applies the four-zone file system to projects, records, names, and bac
 ~/dev/personal/agentic/skills/file-system/
 ```
 
-This repository is a local Pi package. `~/.pi/agent/settings.json` lists it under `packages`, and Pi discovers every directory with a `SKILL.md` under `skills/`. Pi therefore loads this directory directly: there is no copy step, no install step, and no install script.
+This repository is loaded directly in place by both Pi (`~/.pi/agent/settings.json` under `packages`) and Antigravity CLI (`~/.gemini/config/skills.json` pointing to `~/dev/personal/agentic/skills`). There is no copy step and no install script.
 
-A host that loads skills from a separate directory takes the whole directory itself. Do not copy it into a Pi skills root: a second copy under `~/.pi/agent/skills/file-system` or `~/.agents/skills/file-system` would collide with the same skill name.
+Do not copy this folder into `~/.pi/agent/skills/file-system`, `~/.agents/skills/file-system`, or `~/.gemini/config/skills/file-system`: a second copy collides with the same skill name.
 
-- Edit the files here and run `/reload` in Pi; the next session also picks the changes up.
-- Force the skill with `/skill:file-system`, or pass a request after it: `/skill:file-system 这篇会议论文放哪`.
-- Confirm the catalog entry with `/skill` in a fresh session. A directory with a missing or malformed `description` is not loaded, and Pi reports a warning at startup.
+- **Pi:** edit the files here and run `/reload`; force with `/skill:file-system <request>`; confirm the catalog entry with `/skill`.
+- **Antigravity CLI:** edit the files here and start a new turn or session; invoke naturally or ask to apply `file-system`.
+- A directory with a missing or malformed `description` is skipped by skill discovery.
 
 ## Edit
 
@@ -28,7 +28,7 @@ A host that loads skills from a separate directory takes the whole directory its
 - Templates: `templates/`.
 - Scripts: `scripts/fs-audit.py`, `scripts/slug.py`.
 
-Change the source, run `/reload`, then re-test with the prompts below. Rule changes follow the rule set itself: four-week freeze, one change at a time, failure point recorded in `journal/YYYY-MM-DD/friday-review.md` section 7. Update `references/rules.md` and `references/cheatsheet.md` together.
+Change the source (run `/reload` in Pi if active), then re-test with the prompts below. Rule changes follow the rule set itself: four-week freeze, one change at a time, failure point recorded in `journal/YYYY-MM-DD/friday-review.md` section 7. Update `references/rules.md` and `references/cheatsheet.md` together.
 
 ## Map
 

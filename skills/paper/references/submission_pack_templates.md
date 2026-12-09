@@ -73,7 +73,7 @@ The authors declare that they have no known competing financial interests or per
 The benchmark specifications analyzed in this study (e.g., OECD/NEA C5G7, BEAVRS, VERA, VVER) are publicly available from the cited references. Simulation datasets, input configurations, and post-processing scripts generated during this study are available from the corresponding author upon reasonable request.
 
 ## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
-During the preparation of this work, the author(s) used [Tool Name, e.g., Pi] in order to assist with structured literature comparison, manuscript drafting, and language editing based strictly on author-verified simulation data, solver logs, and equations. After using this tool, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.
+During the preparation of this work, the author(s) used [Tool Name, e.g., Antigravity / Pi] in order to assist with structured literature comparison, manuscript drafting, and language editing based strictly on author-verified simulation data, solver logs, and equations. After using this tool, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.
 ```
 
 ---

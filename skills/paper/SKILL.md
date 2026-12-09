@@ -1,13 +1,13 @@
 ---
 name: paper
-description: 'Six gated stages for ANE/PNE nuclear engineering manuscripts: page-anchored literature matrix, solver-log ground truth, concise single-language advisor overview outline (or optional bilingual storyboard), reverse-order English draft, adversarial fresh-context audit (outline, draft, submission), minimal-diff three-pass revision with cross-section ripple sync, native-OMML DOCX and elsarticle builds, advisor comment and tracked-change extraction. Use for a Direct 3D MOC, OpenMC, or CPU HPC reactor physics paper, including the former paper-01-lit through paper-06-docx stages, and when asked to draft, audit, revise, compile, or submit one.'
+description: 'Six gated stages for ANE/PNE nuclear engineering manuscripts: page-anchored literature matrix, solver-log ground truth, concise single-language advisor overview outline (or optional bilingual storyboard), reverse-order English draft, adversarial fresh-context audit (outline, draft, submission), minimal-diff three-pass revision with cross-section ripple sync, native-OMML DOCX and elsarticle builds, advisor comment and tracked-change extraction. Use for a Direct 3D MOC, OpenMC, or CPU HPC reactor physics paper, and when asked to draft, audit, revise, compile, or submit one.'
 compatibility: "pandoc and pandoc-crossref for DOCX and LaTeX builds; poppler (pdftotext) to index PDFs; Python 3 standard library for every script; network access for the literature verifier and the first DOCX build."
 ---
 # Paper — ANE/PNE reactor physics manuscript pipeline
 
 This skill turns a paper repository into six gated stages. Each stage reads the ground truth in `paper/context/`, writes named artifacts, and hands a hard gate to the next stage. The stages are not independent tasks: they share one source of truth, one ID vocabulary, and one set of freeze rules.
 
-Paths that start with `references/`, `scripts/`, or `templates/` are relative to this skill's directory, which Pi reports next to the skill name in the catalog. The paper repository is the working directory, so `paper/...` paths resolve from its root.
+Paths that start with `references/`, `scripts/`, or `templates/` are relative to this skill's directory, which the agent's skill catalog reports next to the skill name. The paper repository is the working directory, so `paper/...` paths resolve from its root.
 
 ## First: locate the stage, do not guess it
 
@@ -38,7 +38,7 @@ An empty repository with only `AGENTS.md` is a stage-00 problem: fill the `[...]
 3. **Never overwrite `[VERIFIED]` literature rows or human-written physical notes.** In `Append` and `Sync` modes, add beside existing verified content.
 4. **Every pending item carries a stable ID** from the contract vocabulary (`E#`, `F#`, `T#`, `L#`, plus `[DATA_TBD]` and `[CITE_NEEDED]`), and every ID is synced to `paper/gap_backlog.md`.
 5. **Do not start stage 05 on your own initiative.** Revision mutates the manuscript, so it starts only from an explicit user request. Stage 04 is read-only and may run when the user asks for a check.
-6. **The audit must not inherit drafting context.** Run stage 04 in a fresh session or delegate it with the `subagent` tool. Never run the audit inline in the session that just wrote the draft, and warn the user when such a review is biased.
+6. **The audit must not inherit drafting context.** Run stage 04 in a fresh session or delegate it to an isolated subagent (`invoke_subagent` on Antigravity CLI, or `subagent` on Pi). Never run the audit inline in the session that just wrote the draft, and warn the user when such a review is biased.
 7. **Stage 06 never edits prose.** Builds and comment extraction are mechanical.
 8. **Global anti-AI-slop, domain terminology verification, and naming hygiene.** All prose written in stages 01–05 (literature notes, ground-truth claims, `scope.md`, `outline.md`, `draft.md`, and every revision pass) must obey `references/ane_pne_style_policy.md` §3 (no English lexical clichés or structural AI-isms; no Chinese policy/corporate buzzwords such as “治理策略”“痛点”“协同”“洞察”“保真度”“核心权衡”“零XX”, slogan-style bold bullet headers, or excessive intensifiers) and `references/storytelling_and_naming_checklist.md` §5 (no cross-domain terminology collisions). Before locking any key or newly proposed technical term, verify established journal usage against ANE/PNE titles and abstracts (and domestic nuclear-engineering journals for Chinese terms) rather than accepting unattested LLM coinages (e.g., verify `cusping correction` / `cusping treatment` / `decusping` instead of `cusping mitigation`). Heavy gate checks (prose metrics, full six-dimension audit) run at stage 03 handoff, stage 04, and stage 05 `--pass 3`, but clean domain prose is enforced from stage 01 onward.
 
@@ -62,7 +62,7 @@ After you load a stage file, read the domain references that stage names. Each s
 Scripts use the Python 3 standard library only, except `build_docx.sh`, which needs `pandoc` and `pandoc-crossref`. Call every script by absolute path, because the working directory is the paper repository:
 
 ```bash
-BASE="<absolute directory of this skill, as Pi reports it>"
+BASE="<absolute directory of this skill, from the skill catalog>"
 python3 "$BASE/scripts/preflight_check.py" paper/draft.md \
   --bib paper/context/04_refs.bib --backlog paper/gap_backlog.md \
   --mode draft --out paper/review/_preflight.md
@@ -71,17 +71,17 @@ bash "$BASE/scripts/build_docx.sh" paper/draft.md paper/build/draft_v1.docx
 
 Check the toolchain once per session with `command -v pandoc pandoc-crossref pdftotext`. `pdftotext` comes from Poppler.
 
-The DOCX build reads `assets/ane_style_template.docx` and `assets/elsevier-with-titles.csl` inside the skill directory. Neither file ships with the skill. The first build generates the template with `scripts/make_ane_template.py` and downloads the Elsevier CSL, about 5 KiB under CC BY-SA 3.0, from the citation-style-language repository. Both writes land inside the skill directory, so ask before the first build unless the user already approved it.
+The DOCX build looks for `assets/ane_style_template.docx` and `assets/elsevier-with-titles.csl` inside the skill directory (neither ships with the skill). On the first build, `build_docx.sh` generates the template with `scripts/make_ane_template.py` and attempts a one-time download of the Elsevier CSL (~5 KiB, CC BY-SA 3.0). When the skill directory is not writable (for example inside a workspace-scoped terminal sandbox), the script automatically falls back to `<output_dir>/.paper-assets/` inside the paper repository; without network access it proceeds with Pandoc's default citation style and prints a warning. Ask before writing generated assets into the skill directory or making network calls unless the user already approved it.
 
 ## Session mechanics
 
-- **Working directory.** Start Pi in the paper repository, at `~/dev/<area>/<project>/` for the four-zone layout. Writes to `logs/`, `results/`, and `paper/` then stay inside the workspace. Sibling solver repositories stay read-only even when the tool lets you read them.
-- **Fresh-context audit.** Delegate with the `subagent` tool, which starts a child with a fresh context. The prompt carries only repository paths and the audit request. A child run costs a model call, so name the cost and wait for the user to accept.
+- **Working directory.** Start the agent (`agy` or `pi`) in the paper repository, at `~/dev/<area>/<project>/` for the four-zone layout. Writes to `logs/`, `results/`, and `paper/` then stay inside the workspace. Sibling solver repositories stay read-only even when the tool lets you read them.
+- **Fresh-context audit.** Delegate to a fresh-context subagent (`invoke_subagent` with `TypeName: "self"` on Antigravity CLI, or `subagent` on Pi). The prompt carries only repository paths, the audit mode, and the audit request—no drafting history. A child run costs a model call, so name the cost and wait for the user to accept.
 - **One stage at a time.** State the stage plan in one line and keep one stage in progress. A full pass spans several stages, so do not open the next stage before the current gate passes.
 - **Deliverables.** Report the absolute path of each file the user must open: DOCX, LaTeX, and submission-pack files. Do not paste a compiled manuscript into the reply.
 - **Reporting.** End each stage with the artifacts written, the quality gate result, and the single next action. Reply in the user's language. The manuscript (`paper/draft.md`) stays in English; by default, `paper/outline.md` is a concise single-language overview (Chinese-primary or English-primary, retaining bilingual pairs for newly proposed and key domain concepts), with full bilingual paragraph storyboards used only when explicitly requested.
-- **Skill edits.** This skill lives in a local Pi package, so `/reload` picks up a change to a stage or a reference. Do not copy the skill to another directory.
+- **Skill edits.** This skill is loaded in place (via `~/.gemini/config/skills.json` on Antigravity CLI and `~/.pi/agent/settings.json` on Pi; run `/reload` in Pi after editing). Do not copy the skill to another directory.
 
 ## Dependencies
 
-`pandoc`, `pandoc-crossref`, Poppler (`pdftotext`), and Python 3. Install on macOS with `brew install pandoc pandoc-crossref poppler`. The literature verifier reaches OpenAlex and Crossref over the network. Without network access, mark new records `[DOI_UNVERIFIED_OFFLINE]` and verify them later.
+`pandoc`, `pandoc-crossref`, Poppler (`pdftotext`), and Python 3. Install on macOS with `brew install pandoc pandoc-crossref poppler`. The literature verifier (`bib_lookup_verify.py`) reaches OpenAlex and Crossref over the network (which requires unsandboxed/networked execution in sandboxed shells). Without network access, mark new records `[DOI_UNVERIFIED_OFFLINE]` and verify them later.

@@ -12,7 +12,7 @@ This directory replaces the six `paper-01-lit` … `paper-06-docx` skills and th
 ~/dev/personal/agentic/skills/paper/
 ```
 
-Pi loads it through the local package declared in `~/.pi/agent/settings.json`. Edit here, run `/reload`, and the next session uses the change. Do not copy the skill into another directory.
+Both Antigravity CLI (`~/.gemini/config/skills.json`) and Pi (`~/.pi/agent/settings.json`) load this directory in place. Edit here (and run `/reload` in Pi if active); do not copy the skill into another directory.
 
 A paper repository sits at `~/dev/<area>/<project>/`, for example `~/dev/academic/paper-control-rod-movement/`. Copy `references/manuscript-contract.md` to its `AGENTS.md`, and the two files in `templates/paper-repo/` to `README.md` and `.gitignore`.
 
@@ -60,7 +60,7 @@ The outline has a gate of its own. When the author describes the work only in ch
 | `extract_comments.py` | Stage 06 | Word comments and tracked changes |
 | `make_ane_template.py` | Stage 06 | ANE reference template, three-line tables, line numbers |
 
-`build_docx.sh` needs `pandoc` and `pandoc-crossref`. The first DOCX build generates `assets/ane_style_template.docx` and downloads `assets/elsevier-with-titles.csl` inside this directory, so it needs network access once. The CSL comes from the citation-style-language project under CC BY-SA 3.0, so do not commit it unless this repository carries a compatible license.
+`build_docx.sh` needs `pandoc` and `pandoc-crossref`. The first DOCX build generates `assets/ane_style_template.docx` and downloads `assets/elsevier-with-titles.csl` (falling back to `<output_dir>/.paper-assets/` if the skill directory is not writable, such as inside a sandboxed shell). The CSL comes from the citation-style-language project under CC BY-SA 3.0, so do not commit it unless this repository carries a compatible license.
 
 ## Test
 

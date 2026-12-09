@@ -1,24 +1,47 @@
-# Testing a skill in Pi
+# Testing a skill
 
 Read this when planning model-based checks or comparing skill revisions. Start
-with a few agreed cases, not a benchmark harness. The CLI examples target Pi
-1.0; check the installed Skills, Command Line, Security, and JSON Event Stream
-docs and `pi --help` before relying on version-specific behavior.
+with a few agreed cases, not a benchmark harness.
 
 ## Define the evidence before spending tokens
 
 Agree on realistic requests, expected behavior, and any paid model runs with
 the user. Include valid uses and a near miss. Record the candidate revision,
-`pi --version`, the exact provider/model ID, effective thinking level, tool
-selection, relevant settings, and fixture inputs. Hold these constant when
-comparing revisions; a stochastic model need not repeat its earlier output.
+host CLI version (`agy --version` or `pi --version`), exact model ID, thinking
+level, tool selection, relevant settings, and fixture inputs. Hold these
+constant when comparing revisions; a stochastic model need not repeat its
+earlier output.
 
 Check names, frontmatter, bundled links, and dependencies first. Discovery and
 CLI-interface checks do not establish that a model selects or follows a skill.
 Use objective checks for deliverables where possible rather than accepting the
 model's own claim that its work succeeded.
 
-## Control context without claiming a sandbox
+## Testing in Antigravity CLI (`agy`)
+
+- **Isolate fixtures in a disposable workspace** under `tmp/` or a temporary
+  directory, with the candidate skill registered via a workspace-local
+  `.agents/skills.json` (using `entries` + `include_only`) or placed under
+  `.agents/skills/<name>/`. Workspace skills take highest discovery precedence.
+- **Separate selection from workflow:**
+  - *Automatic selection:* start a fresh `agy` session (or an isolated subagent
+    with no prior discussion of the skill) on a realistic prompt without naming
+    the skill, plus a near-miss prompt. Verify from tool calls or transcript logs
+    whether `SKILL.md` was actually read before acting.
+  - *Forced workflow:* explicitly instruct the session to read and follow the
+    candidate `SKILL.md` on the same fixture so trigger misses are separated from
+    instruction defects.
+- **Check sandbox interactions:** verify whether scripts or `uv --with` commands
+  assume network access or writes outside the workspace, and confirm the skill
+  documents those boundaries honestly.
+
+## Testing in Pi (CLI event-stream harness)
+
+The CLI examples below target Pi 1.0; check the installed Skills, Command Line,
+Security, and JSON Event Stream docs and `pi --help` before relying on
+version-specific behavior.
+
+### Control context without claiming a sandbox
 
 A plain `pi --skill <candidate>` also leaves other configured resources active.
 Name collisions keep the first discovered skill, so a comparison may exercise
@@ -46,7 +69,7 @@ agent directory is necessary, agree on authentication before using
 the user's private credential store or print resolved tokens into test logs.
 
 Use a fresh case workspace under the project's `tmp/`, with disposable,
-non-sensitive fixtures. Write request files with Pi's `write` tool and pass
+non-sensitive fixtures. Write request files with the file-write tool and pass
 paths rather than piping ad-hoc input. Choose unused log paths and restore
 fixtures to the same starting state before each candidate run.
 

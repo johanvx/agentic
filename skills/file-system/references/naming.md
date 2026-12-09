@@ -234,7 +234,7 @@ files/academic/conferences/2026-corphy/
 
 ## 一个 slug 工具
 
-技能目录的 `scripts/slug.py` 把标题转成安全路径。当前目录是用户项目时，用技能目录的绝对路径（Pi 会在技能清单里给出；本机是 `$HOME/dev/personal/agentic/skills/file-system`）：
+技能目录的 `scripts/slug.py` 把标题转成安全路径。当前目录是用户项目时，用技能目录的绝对路径（Agent 会在技能清单里给出；本机是 `$HOME/dev/personal/agentic/skills/file-system`）：
 
 ```bash
 SKILL="$HOME/dev/personal/agentic/skills/file-system"

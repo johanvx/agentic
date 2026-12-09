@@ -43,12 +43,12 @@ State the mode in one line before you act. Both modes use one schema, one tag vo
 | `[ABSTRACT_ONLY]` | Full text unavailable; restricted to high-level background and never used for a quantitative benchmark comparison. |
 | `[DOI_UNVERIFIED_OFFLINE]` | Extracted without API DOI verification; run `bib_lookup_verify.py verify` later in a networked session. |
 
-## Execution in Pi
+## Execution
 
-The paper repository is the working directory, so every `paper/...` path resolves from its root. Pi reports this skill's absolute directory in the skill catalog entry. Call each script by that absolute path with the `bash` tool, and set `BASE` once per session.
+The paper repository is the working directory, so every `paper/...` path resolves from its root. The agent's skill catalog reports this skill's absolute directory. Call each script by that absolute path with the shell tool, and set `BASE` once per session.
 
 ```sh
-BASE="<absolute directory of the paper skill, as Pi reports it>"
+BASE="<absolute directory of the paper skill, from the skill catalog>"
 
 # Discovery (Init, optional when PDFs are already downloaded)
 python3 "$BASE/scripts/bib_lookup_verify.py" search "Direct 3D MOC CMFD CPU parallel" \

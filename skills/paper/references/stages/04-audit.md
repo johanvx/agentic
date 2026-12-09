@@ -58,24 +58,24 @@ Infer the mode from the user instruction and repository state. Use `outline` whe
 
 Run the preflight scanner with `--mode draft` (for both `outline` and `draft` modes, pointing at the active target file) or `--mode submission`, and state the mode in the report header.
 
-## Execution in Pi
+## Execution
 
 Fresh-context isolation is a hard requirement (Rule 1). Obtain it in one of two ways:
 
-1. Delegate with the `subagent` tool. A child starts with a fresh context, so it does not inherit the drafting conversation. Give it the paths, the mode, and the audit request, and nothing about the drafting history:
+1. Delegate to an isolated subagent (`invoke_subagent` with `TypeName: "self"` on Antigravity CLI, or the `subagent` tool on Pi). A child starts with a fresh context, so it does not inherit the drafting conversation. Give it only the paths, the mode, and the audit request, and nothing about the drafting history:
 
    > Read `<BASE>/references/stages/04-audit.md` and `<BASE>/references/reactor_vv_checklist.md`, then audit `<repo>/paper/draft.md` in `submission` mode against `<repo>/paper/context/`. Run the preflight script, write `<repo>/paper/review/audit_report.md`, and do not edit any other file. Report `P0`/`P1`/`P2` counts.
 
    A child run costs a model call. Say so when you propose it, and wait for the user to accept.
 
-2. Open a new Pi session with the paper repository as working directory.
+2. Open a new agent session (`agy` or `pi`) with the paper repository as working directory.
 
 If the audit must run inline, say so at the top of the report and mark the verdict as biased.
 
-Pi reports this skill's absolute directory in the skill catalog entry. Call every script by that absolute path; the working directory is the paper repository, not the skill directory.
+The agent's skill catalog reports this skill's absolute directory. Call every script by that absolute path; the working directory is the paper repository, not the skill directory.
 
 ```bash
-BASE="<absolute directory of the paper skill, as Pi reports it>"
+BASE="<absolute directory of the paper skill, from the skill catalog>"
 python3 "$BASE/scripts/preflight_check.py" paper/draft.md \
   --bib paper/context/04_refs.bib \
   --backlog paper/gap_backlog.md \

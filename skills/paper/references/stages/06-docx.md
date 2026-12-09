@@ -27,18 +27,18 @@ Read `references/docx_workflow_notes.md` for Elsevier CSL, the crossref prefixes
 
 Writes stay named: `paper/build/*.docx`, `paper/build/*.tex`, `paper/review/comments.md`. Write no other file inside the paper repository.
 
-## Execution in Pi
+## Execution
 
-The paper repository is the working directory, so every repository path above resolves there. Start Pi in that repository before a stage 06 command.
+The paper repository is the working directory, so every repository path above resolves there. Start the agent (`agy` or `pi`) in that repository before a stage 06 command.
 
-Pi reports this skill's absolute directory in the skill catalog entry. Call each script by that absolute path with the `bash` tool, and set `BASE` once per session:
+The agent's skill catalog reports this skill's absolute directory. Call each script by that absolute path with the shell tool, and set `BASE` once per session:
 
 ```bash
-BASE="<absolute directory of the paper skill, as Pi reports it>"
+BASE="<absolute directory of the paper skill, from the skill catalog>"
 bash "$BASE/scripts/build_docx.sh" paper/draft.md paper/build/draft_v1.docx
 ```
 
-The build reads `assets/ane_style_template.docx` and `assets/elsevier-with-titles.csl` inside the skill directory. Neither file ships with the skill. The first build generates the reference template with `make_ane_template.py` and downloads the Elsevier CSL, about 5 KiB under CC BY-SA 3.0, from the citation-style-language repository. Both writes land inside the skill directory, so ask before the first build unless the user already approved it. Without network access the build continues with the Pandoc default citation style and prints a warning.
+The build looks for `assets/ane_style_template.docx` and `assets/elsevier-with-titles.csl` inside the skill directory. Neither file ships with the skill. The first build generates the reference template with `make_ane_template.py` and attempts a one-time download of the Elsevier CSL, about 5 KiB under CC BY-SA 3.0, from the citation-style-language repository. If the skill directory is not writable (for example inside a workspace-scoped terminal sandbox), `build_docx.sh` automatically falls back to `<output_dir>/.paper-assets/` inside the paper repository. Ask before writing generated assets into the skill directory or making network calls unless the user already approved it. Without network access the build continues with the Pandoc default citation style and prints a warning.
 
 Check the toolchain once per session:
 

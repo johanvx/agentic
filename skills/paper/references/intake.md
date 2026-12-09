@@ -2,7 +2,7 @@
 
 Stage 03 cannot turn a vague start into a storyboard. This intake turns what the author knows into `paper/scope.md`, and, when no survey exists, into a short literature pass. Run it at the start of stage 03, before Phase 1.
 
-Pi reports this skill's absolute directory in the skill catalog entry, so set `BASE` from that directory once per session. The working directory stays the paper repository, which resolves every `paper/...` path.
+The agent's skill catalog reports this skill's absolute directory, so set `BASE` from that directory once per session. The working directory stays the paper repository, which resolves every `paper/...` path.
 
 ## Ask about the current state
 
@@ -69,10 +69,10 @@ Three ways to get them, use whichever fits the answer:
 - ask the author for keywords directly;
 - ask a question whose answer yields keywords, for example "和谁比最合适", then derive.
 
-Run the search with the verifier that ships here, at the base directory Pi reports:
+Run the search with the verifier that ships here, at the skill base directory reported in the catalog (requires network access; in sandboxed shells, run outside the sandbox if blocked):
 
 ```bash
-BASE="<absolute directory of the paper skill, as Pi reports it>"
+BASE="<absolute directory of the paper skill, from the skill catalog>"
 python3 "$BASE/scripts/bib_lookup_verify.py" search "Direct 3D MOC CMFD CPU parallel" \
   --journals ane,pne,nse --from-year 2018 --limit 20 \
   --out-bib paper/lit/candidates.bib --out-md paper/lit/candidates.md

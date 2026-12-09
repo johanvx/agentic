@@ -118,7 +118,7 @@ _(Mandatory whenever AI assisted beyond basic spelling/grammar checking; adapt t
 
 ```markdown
 ## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
-During the preparation of this work, the author(s) used [Tool Name, e.g., Pi] in order to assist with literature matrix structuring, manuscript drafting, and language editing based strictly on author-verified simulation data and equations. After using this tool, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.
+During the preparation of this work, the author(s) used [Tool Name, e.g., Antigravity / Pi] in order to assist with literature matrix structuring, manuscript drafting, and language editing based strictly on author-verified simulation data and equations. After using this tool, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.
 ```
 
 _(Reminder: Never use generative AI to synthesize, alter, or enhance numerical result figures or graphical abstracts; all data plots must be generated reproducibly from simulation outputs.)_

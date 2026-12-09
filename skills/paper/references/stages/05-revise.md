@@ -72,14 +72,14 @@ Run after stage 02 (`Sync`) and stage 01 (`Append`) to resolve `E#`, `F#`, `T#`,
 - **Measure before and after.** Run the prose metrics in `references/ane_pne_style_policy.md` §5 on an untouched copy and on the polished draft. Report the four numbers in `changelog_vN.md`, and treat a metric that moves the wrong way as a reason to look at the sentences, not to rewrite a correct one.
 - **Exit gate.** Clean prose and a compliant pack, ready for stage 04 (`submission` mode). Mandatory next step: remind the user to run a fresh-session stage 04 audit in `submission` mode (Zero-TBD Gate) before stage 06 compiles.
 
-## Execution in Pi
+## Execution
 
-The paper repository is the working directory, so `paper/...` paths resolve as written. Pi reports this skill's absolute directory in the skill catalog entry. Call the scripts by that absolute path with the `bash` tool.
+The paper repository is the working directory, so `paper/...` paths resolve as written. The agent's skill catalog reports this skill's absolute directory. Call the scripts by that absolute path with the shell tool.
 
 Extract the author directives first, in every mode:
 
 ```sh
-BASE="<absolute directory of the paper skill, as Pi reports it>"
+BASE="<absolute directory of the paper skill, from the skill catalog>"
 python3 "$BASE/scripts/extract_inline_directives.py" paper/draft.md \
   --out paper/review/_inline_directives.md
 ```
@@ -133,5 +133,5 @@ The stage is complete only when every item holds:
 ## Next stage
 
 - After `--backfill`, `--pass 1`, or `--pass 2`: commit the approved diff, then run stage 06 build (`references/stages/06-docx.md`).
-- After `--pass 3`: run stage 04 audit in `submission` mode in a fresh session or a `subagent`, then stage 06 build, with `--line-numbers` toggled as the portal needs.
+- After `--pass 3`: run stage 04 audit in `submission` mode in a fresh session or an isolated subagent, then stage 06 build, with `--line-numbers` toggled as the portal needs.
 - Stage 06 writes new advisor comments to `paper/review/comments.md`. Those `C#` items re-enter this stage. Revision starts only on an explicit user request.

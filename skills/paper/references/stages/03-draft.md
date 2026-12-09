@@ -28,12 +28,12 @@ You are a senior nuclear reactor physics technical writer. The target journal is
 - `references/manuscript-contract.md` — repository layout, ID vocabulary, and Elsevier invariants.
 - Phase 2 inputs are the approved `paper/outline.md` and `paper/gap_backlog.md`. Treat `paper/context/` as read-only.
 
-## Execution in Pi
+## Execution
 
-The paper repository is the working directory. Pi reports this skill's absolute directory in the skill catalog entry. Call every script by that absolute path with the `bash` tool, because the working directory is the paper repository, not the skill directory. Set `BASE` once per session:
+The paper repository is the working directory. The agent's skill catalog reports this skill's absolute directory. Call every script by that absolute path with the shell tool, because the working directory is the paper repository, not the skill directory. Set `BASE` once per session:
 
 ```sh
-BASE="<absolute directory of the paper skill, as Pi reports it>"
+BASE="<absolute directory of the paper skill, from the skill catalog>"
 ```
 
 Phase 1, after the outline is written to `paper/outline.md`:
@@ -79,7 +79,7 @@ Phase 0 runs even when `paper/context/` is incomplete. Stage 02 fills the number
    - Embed only 3–4 core figures; give every planned or secondary figure/table a **1-line spec** (axes/columns + 1-sentence takeaway) rather than bare IDs.
    - *(Only if the user explicitly requests a full bilingual paragraph storyboard, follow Mode B in `references/storyboard_template.md` and write Sec. 1 as five full paragraphs per `references/introduction.md`.)*
 3. **Place pending work with expected outcomes.** Keep advisor-visible experimental/figure stubs (`[EXP_TODO: E# | ...]`, `[FIG_TBD: F# | ...]`) in place, and include a 1-line expected outcome / falsification criterion in Mode A so the advisor can weigh compute cost against claim value. Use the IDs `E#`, `F#`, `T#`, `L#`, `[DATA_TBD]`, and `[CITE_NEEDED]`.
-4. **Sync the backlog.** Write `paper/outline.md`, then run the phase-1 backlog sync from Execution in Pi. `paper/gap_backlog.md` lists every stub ID, affected sections, execution spec, and target context file.
+4. **Sync the backlog.** Write `paper/outline.md`, then run the phase-1 backlog sync under Execution above. `paper/gap_backlog.md` lists every stub ID, affected sections, execution spec, and target context file.
 5. **Stop at the human gate.** Do not start `paper/draft.md`.
 
 ## Human gate
@@ -122,7 +122,7 @@ Never generate an entire paper in a single unstructured pass from Title to Concl
 - Draft **Title**, **Abstract** (~200–250 words for ANE/PNE, quoting exact verified numbers or `[DATA_TBD: E# | ...]`), **Keywords** (5–6 terms), and **Highlights** (3–5 bullets, each strictly <= 85 characters including spaces).
 - Draft **Conclusions** (numbered engineering takeaways + explicit limitations & future work, for example VVER hexagonal / transient / fusion extensions if appropriate).
 - Append Elsevier mandatory back-matter sections: **CRediT authorship contribution statement**, **Declaration of competing interest**, **Data availability**, and **Declaration of generative AI and AI-assisted technologies in the manuscript preparation process** (using the 2026 Elsevier boilerplate from `references/ane_pne_style_policy.md`).
-- After stage 2D, run the phase-2 backlog command under Execution in Pi, so every placeholder across Abstract, body, and Conclusions is tracked.
+- After stage 2D, run the phase-2 backlog command under Execution above, so every placeholder across Abstract, body, and Conclusions is tracked.
 
 ## Quality gate
 

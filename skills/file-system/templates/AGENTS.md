@@ -12,11 +12,11 @@
 - Do not change directory to a parent or to another project.
 - One agent per repository. For parallel work, use a git worktree under `.worktrees/`.
 
-## Pi
+## Agent sessions
 
-- Pi reads this file as project instructions when its working directory is this repository. Keep it short and current.
-- Run `/skill:file-system` before you decide where a file belongs, name a file, or archive a project.
-- Run `/reload` after you edit a skill or this file; the current session does not pick up catalog changes.
+- Antigravity CLI (`agy`) and Pi both load this file as project instructions when the working directory is this repository. Keep it short and current.
+- Use the `file-system` skill (in Pi: `/skill:file-system`) before deciding where a file belongs, naming a file, or archiving a project.
+- In Pi, run `/reload` after editing a skill or this file; in Antigravity CLI, start a new turn or session to pick up rule and skill changes.
 - If this project opts in, `SESSION.md` holds unresolved handoff notes. Do not commit it.
 
 ## Write boundaries

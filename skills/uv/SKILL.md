@@ -26,7 +26,7 @@ If `uv` is available, inspect the project's existing Python configuration before
 | Explicit virtual environment outside a uv project | `uv venv` and, where appropriate, `uv pip`. Confirm the target before creating a venv: `uv venv` can replace an existing one. |
 | Package build | `uv build` uses the project's configured backend. For a **new pure-Python** package, consider `uv_build`; retain the backend of an existing package. |
 
-For script metadata, locks, Python versions, indexes, and portable shebangs, read [running scripts](references/scripts.md). For `uv_build`, package layouts, namespaces, and file inclusion, read [building packages](references/build.md). The reference repository that informed these guides is [agent-stuff's uv skill](https://github.com/mitsuhiko/agent-stuff/tree/main/skills/uv); these instructions are rewritten for this Pi package.
+For script metadata, locks, Python versions, indexes, and portable shebangs, read [running scripts](references/scripts.md). For `uv_build`, package layouts, namespaces, and file inclusion, read [building packages](references/build.md). In network-restricted or sandboxed shells, `--with`, `uvx`, and uncached Python downloads fail on cache misses: pass `--offline` when dependencies are already cached locally, or request network access before downloading. The reference repository that informed these guides is [agent-stuff's uv skill](https://github.com/mitsuhiko/agent-stuff/tree/main/skills/uv); these instructions are rewritten for this skills package.
 
 ## Apply the preference to other skills
 

@@ -4,7 +4,7 @@ Use this reference for ordinary PDF operations. Verify dependencies on the machi
 
 ## Extract and inspect
 
-`pdfinfo input.pdf` reports page count and document metadata when Poppler is installed. For a text sample, use `pdftotext -f 1 -l 3 -layout input.pdf tmp/pdf-sample.txt`, then read the result with Pi's `read` tool. Remove `-layout` if its spacing obscures reading order. For large files, extract only relevant pages rather than dumping the whole document into context.
+`pdfinfo input.pdf` reports page count and document metadata when Poppler is installed. For a text sample, use `pdftotext -f 1 -l 3 -layout input.pdf tmp/pdf-sample.txt`, then open the result with the file-read tool (or read short PDFs directly when the host supports native PDF reading). Remove `-layout` if its spacing obscures reading order. For large files, extract only relevant pages rather than dumping the whole document into context.
 
 When `pdftotext` is unavailable, write a short task-specific script to `tmp/pdf-text.py`:
 
@@ -30,7 +30,7 @@ For tables in a digitally generated PDF, write a task-specific `pdfplumber` scri
 
 ## See the page
 
-If Poppler is present, render only the pages you need: `pdftoppm -f 2 -l 2 -r 160 -png input.pdf tmp/pdf-page`. Check the produced filename, then open its PNG with Pi's `read` tool. For higher-resolution inspection raise `-r`; large pages consume more time and image context. If Poppler is absent, a task-specific `pypdfium2` script can render a selected page to PNG; run it with `uv run --no-project --with pypdfium2 --with pillow ...`. When previewing a form, call `PdfDocument.init_forms()` **before** retrieving the page; otherwise its field values may not appear in the rendered image. Do not claim visual verification until an image has actually been examined.
+If Poppler is present, render only the pages you need: `pdftoppm -f 2 -l 2 -r 160 -png input.pdf tmp/pdf-page`. Check the produced filename, then open its PNG with the file-read tool. For higher-resolution inspection raise `-r`; large pages consume more time and image context. If Poppler is absent, a task-specific `pypdfium2` script can render a selected page to PNG; run it with `uv run --no-project --with pypdfium2 --with pillow ...`. When previewing a form, call `PdfDocument.init_forms()` **before** retrieving the page; otherwise its field values may not appear in the rendered image. Do not claim visual verification until an image or native PDF page has actually been examined.
 
 ## Reorganize or produce pages
 

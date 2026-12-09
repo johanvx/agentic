@@ -34,14 +34,14 @@ You are a rigorous computational nuclear engineering data archivist. The researc
 - **`Init`** — first-time ground-truth packaging, run when `01_facts.md` is absent or the bundle must be rebuilt. Scan the repository, run the parser, then create the three files from Sections 1–3 of `references/context_templates.md`.
 - **`Sync`** — incremental update after new simulations, scaling tests, or `[EXP_TODO]` / `[FIG_TBD]` tasks from `paper/gap_backlog.md`. Read the existing three files and the backlog first. Update or append only what the new runs prove, and protect every human-written block under rule 6.
 
-## Execution in Pi
+## Execution
 
 The paper repository is the session working directory, so writes to `logs/`, `results/`, and `paper/` stay inside it. Solver repositories are read-only. Read source, headers, and build configuration under the paths recorded in `AGENTS.md` §2.1. Never modify, create, format, or commit a file outside the paper repository, and never alter their `AGENTS.md`. Record the exact commit SHAs of both solvers in `01_facts.md`, and log a newer backfilled commit under Section 1.5.
 
-Pi reports this skill's absolute directory in the skill catalog entry. Scripts live in its `scripts/` directory. Call each one by absolute path with the `bash` tool, because the working directory is the paper repository, not the skill directory.
+The agent's skill catalog reports this skill's absolute directory. Scripts live in its `scripts/` directory. Call each one by absolute path with the shell tool, because the working directory is the paper repository, not the skill directory.
 
 ```bash
-BASE="<absolute directory of the paper skill, as Pi reports it>"
+BASE="<absolute directory of the paper skill, from the skill catalog>"
 python3 "$BASE/scripts/parse_solver_logs.py" \
   logs results benchmarks \
   --out-md paper/context/_parsed_logs.md \
@@ -53,7 +53,7 @@ Pass whichever directories or specific log files exist in the user's repository.
 ## Procedure
 
 1. Read `references/context_templates.md` before creating or updating any context file.
-2. Run `parse_solver_logs.py` (command in Execution in Pi) before any prose summarization. The parser extracts raw numbers deterministically. In `Init`, scan the log, result, and benchmark paths. In `Sync`, re-run it on the updated or new directories, or on specific new log files.
+2. Run `parse_solver_logs.py` (command under Execution above) before any prose summarization. The parser extracts raw numbers deterministically. In `Init`, scan the log, result, and benchmark paths. In `Sync`, re-run it on the updated or new directories, or on specific new log files.
 3. Identify solver scope: `Direct 3D MOC (CORE-MOC)` (distinct from `2D/1D`), `OpenMC`, `MC–MOC coupling`, and problem type (`Eigenvalue` / `Fixed-source` / `Transient` / `Depletion`).
 4. Inspect solver configuration files and build flags: `CMakeLists.txt`, `Makefile`, Slurm/PBS job scripts, and source headers or kernels under the solver repositories.
 5. Read `paper/context/_parsed_logs.md`, the relevant raw logs (custom CORE-MOC timers the regex may have missed), the input decks, and the source headers before writing prose.

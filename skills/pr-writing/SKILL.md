@@ -9,7 +9,7 @@ Draft a self-contained explanation that helps a reviewer decide whether the chan
 
 ## Boundaries
 
-**Draft in chat by default.** Do not create or update a PR/MR, push a branch, or use `gh pr create/edit`, `glab mr create/update`, or platform APIs, even if the user asks. Instead, offer a draft for the user to review and publish themselves. Do not write a file unless the user explicitly requests one. These are behavioral instructions, not a technical security boundary on Pi's other tools.
+**Draft in chat by default.** Do not create or update a PR/MR, push a branch, or use `gh pr create/edit`, `glab mr create/update`, or platform APIs, even if the user asks. Instead, offer a draft for the user to review and publish themselves. Do not write a file unless the user explicitly requests one. These are behavioral instructions, not a technical security boundary on the agent's other tools.
 
 ## Establish the proposed PR scope
 

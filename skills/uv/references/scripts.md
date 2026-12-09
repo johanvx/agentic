@@ -11,7 +11,7 @@ uv run --no-project --with httpx scripts/fetch_release.py
 uv run --no-project python -m ast scripts/check_config.py >/dev/null
 ```
 
-`--no-project` avoids discovering and syncing a surrounding uv project; it does **not** mean Python never uses an already active or discoverable virtual environment. A `.py` file is run as a script. `python -m ast` checks syntax without compiling the target to `__pycache__`; don't confuse it with running the script's tests. Choose a Python version only if the task requires it; uv may need to obtain that interpreter.
+`--no-project` avoids discovering and syncing a surrounding uv project; it does **not** mean Python never uses an already active or discoverable virtual environment. A `.py` file is run as a script. `python -m ast` checks syntax without compiling the target to `__pycache__`; don't confuse it with running the script's tests. Choose a Python version only if the task requires it; uv may need to obtain that interpreter. In a network-restricted or sandboxed shell, add `--offline` to force cache-only resolution (`uv run --offline --no-project --with ...`); if a required package or interpreter is missing from the local cache, surface the cache miss instead of retrying blindly.
 
 ## Declare reusable script dependencies
 
