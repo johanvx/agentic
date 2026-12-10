@@ -4,24 +4,26 @@
 
 ## Problem
 
-<What prompted this change? Describe the observable or developer impact.>
+<What prompted this change? Describe the observable, numerical, or maintenance impact—and the long-range goal if this is a preparatory refactor.>
 
 ## Approach
 
-<What behavior changes, and why does this approach address the problem?>
+<What behavior or design changes, and why does this approach solve the problem?>
 
 ## Validation
 
-<What checks actually ran and with what result? If none, say so.>
+<What checks actually ran (tests, builds, linters, benchmarks, memory/numerical checks) and with what result? If none, say so.>
 
 <!-- Add only if relevant:
-## Risks and trade-offs
-<Consequential costs, limitations, or migration impact.>
+## Risks, compatibility, and trade-offs
+<Known limitations, rejected alternatives, performance/memory trade-offs, deprecations, API/format migration, documentation, or new dependencies.>
 
 ## How to test
-<Steps a reviewer can perform; these are not tests already run.>
+<Optional steps a reviewer can perform; keep separate from checks already run.>
 
 ## Reviewing
-<For several commits or a large diff: the commits in order, one line each,
- or where to start reading.>
+<For several commits or a large diff: ordered commit roadmap with dependencies, where to start reading, or note if the diff is purely mechanical.>
+
+## Related issues
+<Verified issue/bug references only; do not invent links.>
 -->
