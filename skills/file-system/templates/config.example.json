@@ -1,0 +1,7 @@
+{
+  "role": "personal",
+  "root": "~",
+  "archive_root": "/Volumes/TravelDrive/archive",
+  "log_dir": "~/dev/personal/log",
+  "restic_log": "~/.restic/backup.log"
+}

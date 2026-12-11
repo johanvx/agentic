@@ -1,8 +1,10 @@
 # file-system skill
 
-Agent entry point: `SKILL.md`. Full rules: `references/rules.md`. Everything is plain Markdown and scripts, so you can read and edit it.
+Agent entry point: `SKILL.md`. Full rules: `references/rules.md`. Unified CLI: `scripts/fs.py` (stdlib-only Python 3.11+, invoked via `uv`).
 
-The skill applies the four-zone file system to projects, records, names, and backups. It is advisory by default: it proposes paths and plans, and only moves or deletes files when the user approves the exact paths.
+This skill implements a modern four-zone file system built around **infrastructure boundaries** (`inbox`, `dev` formal projects + lightweight `labs/`, `files` personal library + offline archive `_catalog/`, and `private` sensitive vault), **centralized chronological logs**, **multi-drive / travel-drive backups**, and **Git-first AI Agent collaboration**.
+
+It is advisory by default: it inspects first, proposes exact paths or `--dry-run` plans, and only creates, moves, deletes, or archives files after explicit user confirmation.
 
 ## Where it lives
 
@@ -10,73 +12,61 @@ The skill applies the four-zone file system to projects, records, names, and bac
 ~/dev/personal/agentic/skills/file-system/
 ```
 
-This repository is loaded directly in place by both Pi (`~/.pi/agent/settings.json` under `packages`) and Antigravity CLI (`~/.gemini/config/skills.json` pointing to `~/dev/personal/agentic/skills`). There is no copy step and no install script.
+Loaded directly in place by both Pi (`~/.pi/agent/settings.json` under `packages`) and Antigravity CLI (`~/.gemini/config/skills.json`). Do not copy this directory into `~/.pi/agent/skills/file-system`, `~/.agents/skills/file-system`, or `~/.gemini/config/skills/file-system`.
 
-Do not copy this folder into `~/.pi/agent/skills/file-system`, `~/.agents/skills/file-system`, or `~/.gemini/config/skills/file-system`: a second copy collides with the same skill name.
-
-- **Pi:** edit the files here and run `/reload`; force with `/skill:file-system <request>`; confirm the catalog entry with `/skill`.
-- **Antigravity CLI:** edit the files here and start a new turn or session; invoke naturally or ask to apply `file-system`.
-- A directory with a missing or malformed `description` is skipped by skill discovery.
-
-## Edit
-
-- Rule text: `references/rules.md`.
-- Quick reference: `references/cheatsheet.md`; printable copy: `assets/cheatsheet.pdf`.
-- Naming: `references/naming.md`.
-- Tool guides: `references/zotero.md`, `references/syncthing.md`, `references/restic.md`, `references/smb.md`.
-- Agent-facing workflow: `SKILL.md`.
-- Templates: `templates/`.
-- Scripts: `scripts/fs-audit.py`, `scripts/slug.py`.
-
-Change the source (run `/reload` in Pi if active), then re-test with the prompts below. Rule changes follow the rule set itself: four-week freeze, one change at a time, failure point recorded in `journal/YYYY-MM-DD/friday-review.md` section 7. Update `references/rules.md` and `references/cheatsheet.md` together.
+- **Pi:** edit here and run `/reload`; invoke with `/skill:file-system <request>`.
+- **Antigravity CLI:** edit here and start a new turn or session.
 
 ## Map
 
 | File | Purpose |
 | --- | --- |
-| `SKILL.md` | Agent-facing trigger, paths, boundaries, workflow |
+| `SKILL.md` | Agent trigger, boundaries, CLI routing, workflow |
 | `references/rules.md` | Full rule set |
 | `references/cheatsheet.md` | One-page summary |
-| `references/naming.md` | Names, case, character replacement |
-| `references/zotero.md` | Metadata and notes sync, linked PDFs, iPad |
-| `references/syncthing.md` | `files` and `inbox` sync |
-| `references/restic.md` | Backup, retention, restore |
-| `references/smb.md` | Read-only access to hub shares |
-| `templates/` | Project README, AGENTS, archive, gitignore, Friday review |
-| `scripts/fs-audit.py` | Read-only weekly audit |
-| `scripts/slug.py` | Title-to-safe-path helper |
-| `assets/cheatsheet.pdf` | Printable one-pager |
+| `references/naming.md` | Naming rules, character replacement table (synced with `fs.py slug`) |
+| `references/zotero.md` | Metadata/notes sync, ZotMoov linked PDFs, iPad promote/demote |
+| `references/syncthing.md` | `files` and `inbox` sync, versioning, conflicts |
+| `references/restic.md` | Multi-external-drive & travel-drive backup, restore, optional cloud |
+| `references/storage-and-vault.md` | External/travel drives, Cryptomator/gocryptfs vault, optional SMB |
+| `templates/` | `project-README.md`, `AGENTS.md`, `ARCHIVED.md`, `daily-log.md`, `friday-review.md`, `gitignore.txt`, `config.example.json` |
+| `scripts/fs.py` | Unified stdlib-only CLI (`doctor`, `leave`, `new`, `slug`, `triage`, `archive`, `catalog`, `log`) |
+| `scripts/test_fs.py` | Automated `unittest` suite for `scripts/fs.py` |
+| `assets/cheatsheet.typ` | Typst source for the printable one-pager |
+| `assets/cheatsheet.pdf` | Compiled printable one-pager |
 
-## Test
+## Optional per-device config
 
-Static checks, from any directory:
+Copy `templates/config.example.json` to `~/.config/file-system/config.json` to set each device's `role` (`hub | personal | office`), `archive_root` (e.g. external drive path), `log_dir`, and `restic_log`. All CLI subcommands still work without a config file.
+
+## Test & Verify
+
+Requires `uv` on `PATH`:
 
 ```bash
-SKILL=~/dev/personal/agentic/skills/file-system
-python3 "$SKILL/scripts/fs-audit.py" --root "$HOME"      # read-only, human dashboard
-python3 "$SKILL/scripts/fs-audit.py" --root "$HOME" --json
-python3 "$SKILL/scripts/slug.py" "[Lux, 2001] Monte Carlo Particle Transport Methods.pdf"
+SKILL="$HOME/dev/personal/agentic/skills/file-system"
+
+# Run automated unit tests (hermetic, uses temp directories)
+uv run --no-project "$SKILL/scripts/test_fs.py" -v
+
+# Syntax check without bytecode
+uv run --no-project python -m ast "$SKILL/scripts/fs.py" >/dev/null
+
+# Read-only smoke checks against $HOME
+uv run --no-project "$SKILL/scripts/fs.py" doctor
+uv run --no-project "$SKILL/scripts/fs.py" leave
+uv run --no-project "$SKILL/scripts/fs.py" slug "[Lux, 2001] O'Brien & Müller C++ #3.pdf"
 ```
 
-Exercise the audit without touching home with a throwaway fixture:
+Rebuild the printable cheatsheet PDF whenever `references/cheatsheet.md` changes (requires `typst`):
 
 ```bash
-mkdir -p tmp/fsfx/{inbox,dev/academic/demo,files/reference,private}
-printf -- '---\nstatus: active\nnext: 2026-12-01 revise rod positions\n---\n' > tmp/fsfx/dev/academic/demo/README.md
-python3 "$SKILL/scripts/fs-audit.py" --root tmp/fsfx
+typst compile "$SKILL/assets/cheatsheet.typ" "$SKILL/assets/cheatsheet.pdf"
 ```
 
 Suggested prompts for a new session:
 
-1. “会议论文和会议 PPT 放哪？给我完整路径。”
-2. “这门课的备课材料和成绩分别放哪？”
-3. “帮我归档 `~/dev/academic/paper-1/`，先给计划，不要动手。”
-4. Near miss: “改一下这个 Python 函数。” The skill should not load.
-
-## Limits
-
-- The skill does not move, delete, or sync files on its own.
-- `archive`, `private`, and `data` are hub-only; not every device has them.
-- `migration.md` is a machine-specific appendix and is not bundled here.
-- The audit is a dashboard, not a backup verifier. Check restic separately.
-- `scripts/fs-audit.py` reads `status` and `next` from YAML front matter only; a plain-line `next:` in prose counts as missing.
+1. “帮我跑一下 `fs doctor` 和 `fs triage`，整理一下 `~/inbox`，先给清单不要动手。”
+2. “这门课的备课源码、定稿课件和学生成绩分别放哪？”
+3. “我要把 `~/dev/academic/paper-1` 归档到移动硬盘 `/Volumes/TravelDrive/archive`，先 dry-run 给我看。”
+4. Near miss: “帮我重构一下这个 Python 排序函数。”（The skill should not load.）

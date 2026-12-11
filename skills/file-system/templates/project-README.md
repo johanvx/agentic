@@ -4,7 +4,7 @@ area: academic
 created: YYYY-MM-DD
 next: YYYY-MM-DD 一个可以开始的动作
 repo: git@github.com:USER/REPO.git
-data: hub:/data/PROJECT
+data: <drive>/data/REPO
 ---
 
 # PROJECT
@@ -21,15 +21,9 @@ data: hub:/data/PROJECT
 ## 下一步
 
 - [ ] 一个可以在 10 分钟内开始的动作
-- [ ] 第二个动作
 
 ## 链接
 
-- 日志：`journal/INDEX.md`
-- 数据：`hub:/data/PROJECT`
-- 相关项目：
-- 参考：
-
-## 决策记录
-
-- YYYY-MM-DD：决定了什么，为什么。
+- 集中日志标签：`#SLUG`（用 `fs.py log query "#SLUG"` 检索）
+- 数据：`<drive>/data/REPO`
+- 相关文档：

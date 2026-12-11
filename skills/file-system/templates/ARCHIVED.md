@@ -4,16 +4,16 @@
 - Reason: done | paused | superseded
 - Outcome: 一句话说明留下了什么。
 - Source path: `~/dev/AREA/PROJECT`
-- Data: `hub:/data/PROJECT`
-- Last commit: `git log -1 --format='%h %ad %s' --date=short`
+- Repo: `git@github.com:USER/PROJECT.git`
+- Data: `<drive>/data/PROJECT`
+- Last commit: `<hash> <date> <subject>`
 
 ## Restore
 
-1. Move this directory to `~/dev/AREA/PROJECT`.
-2. Set `status: active` in `README.md`.
-3. Add a new `next` line.
-4. Tag the restore: `git tag reactivated/YYYY-MM-DD`.
-5. Rename this file to `HISTORY.md`.
+1. Move this directory back to `~/dev/AREA/PROJECT`.
+2. Set `status: active` and add a new `next:` date in `README.md` (or `PROJECT.md`).
+3. Tag reactivation: `git tag reactivated/YYYY-MM-DD`.
+4. Rename this file to `HISTORY.md`.
 
 ## Notes
 

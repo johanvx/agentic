@@ -2,36 +2,28 @@
 
 ## Start here
 
-1. Read `README.md` (or `PROJECT.md`).
-2. Read `journal/INDEX.md` and the latest journal entry.
-3. Read this file.
+1. Read `README.md` (or `PROJECT.md` for an upstream fork).
+2. Read this file and check `git status` / current branch.
+3. For cross-project history, query the centralized log by project tag (`fs.py log query "#<slug>"`).
 
-## Workspace
+## Workspace & Git isolation
 
-- Work only inside this repository.
-- Do not change directory to a parent or to another project.
-- One agent per repository. For parallel work, use a git worktree under `.worktrees/`.
-
-## Agent sessions
-
-- Antigravity CLI (`agy`) and Pi both load this file as project instructions when the working directory is this repository. Keep it short and current.
-- Use the `file-system` skill (in Pi: `/skill:file-system`) before deciding where a file belongs, naming a file, or archiving a project.
-- In Pi, run `/reload` after editing a skill or this file; in Antigravity CLI, start a new turn or session to pick up rule and skill changes.
-- If this project opts in, `SESSION.md` holds unresolved handoff notes. Do not commit it.
+- Work inside this repository or a dedicated git worktree under `.worktrees/<task>/`.
+- Do not change directory to a parent or modify unrelated repositories.
+- For large, risky, or parallel changes, create a dedicated branch or worktree so the human reviews via `git diff`.
+- Antigravity CLI (`agy`) and Pi load this file automatically when started at the repository root. Keep it concise and current.
+- If the project uses `SESSION.md` for handoff notes, keep it untracked (listed in `.gitignore`).
 
 ## Write boundaries
 
-- Free: `scratch/`, `output/`.
-- Ask first: `src/`, `assets/`, `README.md`.
-- Never: `journal/`, `~/files`, `~/archive`, `~/private`, other projects.
+- **Direct edit in repo (`src/`, `assets/`, tests, docs):** Allowed when the user assigns a task in this repository. Use Git branches/worktrees and `git diff` as the review gate.
+- **Ephemeral (`scratch/`, `output/`):** `scratch/` is for throwaway notes/probes (7d TTL); `output/` is strictly for rebuildable compiled/exported deliverables (PDFs, submission bundles).
+- **Ask before editing:** The `next:` decision field in `README.md`/`PROJECT.md`, structural renames/moves, or archiving the repository.
+- **Never without explicit approval:** `~/files`, `~/private`, `archive/`, other projects, or silent writes to the centralized daily log (draft entries via `fs.py log draft` for human confirmation instead).
 
-`journal/` is written by the human. Do not edit it; propose an entry in your summary instead. Do not edit the `next` field in `README.md`.
+## File governance
 
-## Deliverables
-
-- Put drafts and generated files in `output/`.
-- Do not promote your own output to `src/` or `assets/`.
-- End with five lines: task, result, files changed, open questions, suggested next action.
+- Invoke the `file-system` skill (in Pi: `/skill:file-system`) before deciding where files belong, naming new artifacts, triaging `~/inbox`, or archiving projects.
 
 ## Build and test
 
@@ -43,6 +35,6 @@
 
 ## Security
 
-- No secrets, keys, or tokens in the repository.
-- Do not read or write `~/private`.
-- Do not send repository content to an external service unless the task requires it.
+- Never commit secrets, keys, tokens, or student/private data.
+- Do not read or print `~/private` without explicit approval.
+- Do not send repository contents to external services unless required by the task.

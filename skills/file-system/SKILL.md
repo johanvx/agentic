@@ -1,60 +1,61 @@
 ---
 name: file-system
-description: "Apply the four-zone file system (inbox, dev, files, archive) plus a private vault to organize projects, records, file names, and backups. Use when the user asks where a file, folder, or project belongs (放哪, 归档, 命名, 路径), how to name or structure folders, how to create or archive a project, how to run the weekly Friday file audit, or how to set up Syncthing, restic, SMB, or Zotero for this system. Bundles the full rules, a naming guide, templates, and a read-only audit script."
+description: "Apply the four-zone file system (inbox, dev projects & labs, files library with offline archive catalog, private vault) plus multi-drive backups and centralized daily logs. Use when the user asks where a file, folder, or project belongs (放哪, 归档, 命名, 路径), how to name or triage files, how to create or archive a project or lab, how to run health/pre-leave checks, how to draft or query centralized daily logs, or how to configure Syncthing, restic multi-drive backups, Zotero, encrypted vaults, or SMB. Bundles rules, templates, and a unified uv-runnable CLI (scripts/fs.py)."
+compatibility: Requires uv on PATH to run scripts/fs.py (stdlib-only Python 3.11+); stop and ask the user before any fallback if uv is missing.
 ---
 
 # File System
 
-Apply this rule set; do not invent a new layout. The four zones are `~/inbox`, `~/dev`, `~/files`, plus `~/archive` and `~/private`, which exist on the hub only.
+Apply this rule set; do not invent a competing taxonomy. The zones follow **sync, versioning, and security boundaries**: `~/inbox`, `~/dev` (formal Git projects + lightweight `labs/`), `~/files` (personal library + auto-generated `_catalog/`), `~/private` (hub / encrypted travel drive / personal encrypted container), plus cold `archive/` and `data/` on hub/external drives.
 
-## Resolve bundled files
+## Resolve bundled files & CLI
 
-The agent's skill catalog reports the absolute path of this skill. Call its directory `$SKILL`. The working directory is the user's project, not the skill directory, so pass `$SKILL` as an absolute path in every command:
+The skill catalog reports the absolute path of this skill; call its directory `$SKILL`. Run all CLI commands with `uv` (check `command -v uv` first; if absent, stop and ask the user before falling back) using `$SKILL` as an absolute path without `cd`ing into the skill directory:
 
 ```bash
-SKILL="<the absolute directory reported for file-system>"
-python3 "$SKILL/scripts/fs-audit.py" --root "$HOME"
+SKILL="<absolute directory reported for file-system>"
+uv run --no-project "$SKILL/scripts/fs.py" doctor
 ```
 
-Read `$SKILL/references/rules.md` before a structural change. Read `$SKILL/references/cheatsheet.md` for a quick lookup. Copy templates from `$SKILL/templates/`. Never invent a rule that is not in these files. In sandboxed shells (such as Antigravity CLI), reading paths outside the active workspace—including scanning `$HOME` with `fs-audit.py`—may require running outside the sandbox with user approval.
+Read `$SKILL/references/cheatsheet.md` for a quick lookup and `$SKILL/references/rules.md` before any structural decision. In sandboxed shells (such as Antigravity CLI), inspecting `$HOME` or external drives outside the active workspace may require running outside the sandbox with user approval.
 
 ## Boundaries
 
-- Inspect first. Do not move, rename, delete, archive, or sync files without explicit approval.
-- Never write to `~/files`, `~/archive`, `~/private`, or another project's repository without permission.
-- Do not run `restic`, Syncthing, SMB, or Zotero changes, and do not print private file contents, without approval.
-- Do not edit the rule set, `references/`, or `scripts/` unless the user asks to change the system. Rule changes follow the four-week freeze and one-change-per-week rule in `references/rules.md`.
-- If the user asks for a plan, return a plan with exact paths. If they ask to execute, restate the paths, get confirmation, then act.
+- **Inspect first, act on approval.** Do not move, rename, delete, archive, or sync files without explicit approval of the exact paths or manifest.
+- **Hard red lines:** Never write to `~/files`, `~/private`, `archive/`, or another project's repository without permission; never print `~/private` file contents; never run `restic`, Syncthing, SMB, or Zotero mutations without approval.
+- **Coding/writing workflow (Git-first):** Inside an active `~/dev/<area>/<project>/` where the user assigned a task, edit `src/`, `assets/`, and tests directly using a Git branch or `.worktrees/<task>/` so the human reviews via `git diff`. Reserve `output/` for rebuildable deliverables (PDFs, submission bundles).
+- **Governance clerk role:** Propose batch JSON manifests for `triage --apply`, draft centralized daily log snippets via `log draft`, and preview archives via `archive --dry-run`. Do not silently overwrite `next:` or write directly into centralized logs without confirmation.
 
 ## Workflow
 
-1. **Inspect the actual tree.** Use the shell and file-read tools. Determine OS, `$HOME`, whether `~/inbox`, `~/dev`, `~/files` exist, and which projects are present. Do not assume paths and do not infer structure from a template.
-2. **Classify.**
-   - Active, editable, has a next action → `~/dev/<area>/<project>/`
-   - Record or reference, no next action → `~/files/<purpose>/<collection>/`
-   - Unclassified → `~/inbox`
-   - Done or no next action → `archive` (hub only)
-   - Sensitive records or student data → `private` (hub only)
-3. **Name.** Read `$SKILL/references/naming.md`. Lowercase ASCII, hyphens, ISO dates; no spaces, brackets, Chinese, or status words. Conferences: `~/files/academic/conferences/<year>-<acronym>/`, with the city only as a qualifier. Teaching: `~/dev/academic/course-<id>/` for material and `~/files/academic/courses/<year>-<season>-<id>-<name>/` for records; student data goes to `private`. To convert a title to a path, run `python3 "$SKILL/scripts/slug.py" "<title>"`.
-4. **Create only what is needed.** One file: no folder. Several files for one event, course, or project: one folder. `~/files` stops at three levels; add a prefix instead of a fourth level. No empty folders.
-5. **Use the templates.** New project: `$SKILL/templates/project-README.md`, `$SKILL/templates/AGENTS.md`, `$SKILL/templates/gitignore.txt`. Archive: `$SKILL/templates/ARCHIVED.md`. Weekly review: `$SKILL/templates/friday-files.md`. Copy a template, fill the copy, and leave the template unchanged.
-6. **Audit.** Run `python3 "$SKILL/scripts/fs-audit.py" --root "$HOME"` for the human dashboard, or add `--json` to read fields in code. It is read-only, uses only the Python 3 standard library, and needs no setup; use `uv run python` instead when the user prefers `uv`. It reports inbox age, missing README or `next`, dirty, unpushed, or behind repositories, `scratch/` age, sync conflicts, and disk. Propose the smallest set of fixes, not all of them.
-7. **Tool-specific work.** Read only the guide you need:
-   - `$SKILL/references/zotero.md` — metadata and notes, linked PDFs, iPad promote and demote
-   - `$SKILL/references/syncthing.md` — `files` and `inbox` sync
-   - `$SKILL/references/restic.md` — backup and restore
-   - `$SKILL/references/smb.md` — read-only access to `archive`, `private`, `data`
+1. **Inspect the actual tree.** Check OS, `$HOME`, `~/.config/file-system/config.json` (if present), and existing folders. Never assume unmigrated directories already exist.
+2. **Classify (3 questions).**
+   - Sensitive personal / financial / legal / student data → `private` (never Git, `~/files`, or office devices).
+   - Active code/paper/course needing Git history → `~/dev/<area>/<project>/`; quick script, short experiment, or multi-repo workspace → `~/dev/labs/` (no Git/README ceremony).
+   - Reference, event/course bundle, template, or slow-changing non-code doc → `~/files/<purpose>/<collection>/` (≤ 3 levels); unsure → `~/inbox`.
+3. **Name & slug.** Read `$SKILL/references/naming.md` when needed. Lowercase ASCII, hyphens, ISO dates (`YYYY-MM-DD`); no spaces, Chinese, or status words (`final`, `v2`, `(1)`). Run `uv run --no-project "$SKILL/scripts/fs.py" slug "<title>"`.
+4. **Use the unified CLI (`scripts/fs.py`).**
+   - **Health & naming check:** `fs.py doctor` (add `--json`, `--check-naming`, or `--role office`).
+   - **Pre-leave gate:** `fs.py leave`.
+   - **Create:** `fs.py new project <area> "<title>" --dry-run` or `fs.py new lab "<title>" [--ws] --dry-run`.
+   - **Batch inbox triage:** `fs.py triage --json` (read-only) → propose plan → after approval, `fs.py triage --apply <manifest.json> [--dry-run]`.
+   - **Archive + hot catalog:** `fs.py archive <project> --target <archive_root> --reason done --outcome "..." --clean-ephemeral --dry-run`.
+   - **Offline archive search:** `fs.py catalog search "<query>"` or `fs.py catalog rebuild --archive-root <path>`.
+   - **Centralized daily log:** `fs.py log draft` (git commit summary) or `fs.py log query "#<slug>"`.
+5. **Tool-specific guides (read only what applies).**
+   - `$SKILL/references/zotero.md` — metadata/notes sync, ZotMoov linked PDFs, iPad promote/demote
+   - `$SKILL/references/syncthing.md` — `files` and `inbox` sync, `.stignore`, versioning & conflicts
+   - `$SKILL/references/restic.md` — multi-external-drive & travel-drive backup, restore, optional future cloud
+   - `$SKILL/references/storage-and-vault.md` — travel drive layout, Cryptomator/gocryptfs vault, optional read-only SMB
 
-## Core rules
+## Five Red Lines
 
-- One canonical copy; other locations are pointers or read-only exports.
-- `~/dev/<area>/<project>` is a Git repository whose `README.md` carries `status` and `next`.
-- `~/files` holds records and reference, not active drafts.
-- `~/inbox` is flat and cleared within 7 days.
-- Archive whole projects, never individual files.
-- Leave every device clean: commit, push, sync.
-- Names: lowercase ASCII, hyphens, `YYYY-MM-DD`; no `final`, `new`, `old`, `copy`, `v2`, `(1)`.
+1. New paths: lowercase ASCII, hyphens, `YYYY-MM-DD`; keep readable/Chinese display names in content or README.
+2. Never put `~/dev` (`.git`) or `~/Zotero` inside Syncthing.
+3. Never put `~/private` or student grades inside Git, `~/files`, or office machines.
+4. Sync ≠ Backup; protect core data with multi-drive `restic` snapshots.
+5. One canonical copy; use pointers or read-only exports elsewhere, and rename intentional forks.
 
 ## Output
 
-State what you inspected, the proposed paths, and what you did not change. If you changed files, list each move, create, or delete with its verification. If you only planned, say so. Do not claim a run, a commit, or a backup unless it happened.
+Report what was inspected, the exact proposed paths/commands (or `--dry-run` preview), and what was not changed. If changes were approved and executed, list each create/move/archive/delete with verification. Never claim a backup, push, or archive unless it actually ran.

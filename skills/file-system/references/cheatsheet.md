@@ -1,70 +1,53 @@
 # 文件管理速查
 
-**会改 → `dev`　不改 → `files`　没下一步 → `archive`　没想好 → `inbox`**
+**涉密 → `private`　研发 → `dev/<area>/`　短试 → `dev/labs/`　资产 → `files/`　待定 → `inbox/`**
 
-## 四区加保险柜
+## 五条硬红线
 
+1. 新路径一律小写 ASCII + 连字符 + `YYYY-MM-DD`；中文与显示名放内容或 README。
+2. `~/dev` 与 `~/Zotero` 绝不进 Syncthing。
+3. `~/private` 与学生成绩绝不进 Git、`~/files` 或办公机。
+4. 同步 ≠ 备份；核心区进多盘 restic 快照。
+5. 一份正本，其余指针或只读导出；分叉必改名。
+
+## 四区 + 冷存储热索引
+
+```text
+~/inbox        唯一捕获口，平铺，7 天内由 fs triage 批量清理（Syncthing）
+~/dev/<area>/  正式项目：Git 仓库 + README(status/next)；fork 用 PROJECT.md（Git）
+~/dev/labs/    轻量试验：免 Git、免 README；30 天 TTL（ws-* 为 14 天）
+~/files        个人资产库：参考、事件/课程包、低频活文档、≤3 层（Syncthing + 版本）
+~/files/_catalog/  自动生成的离线归档索引（archive.jsonl + CATALOG.md）
+~/private      身份/财务/合同/学生隐私：中枢 + 加密随身盘 / 个人加密容器
+<drive>/archive/   冷存储归档（保留原相对路径）与大数据集 <drive>/data/
 ```
-~/inbox      最多 7 天，平铺
-~/dev        一个项目一个 Git 仓库，README 有 next
-~/files      记录与参考，最多三层，不放草稿
-~/archive    没有下一步的项目，整体搬走（仅中枢）
-~/private    身份/财务/法务（仅中枢，不同步）
-```
 
-同步：`dev` = Git；`files`/`inbox` = Syncthing；`archive`/`private` = SMB。
+## 常用命令（`uv run --no-project "$SKILL/scripts/fs.py"`）
 
-## 三个判断
+| 场景 | 命令 |
+| --- | --- |
+| 周五巡检 / 命名检查 | `fs.py doctor` / `fs.py doctor --check-naming` |
+| 离开设备前一键闸门 | `fs.py leave` |
+| 新建项目 / 轻量试验 | `fs.py new project academic "Title"` / `fs.py new lab "Test"` |
+| 规范化文件名 | `fs.py slug "[Lux, 2001] Monte Carlo.pdf"` |
+| 扫描 inbox / 批量执行 | `fs.py triage` / `fs.py triage --apply plan.json --dry-run` |
+| 一键归档 + 更新热索引 | `fs.py archive ~/dev/academic/p1 --target <drive>/archive --dry-run` |
+| 离线检索归档 | `fs.py catalog search "keyword"` |
+| 按今日提交起草日志 | `fs.py log draft` / `fs.py log query "#paper-1"` |
 
-1. 还会再编辑吗？会 → `dev`；不会 → `files`。
-2. 有项目吗？有 → 项目根；没有 → `files` 按用途。
-3. 项目还有下一步吗？有 → 留 `dev`；没有 → `archive`。
+## 三个时钟
 
-## 六条不变量
+- **离机/收工（2 分钟）**：跑 `fs.py leave`；跑 `fs.py log draft` 记入集中日志 `YYYY/YYYY-MM-DD.md`；散落文件进 `~/inbox`。
+- **每周五（5–10 分钟）**：跑 `fs.py doctor`；让 Agent 协助 `fs.py triage` 清零 inbox；归档 `done` 或 `next` 过期 >30 天项目；清到期 `labs/` 与 7 天以上 `scratch/`。
+- **每季度（20 分钟）**：多块移动硬盘同步 restic 与归档；随机恢复演练；`fs.py catalog rebuild` 核对索引。
 
-1. 一个文件只有一个正本，其余是指针或只读导出。
-2. `dev` 每个项目是 Git 仓库，有 `README.md`，写 `status` 和 `next`。
-3. `files` 不放还在编辑的项目文件。
-4. `inbox` 是平的，最多 7 天。
-5. 归档以项目为单位，绝不按文件拆。
-6. 离开设备前：提交、推送、同步完成。
+## AI Agent 协作边界
 
-## 五个时钟
+- **开发/写作**：在项目根或 `.worktrees/<branch>/` 中直接编辑 `src/`、`assets/` 与测试，通过 **Git 分支 + `git diff` 审查**把关；`output/` 只放编译/导出成品。
+- **文件治理**：Agent 跑 `triage --json`、`doctor --json`、`log draft` 起草清单，人确认后再执行。
+- **禁区**：未经明确批准不写 `~/files`、`~/private`、`archive/`、其他项目，不擅改 `next` 或直写集中日志。
 
-| 时钟 | 用时 | 动作 |
-| --- | --- | --- |
-| 每天关机 | 5 分钟 | 日志三行；散落文件进 inbox |
-| 每周五 | 10 分钟 | inbox 清零；项目过一遍；清 scratch；备份检查 |
-| 每月首个周五 | 15 分钟 | 去重、删除、归档旧集合、查 private |
-| 每季度 | 30 分钟 | 归档复盘、保留策略、设备审计、恢复演练 |
-| 事件 | 当场 | 新项目、结项、换设备、磁盘满、冲突 |
+## Zotero 与多盘
 
-## 周五 10 分钟
-
-- [ ] `~/inbox`、下载、桌面、iPad 暂存：归档、提升、删除
-- [ ] `fs-audit.py` 显示没有缺 README 或 `next`
-- [ ] 没有 `next` 或 `next` 过期 30 天的项目归档
-- [ ] 脏仓库提交推送；`scratch/` 七天以上的删掉
-- [ ] 最近备份小于 48 小时；磁盘剩余大于 15%
-- [ ] 记一个失败点，最多改一条（`friday-review.md` 第 7 节）
-
-## 项目内部
-
-`README.md`（status / next）· `journal/`（YYYY-MM-DD）· `src/`（正本）· `assets/`（小输入）· `output/`（可删）· `scratch/`（7 天）
-
-## 归档与复活
-
-**归档**：推送并打 tag → README 改 done/paused → 加 `ARCHIVED.md` → 移到 `hub:/archive/...` → 记 `INDEX.md`。
-
-**复活**：移回 `~/dev` → README 改 active 并写 `next` → 打 `reactivated` tag。
-
-## Zotero
-
-元数据、笔记、标注同步；PDF 用 linked file 放 `files/reference/papers`。关闭“同步全文内容”。iOS 只认 stored，临时 promote。
-
-## Agent
-
-- 当前目录 = 项目根；一个项目同时一个 Agent。
-- 自由写 `scratch/`、`output/`；`src/`、`assets/`、README 要人确认；`journal/` 只能人写。
-- 禁止写 `files`、`archive`、`private`、其他项目。
-- 多仓库任务放 `dev/experiments/ws-YYYY-MM-DD-*`，14 天删。
+- **Zotero**：同步元数据/笔记/标注，关闭“同步全文内容”；PDF 由 ZotMoov 存为 linked file 放 `files/reference/papers/`；iPad 临时 promote/demote。
+- **多盘/出差**：常驻盘 + 随身加密盘（带 restic 副本、冷 `archive/`、加密 `private/`），离线也能随时查与用。

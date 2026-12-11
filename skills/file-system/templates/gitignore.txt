@@ -9,12 +9,13 @@ desktop.ini
 .~lock.*#
 ~$*
 
-# Scratch and generated
+# Ephemeral, agent handoff, and generated
 scratch/
 output/
 .worktrees/
+SESSION.md
 
-# Local data
+# Local large data (keep pointer README)
 data/*
 !data/README.md
 
@@ -33,7 +34,6 @@ node_modules/
 # Rust
 target/
 
-# Typst
-# Keep compiled PDFs out of the repository; final PDFs go to ~/files.
+# Typst / LaTeX compiled PDFs (final deliverables go to ~/files)
 *.pdf
 !assets/**/*.pdf
