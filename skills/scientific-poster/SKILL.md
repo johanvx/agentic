@@ -1,262 +1,259 @@
 ---
 name: scientific-poster
-description: Plan, write, build and review scientific and engineering posters in the assertion-evidence style (a sentence title stating the main finding, sections headed by their messages over large evidence, a QR code to the details) in Typst with the sci-propos-poster package or in PowerPoint with the sci-propos poster templates, for A0, A1, 48 x 36 in and 16:9 e-posters. Use for conference and student research posters, e-posters, poster critiques, and turning a talk or paper into a poster.
-compatibility: Typst 0.15 with the sci-propos-poster package for Typst posters; PowerPoint or LibreOffice for the .potx poster templates; poppler (pdftoppm, pdfinfo) to render and check; uv with python-pptx for PowerPoint inspection; Node with pptxgenjs 4.0.1 only to rebuild templates.
+description: Plan, write, build and review minimalist Swiss-grid scientific and engineering posters combining Edward R. Tufte's high data-ink, zero-chrome design with clear research hierarchy (compatible with both traditional structured posters and conclusion-headed posters) in Typst (sci-propos-poster 0.2.0) or PowerPoint (pure-Python .potx templates) for A0, A1, 48 x 36 in and 16:9 e-posters. Use for conference and student research posters, e-posters, poster critiques, and turning a talk or paper into a poster.
+compatibility: Typst 0.15 with sci-propos-poster 0.2.0 for Typst posters; PowerPoint or LibreOffice for the .potx poster templates; poppler (pdftoppm, pdfinfo) to render and check; uv with python-pptx for PowerPoint building and inspection.
 ---
 
 # Scientific posters
 
-A poster has to work in two situations: with you beside it, as the start of
-a conversation, and alone, when it must tell its story to someone walking
-past. Most visitors give it a few seconds; some stop for thirty; a few talk
-for ten minutes. This skill builds posters for all three. It follows
-Michael Alley's assertion-evidence approach and his poster guidance
-(craftscicom.org), the MIT Communication Lab's #evenbetterposter, and Zen
-Faulkes's *Better Posters*:
+A poster must work in two modes: with you beside it as a visual anchor for a
+conversation, and alone when a visitor scans it in passing. Most visitors give
+it a few seconds; interested readers stop for thirty; specialists talk for ten
+minutes. This skill builds high-signal posters on a **clean Swiss column
+grid**, pragmatically combining **Edward R. Tufte's** data-ink discipline
+(large direct-labeled figures, small multiples, zero-chrome typography) with
+**Michael Alley's** and **Zen Faulkes's** clarity principles:
 
-- the **title is the main finding**, stated as one sentence;
-- each **section is headed by its message**, a sentence, over **large
-  evidence**;
-- a **QR code** leads to the paper, data and code, so the poster can show
-  less;
-- text stays short: paragraphs of four sentences at most.
+- **Clear visual hierarchy without decorative clutter:** generous white space,
+  strict column alignment, pure-black typography on white paper by default
+  (with an optional single institutional `accent` color).
+- **Compatible with both poster styles:** works cleanly for **traditional
+  numbered academic posters** (`1. Motivation`, `2. Formulation`, `3. Spatial
+  Accuracy`) and **conclusion-headed posters** where each heading states a
+  finding sentence.
+- **Large, legible evidence first:** quantitative plots, diagrams, equations,
+  and compact three-line tables carry the argument; prose stays concise.
+- **Optional summary strip & footer:** include an understated `summary` band
+  under the header, top-right institutional `logos`, or a bottom band (QR code,
+  contact, key references, acknowledgments) only when they genuinely serve the
+  poster — nothing is forced, and empty bands disappear cleanly.
 
 | Format | What to use |
 |---|---|
-| Typst | The `sci-propos-poster` package (with `sci-propos-core`), [references/formats.md](references/formats.md) |
+| Typst | `sci-propos-poster:0.2.0` (with `sci-propos-core:0.2.0`), [references/formats.md](references/formats.md) |
 | PowerPoint | `poster-a0-*.potx`, `poster-48x36-*.potx`, `poster-16x9-*.potx`, [references/formats.md](references/formats.md) |
 
 ## 1. Find the tools first
 
-The package and templates live in the **`sci-propos`** repository; the
+The package and templates live in the **`sci-propos`** repository; the Typst
 package isn't on Typst Universe yet.
 
-1. **Typst.** Compile a two-line file:
-   `#import "@preview/sci-propos-poster:0.1.0": *` then
-   `#show: poster`. If the package is missing, look for a `sci-propos`
-   checkout in the user's folders. Its README says how to copy `core/` and
-   `poster/` into Typst's local package folder:
+1. **Typst.** Compile a two-line test file:
+   `#import "@preview/sci-propos-poster:0.2.0": *` then `#show: poster`. If
+   the package is missing, look for a `sci-propos` checkout in the user's
+   folders and run `./scripts/install-local.sh` from its root (macOS/Linux
+   symlinks `core/`, `presentation/`, `writing/`, and `poster/` into Typst's
+   local `preview/sci-propos-<name>/0.2.0/` folder; on Windows, copy or symlink
+   them to `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.2.0\`). Ask
+   before modifying system folders.
+2. **PowerPoint.** Templates live in `powerpoint/posters/`, built in pure
+   Python with `uv run --with python-pptx python powerpoint/source/make_poster.py ...`.
+3. **Nothing found?** Ask for the repository, or build from the rules in this
+   file and say so.
 
-   | System | Package folder |
-   |---|---|
-   | macOS | `~/Library/Application Support/typst/packages/preview/<name>/0.1.0/` |
-   | Linux | `~/.local/share/typst/packages/preview/<name>/0.1.0/` |
-   | Windows | `%APPDATA%\typst\packages\preview\<name>\0.1.0\` |
-
-   Ask before copying into system folders.
-2. **PowerPoint.** The checkout's `powerpoint/posters/` folder.
-3. **Nothing found?** Ask for the repository, or build from the rules in
-   this file and say so.
-
-Work files (renders, crops, test prints) go in the session scratch directory (when available) or the project's `tmp/` folder.
-For Python steps use `uv` (`uv run --no-project --with python-pptx ...`); if `uv`
-is missing, stop and ask.
+Work files (renders, crops, test prints) go in the session scratch directory
+(when available) or the project's `tmp/` folder. For Python steps use `uv`
+(`uv run --no-project --with python-pptx ...`); if `uv` is missing, stop and
+ask.
 
 ## 2. Settle the brief
 
 Ask only for what the request and files don't already say.
 
-- **Occasion:** conference, student symposium, department open day,
-  e-poster session. Get the **board size and orientation** from the call
-  for posters; printers and boards differ (A0 portrait in much of Europe
-  and Asia, 48 × 36 in landscape in much of North America, a 16:9 screen
-  for e-posters).
-- **Audience:** mixed, nearly always: specialists, people from nearby
-  fields, students. Write the title and the first section for the widest
-  of them.
-- **Main finding:** the one sentence a visitor should leave with.
-- **Source material:** the paper, the talk, the data. Which figures exist?
-- **Language and style:** `en`, `fr`, `zh-Hans`, `zh-Hant`; sans (default,
-  as AE recommends) or serif.
-- **Placeholders:** names, affiliations, logos, the QR target, funding.
-  Never invent them; mark them `[like this]`.
+- **Occasion & board size:** conference, student symposium, department open
+  day, or e-poster. Confirm exact dimensions and orientation from the call for
+  posters (A0 portrait in much of Europe and Asia, 48 × 36 in landscape in
+  much of North America, 16:9 screen for e-posters).
+- **Audience:** usually mixed (specialists, adjacent researchers, students).
+  Keep the title and opening section accessible to the widest reader.
+- **Main finding:** the single quantitative takeaway a visitor should remember.
+- **Source material:** paper, talk, or shared figure script (`figures.typ`).
+- **Language, palette, and style:** `en` or `zh-Hans` (built-in `sci-propos`
+  locales); pure-black minimalist default or one institutional accent color
+  (e.g., `#00561F`); sans (default) or serif.
+- **Placeholders:** authors, affiliations, optional logos, QR target, funding.
+  Never invent details; mark missing items `[like this]`.
 
-## 3. Plan from messages, then sketch
+## 3. Plan, select, and sketch
 
-1. **Scope and depth.** Choose what to leave out. With four experiments,
-   show the one or two that carry the finding. Go deep enough for
-   specialists on those, and keep the rest for the QR code and the
-   conversation. Too much content is the most common failure.
-2. **Write the title** as the main finding, one sentence (§5.1).
-3. **Write the section messages**, three to six sentences, in the order of
-   the research: why it matters, what was done, what was found, what it
-   means. Read them in order: they must tell the story alone.
-4. **Pick the evidence** for each message: usually one figure, sometimes
-   two, each able to prove its sentence (§6).
-5. **Sketch two or three layouts** on paper, in the orientation of the
-   board. Keep the one where the evidence is largest and the reading order
-   is plain (down each column, left to right). Don't let a template decide
-   the content.
-6. **Layer the reading:** the title in five seconds; the headings,
-   highlights and figures in thirty; the text and captions for those who
-   stay.
+1. **Scope ruthlessly.** Too much content is the most common failure. Show the
+   one or two experiments or derivations that carry the main claim; push full
+   derivations, datasets, and extended tables behind a QR link or handouts.
+2. **Draft the title and optional summary.** Write either a crisp finding
+   sentence ("Second-Order Implicit Transport Solver Halves Runtime and Scales
+   to 4 096 Cores") or a sharp topical title paired with a 1–2 sentence
+   `summary` strip carrying the key numbers.
+3. **Order the sections** cleanly down each column, left to right (typically
+   4–5 sections: Motivation, Formulation/Method, Key Results, Conclusions).
+4. **Match figures to space.** Give results figures the largest real estate
+   and reuse one shared figure source (e.g., `figures.typ`) scaled up for
+   poster legibility.
+5. **Layer the reading:** title in 5 seconds; summary/headings and figures in
+   30 seconds; concise text, equations, and captions for deeper discussion.
 
 ## 4. Structure
 
-From top to bottom:
+From top to bottom on a clean Swiss grid:
 
-1. **Title** (§5.1), then authors with numbered affiliations.
-2. **Orienting block:** a picture that shows what the work is about (the
-   system, the site, the question) beside two or three **highlights**,
-   short sentences with numbers. On portrait boards it runs across the
-   page under the title; on landscape boards, where height is scarce, it
-   tops the first column.
-3. **Sections**, each headed by its message. Typical sequence:
-   - the problem and why it matters (the first section must orient a
-     visitor in about **20 seconds**);
-   - what was done (method, set-up, design), with a diagram, not a list;
-   - the results, the largest figures;
-   - what they mean, or what comes next, ending with an invitation to talk.
-4. **Bottom band**, in small type: the QR code with what it leads to
-   ("Paper, data and code"), contact, a few references, acknowledgments
-   in one or two lines, logos.
+1. **Header band:** title, authors (with `#inst(1)` superscripts), and
+   affiliations on the left; optional institutional `logos` aligned neatly on
+   the top right (rendered only when provided — never leave placeholder boxes).
+2. **Optional summary strip (`summary`):** a single quiet, understated
+   takeaway bar (`#f5f6f7` surface with a thin left accent/ink rule) directly
+   below the header when a 1–2 sentence quantitative abstract helps passers-by
+   grasp the result in seconds. Omit it when the title and Section 1 already
+   do the job.
+3. **Swiss column grid:** 2 columns on portrait A0 / A1 / 36 × 48 in, 3 on
+   landscape A0 / 48 × 36 in, 4 on 16:9 e-posters. Columns fill top to bottom,
+   left to right; sections stay intact within one column (`keep-sections: true`)
+   unless broken explicitly with `#colbreak()`.
+4. **Optional bottom band:** compact footer separated by a thin neutral rule
+   carrying any subset of QR code + caption, contact details, brief key
+   references, and 1–2 line acknowledgments. When none are provided, the bottom
+   band is omitted completely so columns gain extra height.
 
 Leave out:
-- an **abstract block**: the title, highlights and headings do its job.
-  Include one only if the conference requires it.
-- **logos at the top**: they compete with the title. Keep them small, in
-  the bottom band.
-- **long methods and references**: they go behind the QR code.
+- **Dense text walls and lengthy abstracts** copied verbatim from a paper.
+- **Boxed cards around every section**, heavy tinted banners, gradients, drop
+  shadows, or decorative icons — white space and typographic scale separate
+  sections cleanly.
+- **Exhaustive reference lists** (keep only 1–3 essential citations on the
+  poster; link the rest via QR code).
 
 ## 5. Writing
 
-### 5.1 The title
+### 5.1 Title and headings
 
-- One sentence stating the main finding, in plain words: "A $120 optical
-  sensor records storm-driven river turbidity within 5 % of a laboratory
-  instrument", not "Development of a Low-Cost Turbidity Sensor".
-- Sentence case, no final period, **never all capitals** (capitals hide
-  the word shapes that readers rely on).
-- At most two lines on the poster; break between phrases; avoid a one-word
-  last line. Keep the small words (of, in, the) that show relations.
-- A phrase title is acceptable when the work has no single result, but
-  then the highlights must carry the findings.
+- **Title:** sentence case or crisp title case, no final period, **never all
+  capitals** (all caps obscures word shapes). Keep to 1–2 lines; break cleanly
+  between phrases.
+- **Section headings (`=`):** choose one style consistently across the poster —
+  either classic numbered headings (`1. Motivation`, `2. Formulation`,
+  `3. Spatial Accuracy`) or concise finding sentences ("Over six months, daily
+  means stayed within 5% of reference"). Subheadings (`==`) handle secondary
+  splits inside a section.
 
-### 5.2 Section messages
+### 5.2 Concise text
 
-- Full sentences with a verb, stating what the section shows, with the
-  key number: "Over six months, daily means stayed within 5 % of the
-  reference", not "Field results".
-- One or two lines; sentence case; no final period.
-- When a section holds two figures, head each with its own message
-  (`message[…][…]` in Typst).
+- Keep paragraphs to **2–4 short sentences** (mean sentence length under 20
+  words) or **3–5 crisp bullets** (1–2 lines each).
+- Aim for roughly **300–500 words** of running text on an A0 poster, fewer on
+  a 16:9 e-poster.
+- State what to notice in each figure in the accompanying text or caption.
+- Cite sources by number `[1]` in text; keep bottom-band references short.
 
-### 5.3 Text
+## 6. Evidence and data-ink discipline
 
-- **Paragraphs of four sentences at most**; most sections need two or
-  three sentences. Short sentences, under 20 words on average.
-- Lists only for items that are a set (three to four, one line each);
-  otherwise a diagram or a table.
-- Say what to notice in each figure, in the text or the caption.
-- Aim for roughly 300–500 words of running text on an A0 poster, fewer on
-  an e-poster. Count them.
-- Cite sources by number in the text; full references are few and small,
-  or behind the QR code.
-
-## 6. Evidence
-
-- **Large.** Figures take most of the area. A poster that is mostly text
-  is a paper on a wall.
-- **Readable at print scale.** Labels, tick numbers and legends at least
-  the caption size (24 pt on A0). Slide figures usually need enlarging by
-  1.5–2. Never shrink a dense figure to fit; cut it to what proves the
-  sentence.
-- **One claim per figure:** remove series and panels that don't support
-  the heading above.
-- **Choose the form by what links the items:** a photo for an object, call-
-  outs for its parts (at most four), a graph for a trend, a bar chart for
-  a comparison, a diagram for a process. Small tables (four rows and
-  columns) are fine; larger ones become graphs.
-- **Contrast and color:** dark on light; one accent color; never red
-  against green alone; text on photographs only over a calm area.
-- **Credit** every borrowed image in its caption.
+- **Large and print-legible.** Figures take the majority of the canvas. Plot
+  labels, tick numbers, and direct annotations must be at least caption size
+  (`23 pt` on A0). When reusing slide figures, scale fonts and stroke widths up
+  explicitly (or pass poster `w`/`h`/`fs` parameters to shared vector plots)
+  rather than blurring low-resolution bitmaps.
+- **Direct labeling & small multiples:** label curves and bars directly inside
+  plots instead of distant legend boxes; align comparable panels side by side
+  (`cols`) on shared axes.
+- **One clear job per figure:** drop redundant series or unreferenced panels.
+  Use `annotate` for ≤ 4 clean pointer labels on apparatus or diagrams.
+- **Tables:** clean three-line booktabs tables with tabular numerals (≤ 4–5
+  columns); convert larger numerical grids into plots.
+- **Contrast and accessibility:** dark ink on white; at most one accent color
+  plus restrained categorical chart colors (`#1661ab`, `#c21f30`, `#806332`,
+  `#1e9eb3`, `#12aa9c`); never rely on red-vs-green alone.
+- **Provenance:** attach brief source or condition notes directly below a
+  figure or table with `#source[...]`; credit any borrowed image in its caption.
 
 ## 7. Visual style
 
-- White background, one primary color (default `#00561F`) for section
-  messages, highlights and links; near-black text; grays of at least 4.5:1
-  contrast on white. No gradients, shadows, or boxes around every section
-  (white space separates sections better than frames). One tinted block
-  for the orienting picture is enough.
-- **Sans by default** (Noto Sans in Typst, Calibri in PowerPoint); serif
-  on request.
-- **Type sizes on A0** (scaled by the square root of the page area for
-  other sizes, so every size reads alike):
+- **Pure-black minimalist default:** `#141414` ink on `#ffffff` paper with
+  low-chroma neutral grays (`#47484c` secondary, `#5e616d` muted, `#c4cbcf`
+  thin rules, `#f5f6f7` surface). Optional single institutional `accent`
+  applies only to section headings, links, QR caption, summary left rule, and
+  explicit `#hl[...]`. Bold and italic stay in crisp ink (semibold in Chinese).
+- **Anti-AI-chrome discipline:** no colored border boxes around every section,
+  no heavy tinted banners, no dashed frames, no pill tags, no gradients or drop
+  shadows, and no detached gray sample-data stickers.
+- **Fonts:** sans-serif by default (`Inter` / `Noto Sans` + `Noto Sans SC` in
+  Typst; `Arial` + `DengXian` in PowerPoint); serif on request (`Libertinus
+  Serif` + `Noto Serif SC`; `Georgia` + `SimSun`).
+- **Type ladder on A0** (automatically scaled by $\sqrt{\text{area} / A_0}$
+  for other sizes so apparent reading size matches across formats):
 
-  | Element | Size |
+  | Element | Size on A0 |
   |---|---|
-  | Title, bold | 84 pt (readable from about 5 m) |
-  | Authors / affiliation | 38 / 30 pt |
-  | Highlights | 40 pt |
-  | Section message, bold, primary | 44 pt |
-  | Body | 30 pt (readable from about 1.5 m) |
-  | Captions, figure labels | 24 pt |
-  | Bottom band | 21 pt |
+  | Title, bold (`ink`) | 78 pt (readable from ~5 m) |
+  | Authors, semibold (`ink`) | 34 pt |
+  | Affiliation (`secondary`) | 27 pt |
+  | Section heading `=`, bold (`ink` or `accent`) | 40 pt |
+  | Subheading `==`, bold (`ink`) | 32 pt |
+  | Body | 28 pt (readable from ~1.5 m) |
+  | Captions, figure labels (`secondary`) | 23 pt |
+  | Bottom band / `#source` (`secondary`) | 20 pt |
 
-- **Grid:** two columns on portrait A0 or A1, three on 48 × 36 in, four on
-  a 16:9 e-poster. Columns fill in order; each section stays in one column;
-  columns start at the same top.
-- **One page.** Content that doesn't fit must be cut, not shrunk below the
-  sizes above.
+- **Grid:** 2 columns on portrait A0 / A1 / 36 × 48 in, 3 on landscape A0 /
+  48 × 36 in, 4 on 16:9 e-posters.
+- **Strictly one page:** if content spills onto page 2, cut text or rebalance
+  figures — never shrink body text below the size ladder.
 
 ## 8. Building in Typst or PowerPoint
 
-Read [references/formats.md](references/formats.md) before writing Typst code (`sci-propos-poster` API, options, helpers, font flags, and one-page check) or editing the PowerPoint `.potx` templates (`powerpoint/posters/`).
+Read [references/formats.md](references/formats.md) before writing Typst code
+(`sci-propos-poster:0.2.0` API, options, helpers, one-page check) or editing
+and rebuilding the PowerPoint `.potx` poster templates (`powerpoint/posters/`).
 
 ## 9. At the session
 
-- Prepare a **30-second version** (the title, then the one figure that
-  proves it) and a **two-minute version** (the story through the section
-  messages). Ask visitors what they work on, and choose the version.
-- Stand beside the poster, not in front of it; point at the evidence.
-- For an e-poster, check the screen's resolution and viewing distance; text
-  that is fine on paper may be too small on a monitor. Fewer words.
-- Bring the QR target online before the session; a few printed A4 copies
-  help visitors who don't scan.
+- Prepare a **30-second pitch** (title + one decisive figure) and a
+  **two-minute walkthrough** (problem, method, quantitative result, impact).
+  Ask visitors their background and pick the right depth.
+- Stand beside the poster, not blocking it; point directly at curves and
+  numbers.
+- For an e-poster, verify screen resolution and viewing distance; keep text
+  even tighter than on printed A0.
+- Test the QR URL before printing; bring a few A4 summary handouts for visitors
+  who prefer paper.
 
 ## 10. Workflow and checks
 
-1. Brief (§2), messages and sketches (§3), agreed with the author.
-2. Build on the package or template ([references/formats.md](references/formats.md)).
-3. **Render and look**, at two scales:
-   - the whole poster at about 10 dpi (`pdftoppm -r 10 -png poster.pdf
-     tmp/far`): this is the view from across the room. The title and the
-     section messages must read; the layout must show its order.
-   - crops at about 40 dpi: labels, captions and the bottom band.
+1. Agree on brief (§2), section outline, and figure list (§3).
+2. Build with `sci-propos-poster:0.2.0` or `powerpoint/posters/*.potx`
+   ([references/formats.md](references/formats.md)).
+3. **Render and visually inspect** at two scales:
+   - full poster at ~10 dpi (`pdftoppm -r 10 -png poster.pdf tmp/far`): verify
+     reading order, column balance, whitespace, and across-the-room legibility;
+   - crops at ~40 dpi: verify axis labels, equations, captions, and bottom band.
    For PowerPoint, convert a copy to PDF first (`soffice --headless
-   --convert-to pdf --outdir tmp poster.pptx`). Open the rendered PNGs (or PDF
-   directly when supported) with the file-read tool; if you can't view images,
-   ask the user to check them.
-4. **Arm's-length test:** print the PDF on A4 or Letter. If the body text
-   reads at arm's length, it reads at about 1.5 m on the poster.
+   --convert-to pdf --outdir tmp poster.pptx`). Open rendered PNGs with the
+   file-read tool; if you cannot view images, ask the user to inspect them.
+4. **Arm's-length test:** print the PDF scaled to A4 or US Letter — if body
+   text and axis labels read comfortably at arm's length, they will read at
+   ~1.5 m on printed A0.
 5. Check before delivering:
-   - one page, in every size that will be printed;
-   - the title states the finding in at most two lines; the section
-     messages read in order tell the story;
-   - a visitor knows the topic and why it matters within 20 seconds;
-   - each figure proves its message; labels at caption size or larger;
-     every borrowed image credited;
-   - paragraphs at most four sentences; no abstract block unless required;
-   - type sizes at least the ladder of §7; contrast at least 4.5:1;
-   - the QR code works and says what it leads to; logos small, at the
-     bottom;
-   - facts and numbers match the source; placeholders marked.
+   - strictly one page (`pdfinfo poster.pdf` shows `Pages: 1`) with no red
+     overflow flag;
+   - title is clear in ≤ 2 lines; column flow and section hierarchy are obvious
+     from across the room;
+   - figures dominate the canvas with direct labels at ≥ caption size (`23 pt`
+     on A0) and borrowed images credited;
+   - text is tight (short paragraphs/bullets, ~300–500 words on A0);
+   - type sizes meet the §7 ladder; contrast ≥ 4.5:1; zero AI-chrome box or
+     banner clutter;
+   - QR code resolves cleanly and states its destination; any logos are clean
+     and unobtrusive;
+   - all numbers, units, and references match the primary source; placeholders
+     marked.
 
 ## Related skills
 
-When they are installed: `scientific-presentation` for the talk on the
-same work (posters often start from its figures), and `scientific-writing`
-for the abstract submitted with the poster and the paper behind the QR code.
+- `scientific-presentation` builds the matching slide deck (`sci-propos-presentation:0.2.0`)
+  sharing the same vector figures and palette.
+- `scientific-writing` handles the accompanying abstract, report, and paper
+  (`sci-propos-writing:0.2.0`).
 
 ## Sources
 
-The rules are paraphrased; no text or templates of the sources are
-included.
-
-- craftscicom.org: Posters, Poster Examples, Poster Templates (Michael
-  Alley).
-- M. Alley, *The Craft of Scientific Presentations*, 2nd ed., Springer,
-  2013 (audience and scope).
-- MIT Biological Engineering Communication Lab, "Toward an
-  #evenbetterposter" (2023), and its Poster Resources.
-- Z. Faulkes, *Better Posters* (Pelagic, 2021) and the Better Posters blog.
+Rules are paraphrased; no text or templates of the sources are copied.
+- E. R. Tufte, *The Visual Display of Quantitative Information* (2nd ed.,
+  Graphics Press, 2001) and *Beautiful Evidence* (2006).
+- M. Alley, *The Craft of Scientific Presentations*, 2nd ed., Springer, 2013,
+  and craftscicom.org (poster clarity and audience layering).
+- Z. Faulkes, *Better Posters* (Pelagic, 2021).

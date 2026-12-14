@@ -1,113 +1,138 @@
-# Typst: `sci-propos-presentation`
+# Typst: `sci-propos-presentation` (0.2.0)
 
-Read this reference when building, editing, or compiling a Typst/Touying presentation with `sci-propos-presentation`.
+Read this reference when building, editing, or compiling a Typst/Touying presentation with `sci-propos-presentation:0.2.0`.
 
 ## Minimal deck
 
 ```typst
-#import "@preview/sci-propos-presentation:0.1.0": *
+#import "@preview/sci-propos-presentation:0.2.0": *
+
 #show: presentation-theme.with(
-  config-info(title: [A specific title],
-    author: [#ph[Presenter name]], institution: [#ph[Department] · #ph[University]],
-    date: datetime.today()),
-  lang: "en",               // "fr", "zh-Hans", "zh-Hant"
-  style: "sans",            // or "serif"
-  contact: (lines: [#ph[Group] · #ph[email\@example.org]], qr: "https://example.org"),
-  files: p => path(p),      // lets the theme open your logo and screenshots
+  title: [Second-Order Implicit Transport Solver],
+  author: [Author One and Author Two],
+  institution: [Institute of Computational Engineering],
+  date: datetime.today(),
+  // accent: rgb("#00561F"),
+  // logo: image("logo.svg"),
+  section-slides: false,
 )
-#title-slide()  // centered and no subtitle; `image:` is the explicit alternative
-#speaker-note[First sentence, learnt by heart. …]
+
+#title-slide()
+#speaker-note[Open by stating the bottleneck: explicit time steps shrink quadratically with mesh refinement.]
+
 #outline-slide()
 
-= Results
-#section-image(image("results.png", width: 100%, height: 100%, fit: "cover"))
+= Formulation
 
-== Heat transfer
-#lead[At 20 % turbulence, heat transfer rises by 35 %, which the correlations miss#footnote[Author. Title. Journal (Year).]]
-#image("stanton.svg", height: 220pt)
-#speaker-note[Script … Key phrases: 20 % · 35 % · correlations miss it.]
+== Governing equation and discrete conservation
+#cols(ratios: (1.25fr, 1fr), align: left + horizon)[
+  $ frac(partial u, partial t) + nabla dot bold(F)(u) = nabla dot (D nabla u) + S(bold(x), t) $
 
-#conclusion-slide(
-  lead: [In summary, high turbulence raises heat transfer well beyond the correlations],
-  points: ([First point], [Second point], [Third point]),
-  figures: (mini-1, mini-2, mini-3),     // optional miniatures
-)
+  #callout(title: [Conservation property])[
+    Interface fluxes cancel identically across interior faces ($< 10^(-15)$).
+  ]
+][
+  - Second-order cell-centered finite volume
+  - Implicit BDF2 time integration
+  - GMRES with Chebyshev-smoothed AMG#footnote[Doe & Smith, _J. Comput. Eng._ 48, 112–128 (2024).]
+]
+
+= Verification
+
+== AMG maintains 87% strong scaling to 4 096 cores
+#lead[Iteration counts remain nearly flat as subdomain size shrinks]
+#cols(ratios: (1.2fr, 1fr), align: left + horizon)[
+  #image("scaling.svg", width: 100%)
+][
+  #table(
+    columns: 3,
+    align: (left, right, right),
+    table.header([Solver], [Iters], [Solve (s)]),
+    [Block Jacobi], [312], [14.80],
+    [ILU(0)], [118], [6.20],
+    [AMG], [31], [1.92],
+  )
+  #source[256-core reference ($1.2 times 10^7$ DOFs).]
+]
+
+#closing-slide(title: [Summary], contact: [author\@institution.edu])[
+  - Second-order accuracy ($p = 2.00$) verified across four grid levels.
+  - Wall-clock runtime cut by $2.3 times$ relative to explicit RK4.
+  - Strong scaling holds at $87%$ on 4 096 cores.
+]
+
 #show: appendix
-== Backup: uncertainty
-#lead[The rise exceeds the uncertainty at every level]
+== Backup: solver tolerances and hardware
+- IEEE-754 double precision; relative GMRES residual $10^(-10)$.
 ```
 
-`typst init @preview/sci-propos-presentation:0.1.0 my-talk` starts from the
-package's template. The repository's `examples/river-sensor/` is a complete
-10-minute talk, with its notes handout and PowerPoint port. The package
-README is the full reference; the essentials follow.
+`typst init @preview/sci-propos-presentation:0.2.0 my-talk` starts from a clean
+template. See `examples/solver-benchmark/talk.typ` in `sci-propos` for a
+complete end-to-end deck with pure-black, `--input accent=00561F`, and
+`--input handout=notes` builds.
 
 ## Theme options
 
-Misspelled options stop the build.
+Misspelled options fail fast at compile time (`reject-unknown`).
 
-- Language and fonts: `lang`, `style`, `font`, `cjk-font`, `code-font`,
-  `math-font`, `math-align`.
-- Look: `primary`, `base-size`, `lead-size`, `lead-weight`, `title-color`,
-  `title-rule`, `content-align`.
-- Structure: `slide-level` (2, or 3 for subsections), `outline-style`
-  (`"parts"`, `"thesis"`, `"map"`), `numbering`, `section-label`
-  (`"footer"`, `"top"`, `none`), `count-title`. Section descriptions are not
-  rendered.
-- Logo and files: `logo` for the header, `title-logos` for independent title
-  logos, `logo-on` (`"all"`, `"content"`, `"title-closing"`, or `none`), `files`,
-  `shots`, `frame-images`. A `title-logos` dictionary takes `items`, `layout`
-  (`"horizontal"`, `"vertical"`, `"grid"`), `fit` (`"height"`, `"width"`),
-  `size`, `columns` and `gutter`.
-- Ending and checks: `contact: (photo:, lines:, qr:)`, `checks` (the lead
-  flag).
-- Handout: `handout: true` (no pause steps) or `"notes"` (slide above its
-  notes).
+| Option | Default | Notes |
+|---|---|---|
+| `aspect-ratio` | `"16-9"` | `"16-9"` or `"4-3"` |
+| `lang` | `"en"` | `"en"` or `"zh-Hans"` |
+| `style` | `"sans"` | `"sans"` or `"serif"` |
+| `accent` | `none` | Pure black (`#141414`) by default, or any single `color` (e.g., `rgb("#00561F")`) |
+| `font`, `cjk-font`, `code-font`, `math-font` | `auto` | Override individual font roles |
+| `math-align` | `center` | `center`, `left`, or `right` |
+| `base-size`, `title-size`, `lead-size`, `code-size` | `19pt`, `auto` | Global type scale (`auto` scales proportionally from `base-size`) |
+| `slide-level` | `2` | `2` (`= Section`, `== Slide`) or `3` (adds `== Subsection`, `=== Slide`) |
+| `section-slides` | `true` | `false` skips automatic section divider slides |
+| `outline-style` | `"parts"` | `"parts"` (numbered list) or `"thesis"` (subsections + dotted leaders + slide numbers) |
+| `numbering` | `(section: true, subsection: true, title: false)` | Toggle section, subsection, and slide-title numbering |
+| `section-label` | `"footer"` | `"footer"`, `"top"`, or `none` |
+| `title-rule` | `false` | Optional thin horizontal rule below slide titles |
+| `content-align` | `horizon` | Default body alignment (`horizon` or `top`) |
+| `count-title` | `true` | Count the title slide (number hidden; slide 2 shows `2 / N`) |
+| `logo` | `none` | Optional logo content (`image("logo.svg")`); omitted cleanly when `none` |
+| `title-logos` | `auto` | Reuses `logo`, or accepts content, an array, or `(items:, layout:, fit:, size:, columns:, gutter:)` |
+| `logo-on` | `"title-only"` | `"title-only"`, `"content"`, `"all"`, or `none` |
+| `handout` | `auto` | `false`, `true` (no pause steps), `"notes"` (slide above notes), or `--input handout=...` |
+| `title`, `subtitle`, `author`, `institution`, `date`, `extra` | `none` | Direct metadata shorthands (`config-info(...)` also works and takes precedence if passed) |
 
 ## Slides and helpers
 
-- **Slides:** `title-slide()` centers the title and hides the subtitle.
-  Use `title-slide(subtitle: auto)` to opt into `config-info`. Use
-  `title-slide(image:)` for left text and a right picture. Override its logo
-  group with `logos:`. Other slides are `outline-slide()`, automatic section
-  pages from `= Section`, and `== Title`. Use `slide(title:, section-label:,
-  text-size:, show-logo:, …)[…]` for direct control. Use
-  `conclusion-slide(lead:, points:, figures:, image:, contact:, questions:)`
-  and `contact-slide(lead:, photo:, lines:, qr:)` for endings. Utility slides
-  are `black-slide()`, `focus-slide[…]`, `empty-slide[…]`,
-  `thanks-slide(title:, qr:)[links]`, `resources-slide(qr:)[links]`, and
-  `bibliography-slide(bib:)`. Backup slides follow `#show: appendix`.
-- **Helpers:** `lead` and built-in `footnote` handle slide messages and
-  references. `footcite(<key>)` inserts a full bibliography-style reference.
-  Other helpers are `annotate(picture, (x:, y:, dx:, dy:,
-  label:), …)` for call-outs, `two-columns`, `aside`, `card`, `term`,
-  `card-deck`, `code-panel`, `labelled`, `demo`, `numbered`,
-  `algorithm-figure`, `shot`, `step`, `pipeline`, `remaining`, `qr-code`,
-  `ph`, `pkg`, `small`, `tiny`, and `large`. Reserve `citet` and `citep` for
-  prose or notes, not slide sources.
+- **Slides:**
+  - `title-slide(title:, subtitle:, author:, authors:, institution:, institutions:, date:, extra:, image:, logos:, show-logo:, align:)`: centered by default; pass `image:` for a clean left-metadata / right-visual split.
+  - `outline-slide(title:, style:)`: section overview in `"parts"` or `"thesis"` style.
+  - `= Section`: inserts an automatic section divider when `section-slides: true`.
+  - `== Title` or `slide(title:, align:, section-label:, text-size:, show-logo:, logo-role:, page-number:, count:, repeat:, setting:, composer:)[...]`: content slide; place optional `#lead[...]` at the top level of the body.
+  - `focus-slide[...]` — high-contrast statement slide on solid ink (or `accent`) background.
+  - `closing-slide(title:, lead:, contact:, qr:, qr-size:, qr-caption:, show-logo:)[...]` — unified ending slide: renders a summary/conclusion page when `title`, `lead`, or body is given, or a minimal centered thank-you/Q&A slide when omitted.
+  - `empty-slide(count:, show-logo:, page-number:, align:)[...]` — full-canvas slide with no title band.
+  - `bibliography-slide(title:, bib:, style:, full:, size:)` — references slide (pass `bib: read("refs.bib")`).
+  - `#show: appendix` — starts backup slides excluded from the main slide total.
+- **Helpers (from `sci-propos-core:0.2.0` and `presentation`):**
+  - Layout & sizing: `cols(..bodies, ratios:, gutter:, align:)` (2-column splits and multi-column small multiples), `remaining(size => ...)`, `scale-to-fit(body, width:, height:)`, `vfill`, `hfill`.
+  - Visuals & attribution: `annotate(figure, (x:, y:, dx:, dy:, label:), ..)`, `source[...]`, `fit-logo(item, height:, width:)`, `qr-code(url, size:, caption:)`.
+  - Emphasis & citations: `hl[...]` (accent semibold when `accent` is set, bold ink otherwise), `callout(title:, fill:, rule:)[...]`, `footcite(<key>)`, `citet`, `citep`, `inst(..n)`.
+  - Text rhythm: `small`, `tiny`, `large`, `compact(spacing:)[...]`.
+  - Native `#raw` code blocks and `#table(...)` are styled automatically (neutral `#f5f6f7` surface, booktabs three-line rules, tabular numerals) with no wrapper helper needed.
 
 ## Building and pitfalls
 
-- **Building:** `typst compile deck.typ` always works; missing files show as
-  placeholders. Tell the theme what exists with options or inputs:
-  `logo: image("header.svg")` or `--input logo=header.svg`; `shots: ("win-1",)`
-  or `--input shots=win-1,win-2`; installed fonts with
-  `--input fonts="$(typst fonts | paste -sd, -)"` (PowerShell:
-  `"fonts=$((typst fonts) -join ',')"`); fonts carried with the deck with
-  `--font-path fonts`.
-- **Pitfalls learnt:**
-  - A top-level `#set` or `#show` inside a slide applies to **every later
-    slide**. Scope it: `#[ #set text(17pt) … ]`, `slide(text-size:)` or
-    `slide(setting: body => { … })`. Deck-wide rules go right after the
-    theme's `#show`.
-  - `lead` moves to the top only at the top level of a slide body, not inside
-    grids. Keep each footnote attached to its cited content.
-  - `#section-image(…)` immediately after `= Section` sets its picture. Section
-    explanations belong in `#speaker-note[…]`, not in paragraphs on the slide.
-  - `layout` gives the whole slide body; use `remaining(size => …)` to fill
-    what is left.
-  - Dense code: shrink one panel's `size:` (down to 12 pt), widen its column,
-    or split the slide. `code-panel(size:)` works; a surrounding
-    `#set text(…)` doesn't.
-  - Noto CJK names differ: "Noto Sans SC" on macOS and Windows, "Noto Sans
-    CJK SC" on Linux. On Linux set `cjk-font:` or pass `--input fonts`.
+- **Zero-boilerplate compilation:** run `typst compile main.typ` directly. No
+  wrapper scripts, no `files:` callback, and no font-detection shell pipeline
+  are needed; cross-platform font fallback stacks are built into
+  `sci-propos-core:0.2.0`. Pass `--input handout=notes` for a notes handout, or
+  wire `--input accent=00561F` as shown in `examples/solver-benchmark/talk.typ`.
+- **Pitfalls to avoid:**
+  - **Scope `#set` / `#show` rules:** a top-level `#set` inside a slide leaks
+    into every later slide. Scope locally with `#[ #set text(17pt); ... ]`,
+    `slide(text-size: 17pt)[...]`, or `slide(setting: body => { ... })`.
+  - **Top-level `#lead[...]`:** `compose` lifts `#lead[...]` beneath the title
+    only when it sits at the top level of the slide body (not nested inside
+    `cols` or a `grid`).
+  - **Dynamic remaining height:** `layout` sees the full slide body; use
+    `remaining(size => ...)` or `scale-to-fit(...)` to fit content into the
+    remaining vertical space.
+  - **Keep slides within one page:** overflow silently creates an extra PDF
+    page. Verify page count with `pdfinfo deck.pdf` and inspect rendered PNGs.

@@ -1,19 +1,21 @@
 ---
 name: scientific-writing
-description: Draft, revise and proofread scientific and engineering documents in Michael Alley's style (precise, clear, connected sentences; informative summaries; organization readers expect) - emails, letters, memo and design reports, laboratory reports, research papers - in English, French and Chinese, with LaTeX or Word for submission and Typst (sci-propos-writing) for drafting. Use also for grammar, punctuation and usage questions, AI-use statements, and reviews of a draft returned in its own file format. For a reactor physics journal manuscript with code, data and builds, use the `paper` skill instead.
-compatibility: LaTeX; Word templates and python-docx (via uv) for .docx; Typst 0.15 with the sci-propos-writing package for drafting and preview; poppler (pdftoppm) and LibreOffice to render and check pages; Python (uv) for analysis scripts. Emails need nothing.
+description: Draft, revise and proofread scientific and engineering documents combining Michael Alley's clear writing principles with Edward R. Tufte's high data-ink, zero-chrome typography - emails, letters, memo and design reports, laboratory reports, research papers - in English and Simplified Chinese, with LaTeX or Word for submission and Typst (sci-propos-writing 0.2.0) for drafting. Use also for grammar, punctuation and usage questions, AI-use statements, and reviews of a draft returned in its own file format. For a reactor physics journal manuscript with code, data and builds, use the `paper` skill instead.
+compatibility: LaTeX; Word templates (report-en.dotx, report-en-letter.dotx, report-zh.dotx) and python-docx (via uv) for .docx; Typst 0.15 with sci-propos-writing 0.2.0 for drafting and preview; poppler (pdftoppm) and LibreOffice to render and check pages; Python (uv) for analysis scripts. Emails need nothing.
 ---
 
 # Scientific writing
 
 This skill helps engineers and scientists write documents that readers can
 use: emails, letters, memo and design reports, laboratory reports and
-research papers. It follows Michael Alley's *The Craft of Scientific
-Writing* (4th ed., Springer, 2018) and his website craftscicom.org. Every
-writing decision there concerns **content**, **style** (how the content
-reaches the reader) or **form** (grammar, punctuation, usage, format). We
-assume the content belongs to the author; this skill works on style and
-form, and on organization.
+research papers. It pragmatically combines Michael Alley's *The Craft of
+Scientific Writing* (4th ed., Springer, 2018) on prose clarity and structure
+with Edward R. Tufte's visual-display principles: high data-ink ratio,
+zero-chrome layout, direct labeling, small multiples, and high-density
+technical briefs. Every writing decision concerns **content**, **style**
+(how the content reaches the reader) or **form** (grammar, punctuation,
+usage, format). We assume the content belongs to the author; this skill works
+on style, form, and organization.
 
 | Output | Where |
 |---|---|
@@ -34,18 +36,19 @@ Typst package isn't on Typst Universe yet.
    citation keys. Do not convert an existing `.tex` project to another format. If
    the project has no class, use a standard article or report class.
 2. **Word.** If the project already has a `.docx`, use it and keep its styles.
-   Otherwise, use `word/sci-propos-report.dotx` (A4) or
-   `sci-propos-report-us-letter.dotx` in the checkout.
+   Otherwise, use `word/report-en.dotx` (A4), `word/report-en-letter.dotx`
+   (US Letter), or `word/report-zh.dotx` (Simplified Chinese A4) in the
+   checkout.
 3. **Typst.** Use Typst for drafting and preview. Before submission, port the
    approved draft to the venue's LaTeX class or Word template ([references/building-documents.md](references/building-documents.md)). Do not
    submit a Typst manuscript unless the venue accepts it. Compile a two-line file:
-   `#import "@preview/sci-propos-writing:0.1.0": *` then `#show: report`.
+   `#import "@preview/sci-propos-writing:0.2.0": *` then `#show: report`.
    If the package is missing, look for a `sci-propos` checkout in the user's
-   folders; its README says how to copy `core/` and `writing/` into Typst's
-   local package folder (macOS `~/Library/Application Support/typst/packages/preview/<name>/0.1.0/`,
-   Linux `~/.local/share/typst/packages/preview/<name>/0.1.0/`, Windows
-   `%APPDATA%\typst\packages\preview\<name>\0.1.0\`). Ask before copying
-   into system folders.
+   folders and run `./scripts/install-local.sh` from its root (macOS/Linux
+   symlinks `core/`, `presentation/`, `writing/`, and `poster/` into Typst's
+   local `preview/sci-propos-<name>/0.2.0/` folder; on Windows, copy or symlink
+   them to `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.2.0\`). Ask
+   before modifying system folders.
 4. **Nothing found?** Ask for the repository, or build from the rules in
    this file and say so.
 
@@ -62,9 +65,12 @@ Settle these first; ask only for what the request and files don't say.
   persuasion does the reader expect?
 - **Occasion:** length, formality, format, deadline, politics. A course or
   journal format wins over this skill's defaults.
-- **Language:** English, French, Simplified or Traditional Chinese. The paper
-  workflow (`paper` skill) covers English and Chinese. Language-specific
-  conventions are in [references/document-types.md](references/document-types.md) and [references/form-and-format.md](references/form-and-format.md).
+- **Language:** English (`en`) and Simplified Chinese (`zh-Hans`) are built
+  into `sci-propos`. General prose and structure rules still apply to other
+  languages (such as French or Traditional Chinese), which are outside
+  `sci-propos`'s built-in locales. Language-specific conventions are in
+  [references/document-types.md](references/document-types.md) and
+  [references/form-and-format.md](references/form-and-format.md).
 - **AI policy:** ask whether the course, employer or journal has one, and
   follow it (§3).
 - **Placeholders:** never invent names, numbers, sources or results. Mark
@@ -227,14 +233,24 @@ said, granted, alternatively).
 - Move long secondary material to **appendices**, each with a beginning,
   middle and end, each mentioned in the text.
 
-### 5.8 Illustrations and equations
+### 5.8 Illustrations, equations, and zero-chrome typography
 
 - Refer to every figure and table in the text before it appears, and say
   what to notice.
+- Maximize the **data-ink ratio** (Tufte): prefer direct curve and point labels
+  over detached legends, use **small multiples** (`cols` in Typst) for
+  side-by-side comparison across conditions, and format tables as clean
+  three-line booktabs tables with tabular numerals.
 - Captions: an identifying phrase, then one or two sentences on the key
   details. Figure captions below, table titles above.
 - Equations belong to the sentence: punctuate around them and define
   every symbol after them ("where *h* is …").
+- **Zero-chrome restraint (avoid AI-style decoration):** default to pure-black
+  ink (`#141414`) on white paper (`#ffffff`) with low-chroma neutral grays,
+  optionally adding one institutional accent color (`accent: rgb("#...")` or
+  `--accent HEX`) restricted to structural anchors. Never add decorative title
+  underlines, colored side-stripe cards, dashed boxes, pill badges, accent-colored
+  bold/italic body text, or lengthy green instructional placeholder copy.
 
 ## 6. Document types, form, format, and build references
 
@@ -276,9 +292,6 @@ Read the targeted reference before drafting a specific document type, auditing g
 6. **Summarize** the review in a few lines: the main patterns (for
    example, "subject openers in 80 % of sentences; three comma splices")
    and what to fix first.
-
-The repository's `examples/proofreading/` shows a laboratory-report draft
-returned with twelve such comments.
 
 ### 7.1 Auditing an AI-assisted draft
 
@@ -387,8 +400,8 @@ a journal manuscript with code and data behind it. This skill still supplies the
 style, grammar, and format rules that the manuscript has to pass.
 
 If you have `scientific-presentation` and `scientific-poster`, use them for talks
-and posters on the same work. Both follow the same assertion-evidence rules and
-share the sci-propos style.
+and posters on the same work. All three share the minimalist `sci-propos` 0.2.0
+style and pure-black (or single-accent) palette.
 
 `docx` handles complex Word edits, tracked changes, and comments. Use it for a
 `.docx` that needs more than a text edit.
@@ -404,6 +417,10 @@ The text paraphrases the sources. It reproduces no text or templates from them.
 
 - M. Alley, *The Craft of Scientific Writing*, 4th ed., Springer, 2018
   (Lessons 1–10, Appendices A–D).
+- E. R. Tufte, *The Visual Display of Quantitative Information* (2nd ed.,
+  Graphics Press, 2001) and *Beautiful Evidence* (Graphics Press, 2006):
+  data-ink ratio, direct labeling, small multiples, and high-density technical
+  briefs.
 - M. Alley, H. Hobrom, and S. Sijwali, "Three Stylistic Weaknesses of AI
   Writing in Engineering Documents and Prompts to Address Those Weaknesses,"
   extended abstract, 2026 ASEE St. Lawrence Regional Conference, Ithaca, NY,

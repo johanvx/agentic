@@ -1,6 +1,6 @@
 # Form (Grammar, Punctuation, Usage, Citations) and Format
 
-Read this reference when proofreading, answering grammar/punctuation/usage questions, or checking document formatting conventions across English, French, and Chinese.
+Read this reference when proofreading, answering grammar/punctuation/usage questions, or checking document formatting conventions in English (`en`) and Simplified Chinese (`zh-Hans`). Notes for other languages (such as French or Traditional Chinese) apply to general prose only and are outside `sci-propos`'s built-in locales.
 
 Use these names when flagging an error, so the author can look the rule up.
 
@@ -39,11 +39,12 @@ Use these names when flagging an error, so the author can look the rule up.
   overuse breaks the flow.
 - **Hyphen:** compound modifiers before a noun ("low-cost sensor", but
   "the sensor is low cost").
-- **Quotation marks:** US style puts periods and commas inside. French uses
-  « » with spaces inside; Chinese uses “ ” and 「 」 (Traditional).
-- **French spacing:** a space before : ; ? ! and inside « » (narrow
-  no-break spaces where the tool allows). **Chinese:** full-width
-  punctuation (，。：；？！), no spaces around it.
+- **Quotation marks:** US style puts periods and commas inside; Simplified
+  Chinese uses “ ”. (Outside `sci-propos` locales: French uses « » with
+  spaces inside; Traditional Chinese uses 「 」.)
+- **Punctuation spacing:** Simplified Chinese uses full-width punctuation
+  (，。：；？！) with no surrounding spaces. (Outside `sci-propos` locales:
+  French uses a narrow no-break space before `: ; ? !`.)
 
 ## Usage
 
@@ -83,18 +84,29 @@ Use these names when flagging an error, so the author can look the rule up.
 
 ## Format
 
-- **Type:** serif body text for long documents (Noto Serif, or Cambria in
-  Word), bold sans-serif titles, headings and labels (Noto Sans, Calibri);
-  sans body text is fine for emails and on request. 11 pt Noto Serif (12 pt
-  Times) single column; no all capitals; italics for terms and foreign
-  words.
-- **Headings:** in English, initial capitals (capitalize the first and last
-  words and all others except articles, conjunctions and short
-  prepositions); in French and Chinese, sentence style. Short reports may
-  use the title as the only major heading; formal reports name sections.
-- **Paragraphs:** English and French in block style with space between;
-  Chinese with a two-character first-line indent.
-- **Illustrations:** placed after the paragraph that first mentions them;
-  figure captions below, table titles above; "Figure 1", "Table A-1" in
-  appendices.
+- **Type & palette:** pure-black ink (`#141414`) on white paper (`#ffffff`)
+  with low-chroma neutral grays (`#47484c` captions, `#5e616d` page numbers and
+  footnotes); an optional single institutional accent color is restricted to
+  metadata and links — keep body, bold, and italic text in ink. Use 10.5 pt
+  serif body text (`Libertinus Serif` / `Noto Serif SC` in Typst; `Cambria` /
+  `SimSun` in Word) paired with bold sans-serif titles and headings (`Inter` /
+  `Noto Sans` / `Noto Sans SC` in Typst; `Calibri` / `DengXian` in Word). Sans
+  body text is fine for emails and on request. No all capitals; use italics for
+  English terms and foreign words, and semibold weight (never synthetic
+  italics) in Chinese.
+- **Headings & numbering:** numeric multi-level numbering (`1`, `1.1`, `1.1.1`)
+  by default in reports and papers (off in memos and letters). In English,
+  either title case or sentence case is acceptable if kept consistent across
+  the document; in Chinese, sentence style. Keep headings in crisp ink with no
+  decorative underline rules.
+- **Paragraphs & alignment:** **justified by default** in both English (with
+  hyphenation) and Simplified Chinese. English uses block paragraphs with space
+  between; Simplified Chinese uses a two-character first-line indent.
+- **Illustrations & tables:** place after the paragraph that first mentions
+  them; figure captions below, table titles above; "Figure 1" / "图 1", and
+  "A-1" in appendices. Format tables as three-line booktabs tables with tabular
+  numerals and repeating header rows. Use direct labeling and small multiples
+  (`cols`) over redundant legends or multi-page figure dumps.
+- **Zero-chrome discipline:** avoid decorative title rules, colored side-stripe
+  boxes, dashed borders, pill tags, and long instructional placeholders.
 - **Abbreviations:** plurals and decades without apostrophes (CDs, 1970s).

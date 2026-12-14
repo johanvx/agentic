@@ -5,9 +5,10 @@ code, data, figures, and claims. It adds a research record, an evidence ledger, 
 verification gates to the writing advice in `SKILL.md`. For an email, a letter, or
 a one-page memo, use `SKILL.md` alone.
 
-Scope: journal papers and scientific reports in English or Chinese. The language
-conventions in `SKILL.md` §6–§8 still apply. French remains supported for other
-document types. Worked examples for one paper project are in
+Scope: journal papers and scientific reports in English (`en`) or Simplified
+Chinese (`zh-Hans`). The language conventions in
+[document-types.md](document-types.md) and [form-and-format.md](form-and-format.md)
+still apply. Worked examples for one paper project are in
 [worked-examples.md](worked-examples.md).
 
 ## 1. What the evidence supports
@@ -541,7 +542,7 @@ useful than "Section 2 was impressive." AI review does not replace this.
 For a LaTeX, Typst, or Markdown file, return comments at the lines concerned. For
 a .docx, return Word comments anchored to the words concerned. For pasted text,
 return a severity-ordered list. Add a short summary of patterns. Do not rewrite
-the draft silently. See `SKILL.md` §10 for the file-format rules.
+the draft silently. See `SKILL.md` §7 for the file-format rules.
 
 ## 11. Next steps and further ideas
 

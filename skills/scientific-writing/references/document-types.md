@@ -20,40 +20,46 @@ First ask whether email is the right medium. Then:
 - **Tone:** balance *I* and *you*; respect titles (Dr., Professor); never
   "Hey"; watch exclamation marks.
 
-Conventions by language:
+Conventions by language (`en` and `zh-Hans` are built into `sci-propos`; other
+languages such as French or Traditional Chinese follow general conventions only
+and are outside `sci-propos`'s built-in locales):
 
 | | Salutation | Closing | Notes |
 |---|---|---|---|
-| English (US) | "Dear Dr. Lee:" (business), "Dear Dr. Lee," (less formal) | "Sincerely," / "Best regards," | Colon after a formal salutation |
-| French | « Madame, » / « Monsieur, » / « Madame, Monsieur, »; « Bonjour Madame Martin, » for routine emails | « Cordialement, » (email); formal letters end with a formule de politesse | Space before : ; ? ! |
+| English | "Dear Dr. Lee:" (formal), "Dear Dr. Lee," (routine) | "Sincerely," / "Best regards," | Colon after a formal salutation |
 | Simplified Chinese | 尊敬的王教授：/ 王老师：+ 您好！ | 此致 / 敬礼！, or 祝好！; then name and date | Full-width punctuation；正文首行可不缩进 in email |
-| Traditional Chinese | 王教授您好：/ 王教授鈞鑑：(formal) | 敬祝 / 研安 (to a professor), 順頌 / 時祺; 學生 王小明 敬上 | Full-width punctuation |
+| Other (e.g., French / Traditional Chinese; non-built-in) | French: « Madame, » / « Bonjour Madame Martin, »; Trad. Chinese: 王教授您好： | French: « Cordialement, »; Trad. Chinese: 敬祝 / 研安 | Not built into `sci-propos` locales |
 
 Deliver an email as plain text in the reply: Subject line, then the body.
 
 ## Letters
 
-Formal letters (cover letters, recommendations, formal requests). Get to
-the point in the first sentence; one page if possible; sentences under 20
-words on average; paragraphs under 7 lines; the last paragraph says what
-you want the reader to do. Build them with `letter` ([building-documents.md](building-documents.md)), which sets each
-language's layout:
+Formal letters (journal cover letters, recommendations, formal requests). Get
+to the point in the first sentence; one page if possible; sentences under 20
+words on average; paragraphs under 7 lines; the last paragraph says what you
+want the reader to do. Build them with `letter` in `sci-propos-writing:0.2.0`
+([building-documents.md](building-documents.md)), which supports `en` and
+`zh-Hans`:
 
-- **English**, modified block style: your address and the date on the
-  right; the inside address on the left; "Dear …:"; indented paragraphs;
-  "Sincerely," and your name aligned with the date; "Enclosure:", "cc:".
-- **French:** expéditeur en haut à gauche, destinataire à droite, « Ville,
-  le 7 novembre 2026 », « Objet : », « P. J. : », civilité, formule de
-  politesse reprenant la civilité (« Je vous prie d'agréer, Madame,
-  l'expression de mes salutations distinguées. »), signature à droite.
-- **Chinese:** 称呼顶格；问候语「您好！」另起一行；正文首行缩进两字；结尾
-  「此致」缩进两字、「敬礼！」另起一行顶格（繁體常用「敬祝」「研安」）；署名
-  和日期在右下；附件在最后。
+- **English (`en`), modern flush-left block style** (standard for journal cover
+  letters and formal correspondence): sender block top left (optional logo top
+  right), date flush left, recipient address, optional bold subject line,
+  salutation ("Dear Editor:" / "Dear Dr. …:"), justified unindented paragraphs,
+  flush-left closing ("Sincerely,") and signature, optional "Enclosure:" and
+  "cc:".
+- **Simplified Chinese (`zh-Hans`):** optional logo top left; centered bold
+  subject line when provided; 称呼顶格；正文首行缩进两字；结尾「此致」另起一段、
+  「敬礼！」顶格另起一行；署名、日期及发件人信息在右下；附件与抄送在最后。
 
 ## Memo reports and design reports
 
-A memo heading (Date, To, From, Subject), then sections. The subject states
-the document type and scope. Alley's model design report shows the moves:
+For rapid technical decisions, follow a **high-density engineering brief**
+(`memo`, Tufte-inspired): a compact metadata header (`To`, `From`, `cc`,
+`Date`, `Subject`, optional `doc-id` and `logo` over a thin rule), followed
+immediately by the conclusion, key table or small-multiple figure, and concise
+rationale.
+
+For formal design reports, Alley's model design report shows the moves:
 
 1. **Introduction:** the problem and why it matters (with a sourced
    number); the client and the assignment; the customer defined precisely;
@@ -107,9 +113,9 @@ Whitesides' process, which Alley recommends:
   matters; then the background (who did what), the gap, the approach, and
   the expected conclusion.
 - **Results and discussion**, usually combined, organized by topic, with
-  **specific, information-rich subheadings, often full sentences** ("The
-  rate of self-exchange decreases with the polarity of the solvent"), the
-  headline of the assertion-evidence approach applied to a paper.
+  **specific, information-rich subheadings** — either crisp topical headings
+  ("Spatial Convergence and Runtime") or concise finding sentences ("Self-exchange
+  rate decreases with solvent polarity") depending on field convention.
 - **Conclusions** interpret at a higher level; they don't just summarize.
 - **Write the abstract last.** Past tense for what was done, present tense
   for what remains true.

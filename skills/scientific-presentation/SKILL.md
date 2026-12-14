@@ -1,30 +1,40 @@
 ---
 name: scientific-presentation
-description: Plan, write, build and review scientific and engineering talks with the assertion-evidence approach (a sentence lead stating each slide's point, visual evidence below it) in Typst with the sci-propos-presentation package, in PowerPoint with the sci-propos templates, or in LaTeX Beamer. Use for conference and seminar talks, thesis defences, course lectures, design reviews, internship reports and outreach talks, including speaker scripts, notes handouts, slide critiques and ports between formats.
-compatibility: Typst 0.15 with the sci-propos-presentation package (Touying 0.8) for Typst decks; PowerPoint or LibreOffice for the .potx templates; poppler (pdftoppm, pdfinfo) to render and check pages; uv with python-pptx for PowerPoint inspection; Node with pptxgenjs 4.0.1 only to rebuild templates.
+description: Plan, write, build and review minimalist, high-signal scientific and engineering talks combining Edward R. Tufte's high data-ink, zero-chrome visual discipline with Michael Alley's message-driven structure in Typst (sci-propos-presentation 0.2.0), PowerPoint (8-layout pure-Python .potx templates), or LaTeX Beamer. Use for conference and seminar talks, thesis defences, course lectures, design reviews, group meetings, internship reports and outreach talks, including speaker scripts, notes handouts, slide critiques and ports between formats.
+compatibility: Typst 0.15 with sci-propos-presentation 0.2.0 (Touying 0.8) for Typst decks; PowerPoint or LibreOffice for the .potx templates; poppler (pdftoppm, pdfinfo) to render and check pages; uv with python-pptx for PowerPoint building and inspection.
 ---
 
 # Scientific presentations
 
-This skill turns research and teaching material into talks that an audience
-can follow and remember. It rests on Michael Alley's **assertion-evidence**
-(AE) approach: build the talk on messages, not topics; state each message
-as a sentence; support it with visual evidence; then practice until you can
-say it in your own words. Controlled studies by Alley's group found that
-students who saw AE slides understood more than those who saw bullet slides
-(59 % against 42 % on one test of understanding; Garner et al. 2013).
+This skill turns research and engineering material into clear, high-signal
+talks that an audience can follow and verify. It pragmatically combines
+**Edward R. Tufte's** visual discipline (high data-ink ratio, zero-chrome
+layout, direct labeling, small multiples, restrained neutral grays) with
+**Michael Alley's** message-driven storytelling (clear claim flow, strong
+visual evidence, spoken scripts rehearsed in your own words) — without rigid
+slide dogma:
 
-We adapt AE in one respect. Committees and students find slides by name
-("the Methods slide", "slide 14"), so every content slide keeps a **short
-title** for navigation. The AE sentence headline becomes the slide's **lead
-line**, set just under the title. Everything else follows AE unless this
-file says otherwise.
+- **Single-layer titles** by default: use either a crisp topical title
+  ("Governing equation and discrete conservation") or a concise finding
+  headline ("AMG maintains 87% strong scaling to 4 096 cores"). Add an optional
+  `#lead[...]` line beneath the title only when a short takeaway sentence adds
+  genuine clarity.
+- **First-class visual + concise text layouts:** side-by-side figure-and-point
+  splits (`cols`), small-multiple plot comparisons, clean three-line tables,
+  and tight bullet lists are all first-class layouts — choose whichever form
+  best serves the evidence.
+- **Zero-chrome restraint (anti-AI-style decoration):** pure-black ink
+  (`#141414`) on white paper (`#ffffff`) with low-chroma neutral grays by
+  default, plus an optional single institutional `accent` color used sparingly
+  for titles and structural anchors. Never add default title underlines,
+  colored side-stripe cards, dashed borders, pill badges, accent-colored
+  bold/italic prose, or detached gray placeholder stickers.
 
 | Format | What to use |
 |---|---|
-| Typst + Touying | The `sci-propos-presentation` package (with `sci-propos-core`), [references/typst.md](references/typst.md) |
-| PowerPoint | `presentation-sans.potx` or `presentation-serif.potx`, [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md) |
-| LaTeX Beamer | Guidance in [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md) |
+| Typst + Touying | `sci-propos-presentation:0.2.0` (with `sci-propos-core:0.2.0`), [references/typst.md](references/typst.md) |
+| PowerPoint | `presentation-sans.potx` or `presentation-serif.potx` (8 layouts), [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md) |
+| LaTeX Beamer | Minimalist guidance in [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md) |
 
 ## 1. Find the tools first
 
@@ -32,27 +42,18 @@ The packages and templates live in the **`sci-propos`** repository. They
 aren't on Typst Universe yet, so check before building:
 
 1. **Typst package.** Compile a two-line test file:
-   `#import "@preview/sci-propos-presentation:0.1.0": *` then
-   `#show: presentation-theme`. If it fails with "package not found", look
-   for a `sci-propos` checkout in the user's folders. Its README says how to
-   copy `core/` and `presentation/` into Typst's local package folder:
-
-   | System | Package folder |
-   |---|---|
-   | macOS | `~/Library/Application Support/typst/packages/preview/<name>/0.1.0/` |
-   | Linux | `~/.local/share/typst/packages/preview/<name>/0.1.0/` |
-   | Windows | `%APPDATA%\typst\packages\preview\<name>\0.1.0\` |
-
-   Ask before copying anything into the user's system folders.
-2. **PowerPoint templates** are in the checkout's `powerpoint/` folder.
+   `#import "@preview/sci-propos-presentation:0.2.0": *` then
+   `#show: presentation-theme`. If it fails with "package not found", look for
+   a `sci-propos` checkout in the user's folders and run
+   `./scripts/install-local.sh` from its root (macOS/Linux symlinks `core/`,
+   `presentation/`, `writing/`, and `poster/` into Typst's local
+   `preview/sci-propos-<name>/0.2.0/` folder; on Windows, copy or symlink them
+   to `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.2.0\`). Ask before
+   modifying system folders.
+2. **PowerPoint templates** are in the checkout's `powerpoint/` folder, built
+   and validated in pure Python (`uv run --with python-pptx ...`).
 3. **Nothing found?** Ask the user for the repository. If they prefer, build
    from the rules in this file and say so.
-
-Old decks on `touying-diapos` port by changing two lines: the import becomes
-`@preview/sci-propos-presentation:0.1.0` and `diapos-theme` becomes
-`presentation-theme`. Lead lines then need rewriting to the rules in §5.
-The package README's migration table covers removed `descriptions` and
-`credit`, hidden subtitles, full `footcite` references, and `show-logo`.
 
 Work files (renders, contact sheets, extracted text) go in the session scratch
 directory (when available) or the project's `tmp/` folder, never beside the
@@ -61,298 +62,238 @@ python-pptx ...`). If `uv` is missing, stop and ask which Python to use.
 
 ## 2. Settle the brief
 
-Before designing anything, know the following. Ask only for what the
-request and the files don't already tell you.
+Before designing anything, know the following. Ask only for what the request
+and files don't already tell you.
 
-- **Audience:** field, level, what they already know, why they came, and
-  any bias against the claim.
-- **Purpose and occasion:** inform, persuade or teach; conference session,
-  defence, lecture, design review, outreach.
+- **Audience:** field, level, what they already know, why they came, and any
+  skepticism toward the claim.
+- **Purpose and occasion:** inform, persuade, or teach; conference session,
+  defence, lecture, design review, group meeting, outreach.
 - **Length:** minutes, hard or soft limit, and time for questions.
 - **Central message:** the one sentence the audience should remember.
-- **Format, language and style:** Typst, PowerPoint or Beamer; `en`, `fr`,
-  `zh-Hans` or `zh-Hant`; sans (default) or serif.
-- **Placeholders:** presenter, affiliation, date, logo, photos and
-  screenshots the presenter will supply. Never invent private details, and
-  keep reusable files (packages, templates, skills) free of them.
+- **Format, language, palette, and style:** Typst, PowerPoint, or Beamer;
+  `en` or `zh-Hans` (built-in `sci-propos` locales); pure-black default or one
+  institutional accent color (e.g., `#00561F`); sans (default) or serif.
+- **Placeholders:** presenter, affiliation, date, optional logo, photos, and
+  data the presenter will supply. Never invent private details or fabricated
+  numbers; keep reusable files free of them.
 
 ## 3. Plan from messages
 
-AE plans the story before any slide exists. Work in this order:
+Plan the logical arc before building slides:
 
-1. **Headline storyboard.** Write every slide's lead as a sentence, in
-   order, in a plain list. Read the list alone: it must tell the talk's
-   story. If two sentences say the same thing, merge them. If a gap
-   appears, add a sentence. Agree on this list with the presenter.
-2. **Evidence.** For each sentence, sketch the evidence that proves it
-   (§5.3). A sentence with no possible evidence is background for the
-   script, not a slide.
-3. **Sections.** Group the sentences into two to four parts. Name each part
-   in one or two words.
-4. **Time.** About one minute per content slide in a research talk; less in
-   a lecture with many quick steps. Script at about 140 spoken words per
-   minute and keep a running total with two or three checkpoints.
+1. **Message outline.** Write each slide's intended point as a concise
+   sentence in a plain list. Read the list alone: it must tell the talk's story
+   without gaps or repetition. Agree on this outline with the presenter.
+2. **Evidence.** Match each point to the figure, small-multiple comparison,
+   equation, table, or concise bullet list that proves it (§5.2). A point with
+   no useful visual or structural takeaway belongs in the spoken script, not on
+   its own slide.
+3. **Sections.** Group the talk into two to four parts with short names. For
+   short talks (10–15 min), turning off automatic section divider slides
+   (`section-slides: false`) keeps momentum high.
+4. **Time.** Budget roughly one minute per content slide in a research talk.
+   Script at about 140 spoken words per minute (or ~200–240 Chinese characters
+   per minute) and keep a running total with checkpoints.
 
-Talk recipes. Adjust them to the occasion, and say which one you used.
+Talk recipes — adapt to the occasion and state which one you used:
 
 | Talk | Opening | Body | Ending |
 |---|---|---|---|
-| Conference talk (10–20 min) | Title with orienting image; no outline, or the `"map"` style | Gap with its societal and technical significance, method, two or three results | Conclusion slide, last; backup slides |
-| Invited seminar (45–60 min) | Title; outline; background the audience knows | Three or four parts, each opened by a section page | Conclusion slide; contact band, or a contact slide when the talk also promotes the group |
-| Thesis defence | Title; outline; a map of the field with the covered slice highlighted, and a sentence saying what is and isn't presented | One part per chapter or paper; methods backed by others' work | Acknowledgments, specific (who did what), then the conclusion slide, last; backup slides for the rest of the thesis |
-| Course lecture | Title; outline; what students will be able to do | Short sections; side cards allowed; procedures as step slides | Summary slide, then one slide for the next session, homework, readings or links |
-| Group meeting | Title; the question of the week | Results with their leads; open problems stated as sentences | The decision or help needed |
-| Team design review | Title; the requirement or customer need | Concepts, criteria table, selection step by step; one section per speaker with clean hand-offs; a demonstration where possible | Recommendation as the conclusion |
-| Internship or industry report | Title; the problem in the company's terms | What was done, measured savings or results | Conclusion slide with the recommendation |
-| Outreach | Title with a striking image | Stories and full-screen images, very few words | One memorable takeaway |
-
-For a mathematical talk, give the first main point to **defining the
-central concept** clearly, with a picture of it.
+| Conference talk (10–20 min) | Clean `title-slide` (centered or `image:` split); brief outline or jump straight in (`section-slides: false`) | Problem & significance, method, 2–3 quantitative results (small multiples or figure + takeaways) | `closing-slide` with 2–3 key takeaways & contact; backup slides after `#show: appendix` |
+| Invited seminar (45–60 min) | `title-slide`; `outline-slide`; shared background | 3–4 parts with `section-slides: true`, mixing plots, equations, and `focus-slide` transitions | `closing-slide` with summary, contact, and optional QR code; backup slides |
+| Thesis defence | `title-slide`; `"thesis"` outline with subsections and slide numbers; scope of covered chapters | One part per chapter or paper; quantitative comparisons and limitations | Brief acknowledgments, then `closing-slide` summarizing contributions; backup slides |
+| Course lecture | `title-slide`; `outline-slide`; learning goals | Short sections; equations with `callout`, code beside output, worked examples | `closing-slide` with summary, readings, or homework pointers |
+| Group meeting | `title-slide`; the week's core question | Latest plots/tables side by side (`cols`); open issues and failure modes | `closing-slide` stating the decision or help needed |
+| Team design review | `title-slide`; requirement or specification | Trade-off matrix (three-line table), prototype plots, verification results | `closing-slide` with the recommendation and next milestone |
+| Internship / industry report | `title-slide`; business or engineering problem | Method, measured latency/cost/accuracy gains | `closing-slide` with recommendation and deliverables |
+| Outreach | `title-slide(image: ...)` with a clear visual | Full-canvas visuals (`empty-slide`) and short plain statements | `closing-slide` with one memorable takeaway and QR link |
 
 ## 4. Structure
 
-- **Title slide.** Use a specific title, presenter, affiliation and date.
-  Center these elements below the logo group. Give presenter, affiliation and
-  date the same near-black text style. Omit the subtitle by default: it often
-  repeats the title or opening sentence and competes with both. Retain one only
-  when it adds necessary context, such as a defence designation, course session,
-  or joint-project label. Treat it as an exception, not a summary of the talk.
+- **Title slide.** Specific title, presenter, affiliation, and date. Centered
+  by default; omit the subtitle unless it adds real context (e.g., defence
+  designation, course session, venue). Logos are omitted unless supplied
+  (`logo: none`, `logo-on: "title-only"` by default) — never render empty
+  `[Logo]` placeholder boxes. Use `title-slide(image: ...)` (PowerPoint
+  `Title Split`) when a strong visual clarifies the domain or apparatus.
+- **Outline.** Call the slide "Outline" (`目录` in Chinese). Two built-in
+  styles:
+  - `"parts"` (default): clean numbered section list;
+  - `"thesis"`: sections and subsections with dotted leaders and slide numbers.
+  Do not add explanatory paragraphs below section names — speak them instead.
+- **Section dividers.** Automatic section pages open each `= Section` by
+  default (`section-slides: true`), highlighting the active section in ink or
+  the institutional accent and muting inactive ones. Set `section-slides: false`
+  for tight conference talks where extra divider slides break flow.
+- **One clear purpose per slide.** Prefer two uncluttered slides over one
+  cramped page, or pair two directly comparable plots as small multiples using
+  `cols`.
+- **Emphasis transitions.** Use `focus-slide[...]` sparingly for a single
+  pivotal question or transition statement on a solid dark (ink or accent)
+  canvas.
+- **Ending (`closing-slide`).**
+  - **Research & technical talks** end on a `closing-slide(title: [Summary], contact: ..., qr: ...)[...]`
+    holding two to four concise quantitative takeaways (optionally beside a
+    small figure or QR code) plus contact details. Leave this slide visible
+    during Q&A.
+  - **Minimal thank-you / Q&A** works by calling `#closing-slide(contact: ...)`
+    without a title or body when a summary slide precedes it.
+  - **Backup slides** follow `#show: appendix`: they show their own slide
+    number without inflating the main slide total.
+- **Numbering & footer.** The title slide counts as slide 1 with its number
+  hidden (`count-title: true`), so slide 2 shows `2 / N`. Pause steps do not
+  advance the number. The right-aligned footer shows a quiet section locator
+  and `n / N` at consistent coordinates across slides.
 
-  The title-page logo group can differ from the small header logo. For mixed teams,
-  arrange several logos horizontally, vertically or in a grid, normalized to
-  one height or width. Add an **orienting image** only when it clarifies the
-  setting, scope or importance. That explicit variant places text on the left
-  and the image on the right. Stay on the title slide during the introduction.
-  Learn the talk's first sentence by heart.
-- **Outline.** Call the page "Outline" ("Plan" in French, 目录 / 目錄 in
-  Chinese). The traditional list is the default, because committees expect
-  it. Three styles:
-  - `"parts"`: numbered section names without explanatory notes.
-  - `"thesis"`: sections and subsections with dotted leaders and slide
-    numbers;
-  - `"map"`: AE's mapping slide, one picture per section. Repeat each
-    picture on that section's section page. Good for short talks.
-  Leave "Introduction", "Conclusion" and "Questions" out of a map.
-- **Section pages** open every section, the first one included. They repeat
-  the outline with the current section in the primary color and the others
-  gray. Do not place explanations below section names on outlines or section
-  pages. Speak those explanations instead. A section image may sit to the right.
-- **One idea per slide.** A slide that needs two ideas becomes two slides.
-- **Step-by-step procedures** get one slide per step: title
-  `Platform · n/N · Step name`, one instruction line, one full-window
-  screenshot. Keep a separate sequence per platform.
-- **Black slide.** When no visual helps (a story, a question to the room),
-  show a black slide for at least 30 seconds rather than leaving an old
-  slide up.
-- **Ending.**
-  - A **research talk ends on its conclusion slide**. Its lead starts "In
-    summary," and states the main takeaway. At most three supporting
-    points follow, parallel in form, each ideally beside a miniature of a
-    figure shown earlier. A slim band may carry a photo, contact details, a
-    QR code and a small "Questions?". This slide stays up during questions.
-    Speakers often go back to earlier slides when asked; the conclusion is
-    where they return.
-  - Don't end on a slide that only says "Thank you" or "Questions?". Thank
-    the audience aloud. The talk's last sentence is learnt by heart.
-  - **Promotional talks** (a seminar elsewhere, recruitment, outreach) may
-    add a contact slide after the conclusion: photo of the group, details,
-    QR code, and the takeaway as its lead. Go back to the conclusion for
-    questions, or use the contact band instead.
-  - **Teaching decks** may add one slide after the summary: next session,
-    homework, readings, links (`thanks-slide` or `resources-slide`).
-  - **Acknowledgments** in defences go before the conclusion, names grouped
-    by role.
-  - **Backup slides** follow an appendix marker. They don't raise the
-    total and show their number alone.
-- **Numbering.** The title page counts as slide 1 but shows no number, so
-  the outline shows "2 / N". Pause steps don't add numbers. The footer
-  locator reads "2 Results   5 / 7" with a fixed gap. Content and section
-  pages place the number at the same coordinates.
+## 5. Writing and designing a slide
 
-## 5. Writing a slide
+### 5.1 Titles and optional leads
 
-### 5.1 Title and lead
+- **Single-layer title first:** write either a concise topical title (e.g.,
+  "Spatial accuracy and runtime at matched error") or a direct finding title
+  (e.g., "AMG maintains 87% strong scaling to 4 096 cores"). Keep titles crisp
+  (typically 1 line; at most 2 lines for a finding headline). Sentence case, no
+  final period (no trailing `。` in Chinese).
+- **Optional `#lead[...]`:** add a subordinate takeaway line below the title
+  only when the title is a short topic label and a one-sentence finding
+  genuinely helps the audience scan the evidence. Keep it to one or two lines;
+  never force a lead on every slide.
 
-- **Title:** a short label, at most about four words ("Heat transfer"). It
-  names the topic, so people can find the slide.
-- **Lead:** the slide's point as **one full sentence with a finite verb**.
-  It states the finding, not the topic: "At 20 % turbulence, heat transfer
-  rises by 35 %", not "Heat transfer results".
-  - At most **two lines** (about 2 × 45 Latin or 2 × 27 CJK characters on
-    the 16:9 page). It is never shrunk; if it runs to three lines, shorten
-    the sentence. The Typst theme flags a long lead in red.
-  - Sentence case, no final period. Break the line between phrases; keep
-    noun, verb and prepositional phrases whole; avoid a one-word second
-    line.
-  - Give the key number when there is one.
-  - French: sentence case, no final period, French spacing before `:` `;`
-    `?` `!`. Chinese: a full sentence without the final 。.
-- **Slides without a claim** (title, outline, section, step, code demo,
-  black) have no lead, or a lead that says what to notice.
-- **Teaching variant.** To let students infer a claim, a lead may ask a
-  question and the script reveals the answer. Use it sparingly.
+### 5.2 Evidence, layouts, and concise text
 
-### 5.2 Words on the slide
+Choose the visual or structural form that maximizes data-ink ratio:
 
-- Aim for **at most 20 projected words per minute** of talk. Typical
-  slides show 35–40. Count them in review; it is a target, not a hard rule.
-- Any other text block holds at most two lines. Most people read a one- or
-  two-line block; more than half skip longer ones.
-- **No detached explanations.** Do not add bottom-left notes about the chart,
-  code, data or interpretation. Explain them orally and keep them in the
-  speaker notes. This preserves space and prevents overlap with footnotes.
-  A short status label such as `Illustrative data` may stay directly below its
-  evidence. It records provenance rather than interpretation.
-- **References:** attach a numbered footnote to the cited words or image.
-  Format `[1] Author. Title. Source. Year` in the user's citation style.
-  Include a rigorous reference, not `(Book 1.1)` or a bare author-year label.
-  Shorten long entries without losing the fields needed to identify the work.
-- No italics, underlining or capitals for emphasis on slides. Use the
-  primary color or bold. In Chinese, use color, never italics.
-
-### 5.3 Evidence
-
-Choose the evidence from what links the items:
-
-| The items are linked by… | Show |
+| What you need to show | Preferred form |
 |---|---|
-| a fact about an object or place | a photo or drawing |
-| parts of one object | call-outs on its image (`annotate`), at most four |
-| time or sequence | a timeline or numbered steps |
-| size or proportion | a bar chart (a pie only for parts of a whole) |
-| a trend | a graph; walk the audience through the axes |
-| flow, cause, feedback | a diagram (`pipeline`, arrows) |
-| comparison on shared criteria | a short table, at most 4 × 4 |
-| a model | the equation, with its terms labeled |
-| software behavior | code beside the output it produced |
-| nothing beyond being a set (requirements, options) | bullets: at most four, two lines each, one level |
+| Two related plots or conditions | Small multiples side by side (`cols` / `Two Columns`) |
+| Plot or equation + key takeaways | Balanced two-column figure + concise bullet list (`cols`) |
+| Parts of a rig, system, or geometry | Image with direct call-out labels (`annotate`, ≤ 4 labels) |
+| Trend or convergence | Direct-labeled vector plot (label curves directly; avoid detached legends) |
+| Comparison across methods or metrics | Clean three-line booktabs table with tabular numerals (≤ 5 columns) |
+| Key governing equation or theorem | Equation + quiet `callout` block |
+| Software / algorithm behavior | Native syntax-highlighted code block beside output |
+| Structured takeaways or constraints | Concise bullets: 3–5 items, 1–2 lines each, parallel grammar |
 
-Bullets are allowed, but they are the last choice: they hide hierarchy and
-connections and invite reading aloud. Credit every borrowed image.
+- **Direct labeling & provenance:** label curves, bars, and axes directly on
+  plots. Attach quiet provenance right under a figure or table with
+  `#source[...]` (e.g., "256-core reference ($1.2 \times 10^7$ DOFs).") instead
+  of detached corner disclaimers or gray sample-data badges.
+- **References:** attach a numbered `#footnote[...]` or `#footcite(<key>)`
+  directly to the cited claim or figure, formatted cleanly (`Author, Journal
+  vol, pages (year)`). Reserve full reference lists for `bibliography-slide`
+  when needed.
+- **Keep emphasis clean:** bold and italic stay in crisp ink (Chinese uses
+  semibold weight, never synthetic italics). Use `#hl[...]` sparingly for one
+  critical number or phrase. Never flood prose with accent color.
+- **Anti-AI-chrome rules:** do not draw horizontal title rules unless requested
+  (`title-rule: false` default); do not wrap bullets in tinted cards, colored
+  side-stripe boxes, dashed frames, or pill tags; do not leave placeholder
+  boxes or verbose instructional text on slides.
 
-### 5.4 Side cards
+### 5.3 Facts and data
 
-Cards are for teaching only: a definition or a reminder beside the
-evidence, never on a results slide. At most one deck of one to three
-cards, each at most 25 words. Longer material needs its own slide.
-
-### 5.5 Facts and data
-
-- Verify people, dates, versions, licences and data before they go on a
-  slide. Label illustrative data as such.
-- Code shown next to its output must be the code that produced it.
-- Reuse data across slides where it tells a story: one CSV can feed both a
-  table and a graph.
+- Verify every number, equation, unit, version, and citation against the
+  primary source. Never fabricate data; if mock data is needed for a layout
+  prototype, state so clearly in the conversation or speaker notes rather than
+  plastering repeated badges across slides.
+- Code shown next to its output must match the code that produced it.
+- Reuse one shared figure source (e.g., `figures.typ`) across the talk, report,
+  and poster so numbers and visual style never drift.
 
 ## 6. Notes, rehearsal and handout
 
-- **Rehearsal script** for every slide, in the speaker notes: what to say,
-  written for the ear (short sentences), at about 140 words per minute,
-  with the slide's time and a running total.
-- Under it, **three to five key phrases**. AE's advice is to practice
-  until you can form sentences on the spot, so the presenter rehearses from
-  the script and speaks from the phrases. Mark the talk's **first and last
-  sentences** "learn by heart".
-- **Secondary details** belong in the notes, not on the slide: background,
-  sub-assertions, caveats, illustrative-data labels and citation context.
-  Keep the identifying reference itself in the slide's numbered footnote.
-  Its number is independent of the bibliography's entry number.
-- **Notes handout.** AE slides plus their notes make a better handout than
-  bullet slides. In Typst, compile with `handout: "notes"` (or
-  `--input handout=notes`): each page shows the slide above its notes. In
-  PowerPoint, print or export Notes Pages to PDF. Send the PDF, not the
-  deck: people don't find the notes.
-- **Delivery advice** worth passing on: give an important talk once to a
-  live audience and ask for feedback; arrive early and test the equipment;
-  pause in silence instead of filling; for questions, make sure you
-  understood, then answer honestly and briefly.
+- **Rehearsal script** in `#speaker-note[...]` (or PowerPoint Notes) for every
+  slide: written for the ear in short sentences, with estimated duration and a
+  running time total.
+- **Key phrases:** list 3–5 cue phrases under the script so the presenter speaks
+  naturally rather than reading verbatim. Mark the opening and closing
+  sentences to memorize.
+- **Secondary details** (caveats, extra derivations, full experimental
+  settings) belong in the speaker notes, keeping the slide uncluttered.
+- **Notes handout:** compile Typst with `handout: "notes"` (or
+  `--input handout=notes`) to place each slide above its notes; in PowerPoint,
+  export Notes Pages to PDF. Distribute the PDF rather than raw slides.
 
 ## 7. Visual style & format references
 
-Keep one primary color (default `#00561F`), near-black text (`#141414`), at least 4.5:1 contrast on white, sans-serif by default, at most two columns, and one PDF page per planned slide/step. Read the targeted reference before building or inspecting layout:
+Default to pure-black ink (`#141414`) on white paper (`#ffffff`) with low-chroma
+neutral grays, optional single institutional accent (`accent`), sans-serif by
+default, and one PDF page per planned slide/step. Read the matching reference
+before building or reviewing layout:
 
-- **Palette, font sizes, geometry, and layout rules:** [references/visual-style.md](references/visual-style.md)
-- **Typst (`sci-propos-presentation` API, options, pitfalls):** [references/typst.md](references/typst.md)
-- **PowerPoint templates, programmatic builds, porting, and LaTeX Beamer:** [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md)
+- **Palette, font stacks, sizes, geometry, and layout:** [references/visual-style.md](references/visual-style.md)
+- **Typst (`sci-propos-presentation:0.2.0` API, options, helpers, pitfalls):** [references/typst.md](references/typst.md)
+- **PowerPoint (8-layout pure-Python `.potx`), porting, and LaTeX Beamer:** [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md)
 
 ## 8. Workflow
 
-1. **Brief** (§2), **storyboard** of lead sentences (§3), agreed with the
-   presenter.
-2. **Spec** when someone else builds the deck: one `DESIGN.md` with a
-   version log, the global rules, and per slide its ID, title, lead,
-   evidence, footnote references, script and time.
-3. **Build** on the package or template (using the matching reference above).
-4. **Render and look.** Render every page to PNG
-   (`pdftoppm -r 40 -png deck.pdf tmp/p`) and view every image with the
-   file-read tool (or inspect the PDF directly when supported, though per-slide
-   PNGs or contact sheets remain best for detailed layout checks). Never judge
-   slides from source. For PowerPoint, convert a copy to PDF first
-   (`soffice --headless --convert-to pdf --outdir tmp deck.pptx`). If you
-   can't view images, ask the user to check the pages and say so.
-5. **Review** against §9, with findings by slide ID (R1, R2, …), including
-   what to keep. Repeat until accepted.
-6. **Rehearsal pack:** the notes handout, plus the scripts with running
-   times.
+1. **Brief** (§2) and **message outline** (§3), agreed with the presenter.
+2. **Spec** (optional for multi-author builds): a concise `DESIGN.md` listing
+   global settings and per-slide title, optional lead, visual/evidence, source
+   notes, script, and timing.
+3. **Build** with `sci-propos-presentation:0.2.0`, the PowerPoint `.potx`, or
+   Beamer using the references above.
+4. **Render and visually inspect.** Render every page to PNG
+   (`pdftoppm -r 50 -png deck.pdf tmp/p`) and inspect every image with the
+   file-read tool (for PowerPoint, convert a copy first with
+   `soffice --headless --convert-to pdf --outdir tmp deck.pptx`). Never judge
+   slides from source alone. If you cannot view images, ask the user to check.
+5. **Review** against §9 with slide-numbered findings (and what works well).
+   Repeat until clean.
+6. **Rehearsal pack:** notes handout PDF plus scripts with running times.
 
 ## 9. Acceptance checks
 
 Build and fit:
-1. The deck builds without errors or unexplained font warnings; the page
-   count equals the planned slides plus pause steps.
-2. Nothing overflows or is cut off; no slide has an empty bottom half.
+1. Compiles cleanly with zero errors or missing-font warnings; page count
+   equals planned slides plus pause steps.
+2. Zero overflow, clipping, or awkward empty bottom halves; footnotes and
+   footer elements never collide.
 
-Story (from Alley's critique sheet):
-3. The lead sentences, read alone, tell the story.
-4. The beginning sets the scope, shows the importance, gives the needed
-   background, establishes credibility, and maps the talk.
-5. Each content slide makes one point, stated in its lead; the evidence
-   supports it and the script explains it; nothing extraneous.
-6. Terms are defined at first use; key limitations are stated. Each source has
-   a rigorous numbered footnote at the cited content in the requested style.
-7. The ending summarises the assertions and gives closure; a research talk
-   ends on its conclusion slide.
+Content and flow:
+3. Slide titles (and any optional leads), read in sequence, tell a coherent
+   story.
+4. Opening establishes problem, scope, and credibility; each slide has one
+   clear job supported by quantitative or visual evidence.
+5. Terms are defined at first use; limitations are stated honestly; citations
+   are formatted cleanly with `#footnote` / `#footcite` and verified.
+6. Ending leaves the audience with clear quantitative takeaways and contact
+   info (`closing-slide`); backup slides follow `#show: appendix` without
+   inflating the main slide total.
 
-Slides:
-8. Every lead is a full sentence, at most two lines, never shrunk; titles
-   are short labels.
-9. Bullets appear only where no stronger form fits (§5.3): at most four
-   items, two lines each.
-10. Projected words stay near 20 per minute of talk; other text blocks are
-    at most two lines.
-11. At most two columns, top-aligned; captions attached; legends clear of
-    data; tables three-line; code highlighted and unwrapped; the shown code
-    produced the shown output.
-12. Sizes meet [references/visual-style.md](references/visual-style.md); no slide inherits another slide's `#set`.
-13. Section pages open every section with the right highlighting and no
-    explanatory notes. The centered title has no subtitle unless a subtitle
-    adds necessary context. Its number stays hidden. Backup slides don't
-    raise the total.
-    Content and section page numbers share one position. Footnotes and footer
-    elements do not overlap.
+Visual discipline:
+7. Pure-black minimalist default (or one institutional accent used only on
+   titles and structural anchors); bold/italic text remains in ink.
+8. Zero AI-chrome clutter: no unrequested title rules, tinted bullet cards,
+   dashed boxes, pill badges, `[Logo]` boxes, or detached gray sample-data
+   stickers.
+9. High data-ink ratio: direct curve labels, clean three-line tables with
+   tabular numerals, small multiples aligned cleanly, native syntax-highlighted
+   code without awkward wrapping.
+10. Typography and geometry match [references/visual-style.md](references/visual-style.md);
+    no top-level `#set` leaks across slides; PowerPoint builds pass
+    `powerpoint/source/validate.py`.
 
 Script and facts:
-14. Every slide has a script, a time and key phrases; the first and last
-    sentences are marked; the total fits the time.
-15. Facts, versions and data are checked; illustrative data is labeled;
-    private details stay placeholders.
+11. Every slide has a speaker note, timing, and cue phrases fitting the time
+    budget.
+12. All numbers, units, versions, and references match the source; private
+    details stay marked placeholders.
 
 ## Related skills
 
-When they are installed: `scientific-poster` turns the same work into a
-poster (its figures usually need enlarging), and `scientific-writing`
-handles the abstract, the paper and the emails around the talk.
+- `scientific-poster` adapts the same figures and findings into a Swiss-grid
+  poster (`sci-propos-poster:0.2.0`).
+- `scientific-writing` handles the accompanying paper, technical report, memo,
+  and cover letter (`sci-propos-writing:0.2.0`).
 
 ## Sources
 
-The rules are paraphrased; no text, slides or templates of the sources are
-included.
-- M. Alley, *The Craft of Scientific Presentations*, 2nd ed., Springer,
-  2013 (chapter 4 and the critique sheet).
-- assertion-evidence.com: principles, model talks, PhD defence tutorial,
-  handouts.
-- craftscicom.org: AE tutorial, research talk tutorial, AE templates page.
-- J. Garner, M. Alley, K. Wolfe and S. Sawarynski, *International Journal
-  of Engineering Education* 29(6), 2013 (comprehension study).
-- MIT CEE Communication Lab (CommKit), "Using miniature figures to enhance
-  your conclusion slides".
+Rules are paraphrased; no text, slides, or templates of the sources are copied.
+- E. R. Tufte, *The Visual Display of Quantitative Information* (2nd ed.,
+  Graphics Press, 2001), *Envisioning Information* (1990), and *Beautiful
+  Evidence* (2006).
+- M. Alley, *The Craft of Scientific Presentations*, 2nd ed., Springer, 2013.
+- craftscicom.org and assertion-evidence.com (message-driven planning and
+  rehearsal practices).
