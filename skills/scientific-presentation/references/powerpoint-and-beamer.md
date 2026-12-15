@@ -6,8 +6,21 @@ Read this reference when building or porting a presentation in PowerPoint (`sci-
 
 `powerpoint/presentation-sans.potx` (`Arial` + `DengXian`, `Consolas`) and
 `powerpoint/presentation-serif.potx` (`Georgia` + `SimSun`, `Consolas`) use
-Office-native fonts and a pure-black minimalist theme by default (optional
-single institutional color via `--accent <HEX>`).
+Office-native fonts and enforce the three-zone layout:
+
+- **Content zone:** all slide titles (`Title`, `Title Split`, `Section`,
+  `Content`, `Content with Subtitle`, `Two Columns`, `Title Only`) and master
+  `titleStyle` stay pure ink (`#141414`), even when `--accent` is passed.
+- **Navigation zone (bottom-right):** `Slide Number` (`x = 492..912 pt,
+  w = 420 pt, y = 506, h = 18`) stays unbolded muted gray (`#5E616D`, `12 pt`)
+  with ample width for `section title + n / N`.
+- **Identity zone (top-right logo + bottom-left footer/logo):** content slide
+  titles default to `w = 744 pt` (`--logo-reserve 120`) so a top-right running
+  logo pasted on the Slide Master never collides with long titles. The
+  bottom-left `Footer` (`x = 48..468 pt, w = 420 pt, y = 506, h = 18`, `24 pt`
+  gap to navigation) holds regular-weight institution/group text (`#5E616D` by
+  default, or `--accent` when passed) — or stays empty so an independent second
+  logo can be placed on the Slide Master.
 
 Double-clicking either `.potx` opens to **one clean blank Title slide** backed
 by **8 essential layouts** — zero tutorial slides to delete, zero title
@@ -27,35 +40,41 @@ underlines, and zero `[Logo]` placeholder boxes on the Slide Master:
 - Start on `Title` (or switch slide 1 to `Title Split` for an opening visual).
 - Leave unused optional placeholders (such as Subtitle) empty — they do not
   render in slide show mode.
-- Set the running footer once via *Insert › Header & Footer › Footer* and check
-  *Don't show on title slide*. Slide numbers stay aligned at identical
-  coordinates across numbered layouts.
+- Set the running bottom-left text once via *Insert › Header & Footer › Footer*
+  and check *Don't show on title slide*. Slide numbers and footers stay aligned
+  at identical coordinates across numbered layouts.
 - Native PowerPoint charts automatically inherit the template's Theme Colors:
-  `ink` (or institutional `accent`) for Series 1, muted gray `#B2BBBE` for
-  comparison Series 2, and high-contrast muted colors (`#1661AB`, `#C21F30`,
-  `#806332`, `#1E9EB3`) for additional series.
-- If an institution requires a running logo, paste it once on the Slide Master
-  (*View › Slide Master*).
+  `ink` (or `--accent`) for Series 1, muted gray `#B2BBBE` for comparison
+  Series 2, and high-contrast muted colors (`#1661AB`, `#C21F30`, `#806332`,
+  `#1E9EB3`) for additional series.
+- For running logos, paste the institutional logo once in the top-right on the
+  Slide Master (*View › Slide Master*, `x ≈ 792..912 pt`). If a separate
+  lab/group logo belongs in the bottom-left, leave `Footer` blank and paste it
+  in `x = 48..468 pt, y = 504..524 pt`.
 - If an external corporate template is mandatory, keep its master and apply
   the writing, data-ink, and zero-chrome rules from [SKILL.md](../SKILL.md) §5
   inside it.
 
 ### Building decks and rebuilding templates in pure Python
 
-The entire PowerPoint toolchain is pure Python using `uv` and `python-pptx`
-(no Node.js required):
+The entire PowerPoint toolchain is pure Python using `python-pptx` (no Node.js
+required). Prefer `uv`; in offline or restricted environments, fall back
+directly to a local Python environment that already has `python-pptx` installed.
 
-**Rebuild or customize `.potx` templates** (pure black or institutional accent):
+**Rebuild or customize `.potx` templates:**
 
 ```sh
 cd powerpoint/source
 uv run --with python-pptx python make_template.py ../presentation-sans.potx
 uv run --with python-pptx python make_template.py --style serif ../presentation-serif.potx
 
-# Institutional single-color variant:
+# Institutional color variant (tints theme accent1/hlink + bottom-left Footer; titles stay #141414):
 uv run --with python-pptx python make_template.py --accent 00561F ../presentation-custom.potx
 
-# Validate XML well-formedness, 8-layout set, clean master, and slide-number geometry:
+# Optional: adjust top-right title clearance for wider logos (default 120 pt; 0 for full width):
+uv run --with python-pptx python make_template.py --logo-reserve 140 ../presentation-wide-logo.potx
+
+# Validate XML, 8 layouts, clean master, pure-ink titles, and non-overlapping footer/nav geometry:
 python3 validate.py ../presentation-sans.potx ../presentation-serif.potx
 ```
 
@@ -77,33 +96,59 @@ python3 validate.py ../presentation-sans.potx ../presentation-serif.potx
 See `examples/solver-benchmark/build_talk_pptx.py` in `sci-propos` for a
 complete working script covering all of these steps.
 
+### PowerPoint engineering pitfalls
+
+- **Prefer native editable OMML equations:** author mathematical expressions as
+  native PowerPoint OMML (`<a14:m><m:oMathPara>` using `Cambria Math`) so
+  equations stay crisp and editable in Office. Fall back to high-DPI (300+ dpi)
+  static images only for extremely complex layouts or when porting from Typst
+  cannot emit native OMML cleanly.
+- **Prevent `python-pptx` placeholder collapse:** when resizing a title
+  placeholder inherited from a slide layout, **always set `left`, `top`,
+  `width`, and `height` explicitly together**. Setting `width` alone on an
+  inherited placeholder writes an incomplete `<a:xfrm>` that can zero out
+  `height` and push the title off-canvas. Keep `left + width` clear of any
+  top-right running logo.
+- **Crop figures & set video posters:** before placing a high-resolution figure
+  into a narrow column, crop redundant white margins to match the target
+  container aspect ratio so the data stays legible. Whenever embedding video,
+  explicitly supply the most informative keyframe as the poster image.
+- **Toolchain fallback:** prefer `uv run --no-project --with python-pptx ...`,
+  but in offline or sandboxed environments fall back cleanly to an existing
+  local Python interpreter with `python-pptx` installed.
+
 ### Porting a Typst deck to PowerPoint
 
-Keep titles, bullets, simple tables, and native charts editable in PowerPoint.
-Insert complex vector figures or equations cropped from the Typst PDF at 300 dpi
-(or high-resolution SVG/PNG). Recreate footnotes and source lines cleanly at
-12–13 pt in `#5E616D`, copy all speaker notes, and record any deviations
-(Office fonts, static rasterized equations).
+Keep titles, bullets, simple tables, native charts, and standard equations
+(via OMML) editable in PowerPoint. Insert complex vector figures or
+multi-layered equations cropped from the Typst PDF at 300 dpi (or
+high-resolution SVG/PNG). Recreate bottom-left identity text and bottom-right
+muted navigation cleanly at 12 pt, copy all speaker notes, and record any
+deviations (Office fonts, static rasterized equations).
 
 ## LaTeX Beamer (minimalist guidance)
 
 - `\documentclass[aspectratio=169]{beamer}` with the default theme and
   `\setbeamertemplate{navigation symbols}{}`.
-- Default to pure-black text (`#141414`) on white (`#ffffff`) with low-chroma
-  neutral grays (`#47484C`, `#5E616D`); optionally set one institutional
-  accent via `\setbeamercolor{structure}{fg=...}` for frame titles and section
-  highlights only.
+- Enforce three-zone separation: keep content and frame titles pure black
+  (`#141414`) with secondary text in `#47484C` on white (`#ffffff`). Reserve
+  color for charts/data and, on external talks, an optional regular-weight
+  institutional bottom-left footer or top-right logo.
 - Use `fontspec` (XeLaTeX / LuaLaTeX) with `Inter` or `Noto Sans` (and
   `Noto Sans SC` via `xeCJK` for Simplified Chinese).
-- Keep a clean single-layer frame title with no decorative underline rules; add
-  an optional `\framesubtitle{...}` in `#47484C` only when a subordinate
-  takeaway line helps.
-- Center the `[plain]` title frame and omit subtitles unless needed. For short
-  talks, skip automatic `\AtBeginSection` divider frames; for longer talks,
-  highlight only the current section cleanly.
-- Footer: quiet right-aligned `\insertsectionhead` + fixed horizontal space +
-  `\insertframenumber\,/\,\inserttotalframenumber` in tabular numerals; put
-  backup slides after `\appendix` with `appendixnumberbeamer`.
+- Keep a clean single-layer topical frame title in the top-left (no decorative
+  underline rules, no `Section: Subtitle` concatenation); add an optional
+  `\framesubtitle{...}` in `#47484C` only when a subordinate takeaway line
+  helps.
+- Center the `[plain]` title frame and omit subtitles unless needed (for Chinese
+  covers, omit `报告人：` and put bold name and date on two lines). For short
+  talks, skip automatic `\AtBeginSection` divider frames.
+- Footer: optional bottom-left regular-weight institution/group name (accent
+  for external talks, `#5E616D` or omitted for internal talks) or independent
+  second logo; quiet bottom-right unbolded `#5E616D` `\insertsectionhead` +
+  fixed horizontal space + `\insertframenumber\,/\,\inserttotalframenumber` in
+  tabular numerals. Put backup slides after `\appendix` with
+  `appendixnumberbeamer`.
 - Use `booktabs` for three-line tables, `biblatex` `\footfullcite` for slide
   citations, `minted` (or clean `listings` on `#F5F6F7`) for code, `\note{...}`
   with `\setbeameroption{show notes on second screen=bottom}` for notes

@@ -1,34 +1,37 @@
 ---
 name: scientific-presentation
-description: Plan, write, build and review minimalist, high-signal scientific and engineering talks combining Edward R. Tufte's high data-ink, zero-chrome visual discipline with Michael Alley's message-driven structure in Typst (sci-propos-presentation 0.2.0), PowerPoint (8-layout pure-Python .potx templates), or LaTeX Beamer. Use for conference and seminar talks, thesis defences, course lectures, design reviews, group meetings, internship reports and outreach talks, including speaker scripts, notes handouts, slide critiques and ports between formats.
-compatibility: Typst 0.15 with sci-propos-presentation 0.2.0 (Touying 0.8) for Typst decks; PowerPoint or LibreOffice for the .potx templates; poppler (pdftoppm, pdfinfo) to render and check pages; uv with python-pptx for PowerPoint building and inspection.
+description: Plan, write, build and review minimalist, high-signal scientific and engineering talks combining Edward R. Tufte's high data-ink, zero-chrome visual discipline with Michael Alley's message-driven structure in Typst (sci-propos-presentation 0.2.0), PowerPoint (8-layout pure-Python .potx templates), or LaTeX Beamer. Use for conference and seminar talks, thesis defences, course lectures, design reviews, group meetings, internship reports and outreach talks, including speaker scripts, cue sheets, notes handouts, slide critiques and ports between formats.
+compatibility: Typst 0.15 with sci-propos-presentation 0.2.0 (Touying 0.8) for Typst decks; PowerPoint or LibreOffice for the .potx templates; poppler (pdftoppm, pdfinfo) to render and check pages; uv or local Python with python-pptx for PowerPoint building and inspection.
 ---
 
 # Scientific presentations
 
 This skill turns research and engineering material into clear, high-signal
-talks that an audience can follow and verify. It pragmatically combines
-**Edward R. Tufte's** visual discipline (high data-ink ratio, zero-chrome
-layout, direct labeling, small multiples, restrained neutral grays) with
-**Michael Alley's** message-driven storytelling (clear claim flow, strong
-visual evidence, spoken scripts rehearsed in your own words) — without rigid
-slide dogma:
+talks that an audience can follow and verify. It combines **Edward R. Tufte's**
+visual discipline (high data-ink ratio, zero-chrome layout, direct labeling,
+small multiples, restrained neutral grays) with **Michael Alley's**
+message-driven storytelling (clear claim flow, strong visual evidence, spoken
+scripts rehearsed in your own words) — without rigid slide dogma:
 
-- **Single-layer titles** by default: use either a crisp topical title
-  ("Governing equation and discrete conservation") or a concise finding
-  headline ("AMG maintains 87% strong scaling to 4 096 cores"). Add an optional
-  `#lead[...]` line beneath the title only when a short takeaway sentence adds
-  genuine clarity.
+- **Three-zone visual separation:** split every slide into a pure-grayscale
+  **content zone** (color reserved primarily for charts and data), a quiet
+  muted-gray **navigation zone** in the bottom-right (section title + `n / N`),
+  and a restrained **identity zone** (top-right logo + optional bottom-left
+  institution/group name or independent second logo).
+- **Concise topical titles by default:** prefer crisp, restrained noun-phrase
+  subtitles/topics ("Spatial accuracy and runtime at matched error") in the
+  top-left rather than forcing long assertion sentences on every slide.
+  Assertion-Evidence finding headlines and `#lead[...]` takeaway lines remain
+  opt-in when they genuinely sharpen scanning.
 - **First-class visual + concise text layouts:** side-by-side figure-and-point
   splits (`cols`), small-multiple plot comparisons, clean three-line tables,
   and tight bullet lists are all first-class layouts — choose whichever form
   best serves the evidence.
 - **Zero-chrome restraint (anti-AI-style decoration):** pure-black ink
   (`#141414`) on white paper (`#ffffff`) with low-chroma neutral grays by
-  default, plus an optional single institutional `accent` color used sparingly
-  for titles and structural anchors. Never add default title underlines,
-  colored side-stripe cards, dashed borders, pill badges, accent-colored
-  bold/italic prose, or detached gray placeholder stickers.
+  default. Never add default title underlines, colored side-stripe cards,
+  dashed borders, pill badges, colored level-1 bullets or full sentences, or
+  detached gray placeholder stickers.
 
 | Format | What to use |
 |---|---|
@@ -57,8 +60,10 @@ aren't on Typst Universe yet, so check before building:
 
 Work files (renders, contact sheets, extracted text) go in the session scratch
 directory (when available) or the project's `tmp/` folder, never beside the
-user's sources. For Python steps, use `uv` (`uv run --no-project --with
-python-pptx ...`). If `uv` is missing, stop and ask which Python to use.
+user's sources. For Python steps, prefer `uv` (`uv run --no-project --with
+python-pptx ...`); in offline or restricted environments, fall back directly to
+a local Python environment that already has `python-pptx` installed. If neither
+is available, ask the user which Python to use.
 
 ## 2. Settle the brief
 
@@ -67,16 +72,23 @@ and files don't already tell you.
 
 - **Audience:** field, level, what they already know, why they came, and any
   skepticism toward the claim.
-- **Purpose and occasion:** inform, persuade, or teach; conference session,
-  defence, lecture, design review, group meeting, outreach.
+- **Purpose and occasion:** inform, persuade, or teach; external talk
+  (conference, salon, recruiting, invited seminar) vs. internal talk (group
+  meeting, course lecture, internal review) — this determines the bottom-left
+  identity treatment.
+- **Scope boundary:** which modules or topics are covered by other speakers in
+  the same session and must **not** be expanded in this deck.
 - **Length:** minutes, hard or soft limit, and time for questions.
 - **Central message:** the one sentence the audience should remember.
-- **Format, language, palette, and style:** Typst, PowerPoint, or Beamer;
-  `en` or `zh-Hans` (built-in `sci-propos` locales); pure-black default or one
-  institutional accent color (e.g., `#00561F`); sans (default) or serif.
-- **Placeholders:** presenter, affiliation, date, optional logo, photos, and
-  data the presenter will supply. Never invent private details or fabricated
-  numbers; keep reusable files free of them.
+- **Format, language, emphasis mode, and style:** Typst, PowerPoint, or Beamer;
+  `en` or `zh-Hans`; sans (default) or serif; body emphasis mode — **pure
+  grayscale (default)** vs. **grayscale frame + surgical low-saturation
+  semantic emphasis (opt-in)**; optional institutional accent color for the
+  external bottom-left identity footer.
+- **Placeholders:** presenter, affiliation, date, optional top-right and/or
+  independent bottom-left logo, photos, and data the presenter will supply.
+  Never invent private details or fabricated numbers; keep reusable files free
+  of them.
 
 ## 3. Plan from messages
 
@@ -84,7 +96,8 @@ Plan the logical arc before building slides:
 
 1. **Message outline.** Write each slide's intended point as a concise
    sentence in a plain list. Read the list alone: it must tell the talk's story
-   without gaps or repetition. Agree on this outline with the presenter.
+   without gaps, scope creep, or repetition. Agree on this outline with the
+   presenter.
 2. **Evidence.** Match each point to the figure, small-multiple comparison,
    equation, table, or concise bullet list that proves it (§5.2). A point with
    no useful visual or structural takeaway belongs in the spoken script, not on
@@ -113,25 +126,33 @@ Talk recipes — adapt to the occasion and state which one you used:
 
 - **Title slide.** Specific title, presenter, affiliation, and date. Centered
   by default; omit the subtitle unless it adds real context (e.g., defence
-  designation, course session, venue). Logos are omitted unless supplied
+  designation, course session, venue). For Chinese covers, omit redundant
+  labels like `报告人：`; place the presenter's name (bold `#141414`) and date
+  (`#141414`) on two separate lines, and keep clear separation between any
+  top-right logo and the title block. Logos are omitted unless supplied
   (`logo: none`, `logo-on: "title-only"` by default) — never render empty
   `[Logo]` placeholder boxes. Use `title-slide(image: ...)` (PowerPoint
   `Title Split`) when a strong visual clarifies the domain or apparatus.
+- **Speaker / team profile slide (resume-list layout).** Omit portraits unless
+  explicitly requested. Never pack prose paragraphs into bullet items; use a
+  minimalist resume layout — bold section headers + `1 pt` thin horizontal
+  rules + aligned columns, with **dates/periods right-aligned in the rightmost
+  column**. Keep technical depth for the body slides and spoken narration
+  rather than crowding the profile slide.
 - **Outline.** Call the slide "Outline" (`目录` in Chinese). Two built-in
   styles:
   - `"parts"` (default): clean numbered section list;
   - `"thesis"`: sections and subsections with dotted leaders and slide numbers.
   Do not add explanatory paragraphs below section names — speak them instead.
 - **Section dividers.** Automatic section pages open each `= Section` by
-  default (`section-slides: true`), highlighting the active section in ink or
-  the institutional accent and muting inactive ones. Set `section-slides: false`
-  for tight conference talks where extra divider slides break flow.
+  default (`section-slides: true`), highlighting the active section and muting
+  inactive ones. Set `section-slides: false` for tight conference talks where
+  extra divider slides break flow.
 - **One clear purpose per slide.** Prefer two uncluttered slides over one
   cramped page, or pair two directly comparable plots as small multiples using
   `cols`.
 - **Emphasis transitions.** Use `focus-slide[...]` sparingly for a single
-  pivotal question or transition statement on a solid dark (ink or accent)
-  canvas.
+  pivotal question or transition statement on a solid dark canvas.
 - **Ending (`closing-slide`).**
   - **Research & technical talks** end on a `closing-slide(title: [Summary], contact: ..., qr: ...)[...]`
     holding two to four concise quantitative takeaways (optionally beside a
@@ -141,26 +162,34 @@ Talk recipes — adapt to the occasion and state which one you used:
     without a title or body when a summary slide precedes it.
   - **Backup slides** follow `#show: appendix`: they show their own slide
     number without inflating the main slide total.
-- **Numbering & footer.** The title slide counts as slide 1 with its number
-  hidden (`count-title: true`), so slide 2 shows `2 / N`. Pause steps do not
-  advance the number. The right-aligned footer shows a quiet section locator
-  and `n / N` at consistent coordinates across slides.
+- **Three-zone header, footer & numbering.** The title slide counts as slide 1
+  with its number hidden (`count-title: true`), so slide 2 shows `2 / N`. Pause
+  steps do not advance the number. Across Typst, PowerPoint, and Beamer:
+  - **Top-left:** concise slide subtitle/topic (clear of the top-right logo);
+    avoid concatenating `Section: Subtitle` in the top-left.
+  - **Bottom-right (navigation zone):** unbolded muted gray (`#5E616D`) section
+    title immediately left of `n / N` at consistent coordinates.
+  - **Bottom-left (identity zone):** optional regular-weight institution/group
+    name (institutional accent color for external talks, muted gray or omitted
+    for internal talks) **or** an independent second logo distinct from the
+    top-right logo.
 
 ## 5. Writing and designing a slide
 
 ### 5.1 Titles and optional leads
 
-- **Single-layer title first:** write either a concise topical title (e.g.,
-  "Spatial accuracy and runtime at matched error") or a direct finding title
-  (e.g., "AMG maintains 87% strong scaling to 4 096 cores"). Keep titles crisp
-  (typically 1 line; at most 2 lines for a finding headline). Sentence case, no
-  final period (no trailing `。` in Chinese).
-- **Optional `#lead[...]`:** add a subordinate takeaway line below the title
-  only when the title is a short topic label and a one-sentence finding
-  genuinely helps the audience scan the evidence. Keep it to one or two lines;
-  never force a lead on every slide.
+- **Concise topical title by default:** write a crisp, restrained noun-phrase
+  topic or subtitle (e.g., "Spatial accuracy and runtime at matched error") in
+  pure ink (`#141414`, bold/semibold). Keep titles to 1 line when possible (at
+  most 2 lines) and never prefix them with the section title (`Section: Topic`
+  is redundant with the bottom-right locator and crowds the top-right logo).
+  Sentence case, no final period (no trailing `。` in Chinese).
+- **Optional finding headlines & `#lead[...]`:** switch to a direct finding
+  headline or add a subordinate `#lead[...]` takeaway line only when a short
+  conclusion sentence genuinely helps the audience scan the evidence. Never
+  force an assertion sentence or lead on every slide.
 
-### 5.2 Evidence, layouts, and concise text
+### 5.2 Evidence, layouts, emphasis, and academic typography
 
 Choose the visual or structural form that maximizes data-ink ratio:
 
@@ -175,6 +204,25 @@ Choose the visual or structural form that maximizes data-ink ratio:
 | Software / algorithm behavior | Native syntax-highlighted code block beside output |
 | Structured takeaways or constraints | Concise bullets: 3–5 items, 1–2 lines each, parallel grammar |
 
+- **Two body-emphasis modes (set in Brief; pure grayscale by default):**
+  - **Pure grayscale (default):** slide titles and level-1 bullets use bold or
+    semibold `#141414`; level-2 prose uses regular `#47484C`. Emphasize key
+    terms or headline numbers inside level-2 prose by pulling them back to
+    bold `#141414` — luminance and weight carry hierarchy without color.
+  - **Grayscale frame + surgical semantic emphasis (opt-in):** keep titles,
+    structural chrome, and level-1 bullets strictly pure grayscale; allow at
+    most 1–3 low-saturation semantic highlights inside level-2 prose (e.g.,
+    primary accent for core mechanism or positive gain, muted warning tone for
+    bottleneck/error). Never color level-1 bullets or whole sentences.
+- **Abbreviations & scientific symbols:**
+  - Spell out domain acronyms at their **first appearance in body text** (e.g.,
+    `中文全称（English Full Name，ACRONYM）` or `English Full Name (ACRONYM)`).
+    If an acronym first appears in a **slide title**, keep the title concise
+    and defer expansion to the first body appearance (exempt only under severe
+    space constraints).
+  - Strictly distinguish italic physical variables from upright Roman text
+    subscripts (e.g., $k_{\mathrm{eff}}$, $\Sigma_{\mathrm{tr}}$). Never
+    render math subscripts with plain-text underscores (`k_eff`) on slides.
 - **Direct labeling & provenance:** label curves, bars, and axes directly on
   plots. Attach quiet provenance right under a figure or table with
   `#source[...]` (e.g., "256-core reference ($1.2 \times 10^7$ DOFs).") instead
@@ -183,25 +231,31 @@ Choose the visual or structural form that maximizes data-ink ratio:
   directly to the cited claim or figure, formatted cleanly (`Author, Journal
   vol, pages (year)`). Reserve full reference lists for `bibliography-slide`
   when needed.
-- **Keep emphasis clean:** bold and italic stay in crisp ink (Chinese uses
-  semibold weight, never synthetic italics). Use `#hl[...]` sparingly for one
-  critical number or phrase. Never flood prose with accent color.
 - **Anti-AI-chrome rules:** do not draw horizontal title rules unless requested
   (`title-rule: false` default); do not wrap bullets in tinted cards, colored
   side-stripe boxes, dashed frames, or pill tags; do not leave placeholder
   boxes or verbose instructional text on slides.
 
-### 5.3 Facts and data
+### 5.3 Facts, data, and visual integrity
 
 - Verify every number, equation, unit, version, and citation against the
   primary source. Never fabricate data; if mock data is needed for a layout
   prototype, state so clearly in the conversation or speaker notes rather than
   plastering repeated badges across slides.
+- **1-to-1 case-to-figure verification:** for every experimental or numerical
+  benchmark, verify slide-by-slide that the described case, geometry/apparatus
+  schematic (any cross-section must pair with a planar/radial locator view),
+  operating-condition/parameter figure, and result curves belong to the exact
+  same case. Never borrow figures across cases.
+- **Complete methodological chain:** when comparing progressive methods or
+  corrections (baseline → refinement A → refinement B), do not skip steps;
+  core mechanism slides must pair schematics with governing equations rather
+  than stating prose conclusions alone.
 - Code shown next to its output must match the code that produced it.
 - Reuse one shared figure source (e.g., `figures.typ`) across the talk, report,
   and poster so numbers and visual style never drift.
 
-## 6. Notes, rehearsal and handout
+## 6. Notes, cue sheets, rehearsal, and handout
 
 - **Rehearsal script** in `#speaker-note[...]` (or PowerPoint Notes) for every
   slide: written for the ear in short sentences, with estimated duration and a
@@ -209,6 +263,14 @@ Choose the visual or structural form that maximizes data-ink ratio:
 - **Key phrases:** list 3–5 cue phrases under the script so the presenter speaks
   naturally rather than reading verbatim. Mark the opening and closing
   sentences to memorize.
+- **Standalone Cue Sheet (no Presenter View):** when the venue mirrors screens
+  and Speaker Notes cannot be seen live, optionally produce a compact
+  slide-numbered cue sheet (1–2 short lines per slide: opening hook + key
+  numbers + transition phrase + target duration).
+- **Spoken register discipline:** keep delivery serious, restrained, and
+  high-signal. Occasional understated, deadpan humor is fine when it arises
+  naturally; **never** use hype, cheesy motivational phrasing, or gamified
+  buzzwords on slides or in scripts/cue sheets.
 - **Secondary details** (caveats, extra derivations, full experimental
   settings) belong in the speaker notes, keeping the slide uncluttered.
 - **Notes handout:** compile Typst with `handout: "notes"` (or
@@ -217,18 +279,21 @@ Choose the visual or structural form that maximizes data-ink ratio:
 
 ## 7. Visual style & format references
 
-Default to pure-black ink (`#141414`) on white paper (`#ffffff`) with low-chroma
-neutral grays, optional single institutional accent (`accent`), sans-serif by
-default, and one PDF page per planned slide/step. Read the matching reference
-before building or reviewing layout:
+Default to three-zone separation with a pure-grayscale content canvas (`#141414`
+and `#47484C` on `#ffffff`), muted-gray bottom-right navigation (`#5E616D`),
+optional identity zone (top-right logo + bottom-left regular-weight unit name
+or independent second logo), sans-serif by default, and one PDF page per
+planned slide/step. Read the matching reference before building or reviewing
+layout:
 
-- **Palette, font stacks, sizes, geometry, and layout:** [references/visual-style.md](references/visual-style.md)
+- **Palette, three-zone rules, sizes, geometry, and common slide types:** [references/visual-style.md](references/visual-style.md)
 - **Typst (`sci-propos-presentation:0.2.0` API, options, helpers, pitfalls):** [references/typst.md](references/typst.md)
-- **PowerPoint (8-layout pure-Python `.potx`), porting, and LaTeX Beamer:** [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md)
+- **PowerPoint (8-layout pure-Python `.potx`, engineering pitfalls), porting, and LaTeX Beamer:** [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md)
 
 ## 8. Workflow
 
-1. **Brief** (§2) and **message outline** (§3), agreed with the presenter.
+1. **Brief** (§2, including scope boundaries and emphasis mode) and **message
+   outline** (§3), agreed with the presenter.
 2. **Spec** (optional for multi-author builds): a concise `DESIGN.md` listing
    global settings and per-slide title, optional lead, visual/evidence, source
    notes, script, and timing.
@@ -241,44 +306,52 @@ before building or reviewing layout:
    slides from source alone. If you cannot view images, ask the user to check.
 5. **Review** against §9 with slide-numbered findings (and what works well).
    Repeat until clean.
-6. **Rehearsal pack:** notes handout PDF plus scripts with running times.
+6. **Rehearsal pack:** notes handout PDF (or standalone cue sheet) plus scripts
+   with running times.
 
 ## 9. Acceptance checks
 
 Build and fit:
 1. Compiles cleanly with zero errors or missing-font warnings; page count
    equals planned slides plus pause steps.
-2. Zero overflow, clipping, or awkward empty bottom halves; footnotes and
-   footer elements never collide.
+2. Zero overflow, clipping, or awkward empty bottom halves; footnotes,
+   top-right logo, and bottom left/right footer elements never collide.
 
-Content and flow:
+Content, scope, and academic rigor:
 3. Slide titles (and any optional leads), read in sequence, tell a coherent
-   story.
-4. Opening establishes problem, scope, and credibility; each slide has one
-   clear job supported by quantitative or visual evidence.
-5. Terms are defined at first use; limitations are stated honestly; citations
-   are formatted cleanly with `#footnote` / `#footcite` and verified.
-6. Ending leaves the audience with clear quantitative takeaways and contact
+   story and respect agreed scope boundaries (no encroachment on co-presenters'
+   sections).
+4. **1-to-1 case-to-figure match:** every numerical/experimental case matches
+   its geometry schematic (cross-sections paired with planar/radial locators),
+   operating-condition plot, and result curves with zero cross-case borrowing.
+5. **Complete method chain:** progressive methods/corrections show every step
+   without gaps, with schematics and key equations on mechanism slides.
+6. Acronyms are expanded at first body appearance (deferred cleanly from
+   titles); physical variables use italic symbols with upright text subscripts
+   (no plain-text `_`); citations are formatted cleanly and verified.
+7. Ending leaves the audience with clear quantitative takeaways and contact
    info (`closing-slide`); backup slides follow `#show: appendix` without
    inflating the main slide total.
 
 Visual discipline:
-7. Pure-black minimalist default (or one institutional accent used only on
-   titles and structural anchors); bold/italic text remains in ink.
-8. Zero AI-chrome clutter: no unrequested title rules, tinted bullet cards,
+8. Three-zone separation holds: content frame is pure grayscale (`#141414` /
+   `#47484C`; any opt-in semantic highlights limited to 1–3 phrases in level-2
+   prose), bottom-right navigation (`section + n / N`) is unbolded muted gray
+   (`#5E616D`), and identity elements match the external/internal occasion.
+9. Zero AI-chrome clutter: no unrequested title rules, tinted bullet cards,
    dashed boxes, pill badges, `[Logo]` boxes, or detached gray sample-data
    stickers.
-9. High data-ink ratio: direct curve labels, clean three-line tables with
-   tabular numerals, small multiples aligned cleanly, native syntax-highlighted
-   code without awkward wrapping.
-10. Typography and geometry match [references/visual-style.md](references/visual-style.md);
+10. High data-ink ratio: direct curve labels, clean three-line tables with
+    tabular numerals, small multiples aligned cleanly, native syntax-highlighted
+    code (and editable OMML equations in PowerPoint where feasible).
+11. Typography and geometry match [references/visual-style.md](references/visual-style.md);
     no top-level `#set` leaks across slides; PowerPoint builds pass
     `powerpoint/source/validate.py`.
 
 Script and facts:
-11. Every slide has a speaker note, timing, and cue phrases fitting the time
-    budget.
-12. All numbers, units, versions, and references match the source; private
+12. Every slide has a speaker note (or cue-sheet entry), timing, and cue
+    phrases fitting the time budget, in a restrained, hype-free register.
+13. All numbers, units, versions, and references match the source; private
     details stay marked placeholders.
 
 ## Related skills

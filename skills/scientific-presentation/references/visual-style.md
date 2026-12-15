@@ -2,21 +2,48 @@
 
 Read this reference when designing slide layouts, checking typography and contrast, or building slides from scratch.
 
-## Palette and color discipline
+## Three-zone separation and color discipline
 
-Default to **pure-black minimalist ink on white paper**, paired with Lettepa
-low-chroma neutral grays (`core/src/config.typ`). An optional single
-institutional `accent` color (for example `accent: rgb("#00561F")` in Typst or
-`--accent 00561F` in PowerPoint) may be enabled sparingly for slide titles,
-active outline/section anchors, links, and explicit `#hl[...]` callouts — never
-for body text, bold/italic emphasis, or tinted card backgrounds.
+Divide every slide into three zones with clear visual roles to prevent color
+inflation:
+
+1. **Content zone (pure grayscale frame; color belongs to charts and data):**
+   - Slide titles and level-1 bullets: `#141414` (`ink`), bold or semibold.
+   - Level-2 body prose, optional leads, and captions: `#47484C` (`secondary`),
+     regular weight.
+   - **Body emphasis modes (confirm in Brief; pure grayscale is default):**
+     - *Pure grayscale (default):* pull key terms or headline numbers inside
+       `#47484C` level-2 prose back to bold `#141414`, using luminance and
+       weight contrast without color.
+     - *Grayscale frame + surgical semantic emphasis (opt-in):* keep titles,
+       structure, and level-1 bullets strictly grayscale; allow 1–3
+       low-saturation semantic highlights inside level-2 prose (e.g., primary
+       accent for core mechanism/gain, muted crimson `#C21F30` or bronze for
+       bottleneck/error). Never color level-1 bullets or full sentences.
+2. **Navigation zone (bottom-right):**
+   - Section title + `n / N` (e.g., `02 Method    4 / 18`) in **unbolded muted
+     gray** (`#5E616D`, `11–12.5 pt`: Typst default `12.5 pt`, PowerPoint
+     default `12 pt`). Quiet progress tracking that never competes with body
+     text.
+   - Never repeat the section title as a `Section: Subtitle` prefix in the
+     top-left title bar.
+3. **Identity zone (top-right logo + bottom-left affiliation or second logo):**
+   - **External talks** (conferences, salons, recruiting, invited seminars):
+     bottom-left institution/group name may use the institutional accent color
+     in **regular weight** (`11–12.5 pt`, never bold), creating a quiet
+     diagonal brand echo with a top-right colored logo (and remaining legible
+     when photographed). Alternatively, the bottom-left slot can hold an
+     independent second logo (e.g., lab/group mark) distinct from the top-right
+     institutional logo.
+   - **Internal talks** (group meetings, course lectures, internal reviews):
+     keep the bottom-left text in muted gray (`#5E616D`, regular) or omit it.
 
 | Token | Hex | Role & contrast on white |
 |---|---|---|
 | `paper` | `#ffffff` | Slide background |
-| `ink` | `#141414` | Body text, bold, italic, default headings (~18.5:1) |
-| `secondary` | `#47484c` | Optional leads, captions, secondary metadata (~9.1:1) |
-| `muted` | `#5e616d` | Page numbers, footnotes, `#source`, list markers (~6.2:1) |
+| `ink` | `#141414` | Slide titles, level-1 bullets, bold keywords (~18.5:1) |
+| `secondary` | `#47484c` | Level-2 body prose, optional leads, captions (~9.1:1) |
+| `muted` | `#5e616d` | Bottom-right nav (`section + n / N`), internal footer, footnotes, `#source`, list markers (~6.2:1) |
 | `subtle` | `#b2bbbe` | Comparison/control chart series, inactive outline items |
 | `rule` | `#c4cbcf` | Thin structural dividers (when enabled) |
 | `surface` | `#f5f6f7` | Native code blocks and understated `callout` fill |
@@ -37,10 +64,12 @@ white. Never use `subtle` or `rule` for readable body text.
   - Serif (optional `style: "serif"`): `Libertinus Serif` + CJK `Noto Serif SC`, `Noto Serif CJK SC`, `Songti SC`, `SimSun`.
   - Code: `Noto Sans Mono`, `DejaVu Sans Mono`. Math: `New Computer Modern Math`.
 - **PowerPoint (Office-native, no font install needed):**
-  - `presentation-sans.potx`: `Arial` + `DengXian`, code `Consolas`.
-  - `presentation-serif.potx`: `Georgia` + `SimSun`, code `Consolas`.
-- **Emphasis:** keep bold and italic in crisp ink; in Chinese (`zh-Hans`), use
-  semibold weight instead of synthetic italics.
+  - `presentation-sans.potx`: `Arial` + `DengXian`, code `Consolas`, native math `Cambria Math`.
+  - `presentation-serif.potx`: `Georgia` + `SimSun`, code `Consolas`, native math `Cambria Math`.
+- **Emphasis & symbols:** keep bold and italic in crisp ink; in Chinese
+  (`zh-Hans`), use semibold weight instead of synthetic italics. Physical
+  variables are italic with upright Roman text subscripts ($k_{\mathrm{eff}}$);
+  never use plain-text underscores (`k_eff`).
 
 ## Sizes
 
@@ -49,35 +78,56 @@ limits to cram content — split the slide instead.
 
 | Element | Typst (841.89 × 473.56 pt) | PowerPoint (960 × 540 pt) |
 |---|---|---|
-| Title slide: title | 1.75 em (~33.25 pt), bold | 36 pt (`Title`), 34 pt (`Title Split`), bold |
+| Title slide: title | 1.75 em (~33.25 pt), bold | 36 pt (`Title`), 34 pt (`Title Split`), bold (`#141414`) |
 | Title slide: optional subtitle | 1.05 em (~20 pt), `secondary` | 20 pt, `secondary` |
 | Title slide: author / metadata | 0.95 em (~18 pt) | 17 pt |
-| Section divider: number / title | Outline highlight (1.25 em) | 16 pt (`muted`) / 34 pt, bold |
-| Slide title | 25 pt, bold (`ink` or `accent`) | 26 pt, bold (`ink` or `accent`) |
+| Section divider: number / title | Outline highlight (1.25 em) | 16 pt (`muted`) / 34 pt, bold (`#141414`) |
+| Slide title | 25 pt, bold (`ink` by default) | 26 pt, bold (`#141414`) |
 | Optional lead / content subtitle | 17 pt, regular, `secondary` | 17 pt, regular, `secondary` |
-| Body text / bullets | 19 pt (`base-size`), `ink` | 18 pt, `ink` |
+| Level-1 bullets / body text | 19 pt (`base-size`), `ink` | 18 pt, `ink` |
+| Level-2 body prose | 16–18 pt, regular, `secondary` | 16 pt, regular, `secondary` |
 | Code blocks | 14 pt (`surface` fill) | 14–16 pt (`Consolas`) |
-| `#source` / footer / slide number | 12.5 pt, `muted` | 12 pt, `muted` |
-| Footnote entries | 0.68 em (~13 pt), `muted` | 12–13 pt, `muted` |
+| Bottom-right nav (`section + n / N`) | 12.5 pt, regular, `muted` | 12 pt, regular, `muted` |
+| Bottom-left identity footer | 12.5 pt, regular (`muted` / accent / ≤ 16 pt logo) | 12 pt, regular (`muted` / `--accent` / master logo) |
+| `#source` / footnote entries | 12.5–13 pt, `muted` | 12–13 pt, `muted` |
 
 ## Geometry
 
 - **Typst (16:9):** side margins `42 pt`, top margin `66 pt` (`84 pt` when
   `section-label: "top"`), bottom margin `32 pt`. Title sits cleanly in the
-  header band with **no underline by default** (`title-rule: false`); concise
-  titles stay on one line (scaling gently down to 80% before wrapping cleanly
-  to two lines).
+  header band with **no underline by default** (`title-rule: false`); when a
+  top-right `logo` is active, the title automatically reserves `96 pt` on the
+  right. Concise titles stay on one line (scaling gently down to 80% before
+  wrapping cleanly to two lines).
 - **PowerPoint (16:9, 960 × 540 pt):** side margins `48 pt` (`w = 864 pt`),
-  title bar at `y = 26 pt` (`h = 42 pt`), content canvas starts at `y = 86 pt`
-  (`y = 126 pt` on `Content with Subtitle`), two-column gutter `28 pt`, footer
-  and right-aligned slide number at `y = 506 pt`.
-- **Logos:** omitted by default (`logo: none`, `logo-on: "title-only"`). When a
-  logo is supplied, `logo-on` supports `"title-only"` (default), `"content"`,
-  `"all"`, or `none`; use `title-logos` for multi-institution title groups
-  normalized cleanly by height or width. Never draw empty `[Logo]` boxes.
-- **Footer & footnotes:** right-aligned quiet section locator + `1.6 em` gap +
+  content title bar at `x = 48, y = 26, w = 744, h = 42` (reserving `120 pt`
+  on the right via `--logo-reserve 120` for a top-right master logo), content
+  canvas at `y = 86 pt` (`y = 126 pt` on `Content with Subtitle`), two-column
+  gutter `28 pt`. Bottom bar (`y = 506, h = 18`) is symmetrically split:
+  - Bottom-left identity (`Footer`): `x = 48..468 pt` (`w = 420 pt`);
+  - Center gutter: `24 pt` (`468..492 pt`);
+  - Bottom-right navigation (`Slide Number`): `x = 492..912 pt` (`w = 420 pt`,
+    wide enough for `section title + n / N`).
+- **Logos:** omitted by default (`logo: none`, `logo-on: "title-only"` in
+  Typst; clean Slide Master with zero `[Logo]` boxes in PowerPoint). Top-right
+  and bottom-left logos are independent: Typst `footer-left` accepts a second
+  logo (`image(...)`) and auto-fits anything taller than `16 pt`; in PowerPoint,
+  leave `Footer` empty and paste the second logo in the bottom-left zone
+  (`x = 48..468, y = 504..524`) on the Slide Master.
+- **Footer & footnotes:** bottom-right muted section locator + `1.6 em` gap +
   tabular `n / N` at consistent coordinates across content and section slides.
   Footnotes sit cleanly above the footer with a short thin separator (`rule`).
+
+## Common slide patterns
+
+- **Title slide (Chinese & English):** omit redundant prefixes (`报告人：`) on
+  Chinese covers; place bold `#141414` presenter name and `#141414` date on two
+  separate lines, keeping generous clearance between any top-right logo and the
+  title block.
+- **Speaker / team profile slide:** no portrait photo unless requested; avoid
+  prose paragraphs inside bullets. Use bold category headers + `1 pt` thin
+  horizontal rules + aligned columns, with dates/periods right-aligned in the
+  rightmost column.
 
 ## Layout and anti-chrome rules
 

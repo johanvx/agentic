@@ -12,8 +12,13 @@ Read this reference when building, editing, or compiling a Typst/Touying present
   author: [Author One and Author Two],
   institution: [Institute of Computational Engineering],
   date: datetime.today(),
-  // accent: rgb("#00561F"),
-  // logo: image("logo.svg"),
+  // Pure-grayscale content + external institutional identity footer:
+  // footer-left: auto,
+  // footer-left-color: rgb("#00561F"),
+  // Or independent top-right and bottom-left logos:
+  // logo: image("univ-logo.svg"),
+  // logo-on: "content",
+  // footer-left: image("lab-logo.svg"),
   section-slides: false,
 )
 
@@ -39,8 +44,8 @@ Read this reference when building, editing, or compiling a Typst/Touying present
 
 = Verification
 
-== AMG maintains 87% strong scaling to 4 096 cores
-#lead[Iteration counts remain nearly flat as subdomain size shrinks]
+== Strong scaling to 4 096 cores
+#lead[AMG maintains 87% efficiency as subdomain size shrinks]
 #cols(ratios: (1.2fr, 1fr), align: left + horizon)[
   #image("scaling.svg", width: 100%)
 ][
@@ -71,6 +76,26 @@ template. See `examples/solver-benchmark/talk.typ` in `sci-propos` for a
 complete end-to-end deck with pure-black, `--input accent=00561F`, and
 `--input handout=notes` builds.
 
+## Three-zone usage patterns in Typst
+
+- **Pure-grayscale content + colored external identity footer (recommended for
+  external talks):** leave `accent: none` (so titles, headings, and outline
+  anchors stay pure ink `#141414`), and set
+  `footer-left: auto` (or `[核芯课题组]`) with
+  `footer-left-color: rgb("#00561F")`. Note: passing `accent: rgb("#...")` at
+  theme level still tints titles and outline anchors for backward
+  compatibility, so keep `accent: none` whenever you want strictly grayscale
+  content.
+- **Internal talks:** leave `footer-left: none` (default) or set
+  `footer-left: auto` with default `footer-left-color: "muted"`.
+- **Two distinct logos (top-right + bottom-left):** pass the institutional logo
+  to `logo: image("univ.svg")` (with `logo-on: "content"` or `"all"`) and pass
+  the separate group/lab logo to `footer-left: image("lab.svg")`. Any
+  `footer-left` graphic taller than `16 pt` is automatically aspect-ratio
+  scaled via `fit-logo` to `16 pt` so it aligns cleanly with the muted
+  bottom-right navigation (`section + n / N`) without overflowing the bottom
+  margin.
+
 ## Theme options
 
 Misspelled options fail fast at compile time (`reject-unknown`).
@@ -80,7 +105,7 @@ Misspelled options fail fast at compile time (`reject-unknown`).
 | `aspect-ratio` | `"16-9"` | `"16-9"` or `"4-3"` |
 | `lang` | `"en"` | `"en"` or `"zh-Hans"` |
 | `style` | `"sans"` | `"sans"` or `"serif"` |
-| `accent` | `none` | Pure black (`#141414`) by default, or any single `color` (e.g., `rgb("#00561F")`) |
+| `accent` | `none` | Pure black (`#141414`) by default, or a single `color` (tints titles/outline anchors; keep `none` for pure-grayscale content) |
 | `font`, `cjk-font`, `code-font`, `math-font` | `auto` | Override individual font roles |
 | `math-align` | `center` | `center`, `left`, or `right` |
 | `base-size`, `title-size`, `lead-size`, `code-size` | `19pt`, `auto` | Global type scale (`auto` scales proportionally from `base-size`) |
@@ -88,13 +113,15 @@ Misspelled options fail fast at compile time (`reject-unknown`).
 | `section-slides` | `true` | `false` skips automatic section divider slides |
 | `outline-style` | `"parts"` | `"parts"` (numbered list) or `"thesis"` (subsections + dotted leaders + slide numbers) |
 | `numbering` | `(section: true, subsection: true, title: false)` | Toggle section, subsection, and slide-title numbering |
-| `section-label` | `"footer"` | `"footer"`, `"top"`, or `none` |
+| `section-label` | `"footer"` | `"footer"` (muted gray beside `n / N`), `"top"`, or `none` |
 | `title-rule` | `false` | Optional thin horizontal rule below slide titles |
 | `content-align` | `horizon` | Default body alignment (`horizon` or `top`) |
 | `count-title` | `true` | Count the title slide (number hidden; slide 2 shows `2 / N`) |
-| `logo` | `none` | Optional logo content (`image("logo.svg")`); omitted cleanly when `none` |
+| `logo` | `none` | Optional top-right header/title logo (`image("logo.svg")`); omitted cleanly when `none` |
 | `title-logos` | `auto` | Reuses `logo`, or accepts content, an array, or `(items:, layout:, fit:, size:, columns:, gutter:)` |
 | `logo-on` | `"title-only"` | `"title-only"`, `"content"`, `"all"`, or `none` |
+| `footer-left` | `none` | Optional bottom-left identity text (`auto` reuses `institution`) or independent logo (auto-fits to `16pt` max height) |
+| `footer-left-color` | `"muted"` | `"muted"` (`#5E616D`), `"accent"`, or any Typst `color` (e.g., `rgb("#00561F")`) |
 | `handout` | `auto` | `false`, `true` (no pause steps), `"notes"` (slide above notes), or `--input handout=...` |
 | `title`, `subtitle`, `author`, `institution`, `date`, `extra` | `none` | Direct metadata shorthands (`config-info(...)` also works and takes precedence if passed) |
 
@@ -104,10 +131,10 @@ Misspelled options fail fast at compile time (`reject-unknown`).
   - `title-slide(title:, subtitle:, author:, authors:, institution:, institutions:, date:, extra:, image:, logos:, show-logo:, align:)`: centered by default; pass `image:` for a clean left-metadata / right-visual split.
   - `outline-slide(title:, style:)`: section overview in `"parts"` or `"thesis"` style.
   - `= Section`: inserts an automatic section divider when `section-slides: true`.
-  - `== Title` or `slide(title:, align:, section-label:, text-size:, show-logo:, logo-role:, page-number:, count:, repeat:, setting:, composer:)[...]`: content slide; place optional `#lead[...]` at the top level of the body.
+  - `== Title` or `slide(title:, align:, section-label:, text-size:, show-logo:, logo-role:, show-footer-left:, page-number:, count:, repeat:, setting:, composer:)[...]`: content slide; place optional `#lead[...]` at the top level of the body.
   - `focus-slide[...]` — high-contrast statement slide on solid ink (or `accent`) background.
   - `closing-slide(title:, lead:, contact:, qr:, qr-size:, qr-caption:, show-logo:)[...]` — unified ending slide: renders a summary/conclusion page when `title`, `lead`, or body is given, or a minimal centered thank-you/Q&A slide when omitted.
-  - `empty-slide(count:, show-logo:, page-number:, align:)[...]` — full-canvas slide with no title band.
+  - `empty-slide(count:, show-logo:, show-footer-left:, page-number:, align:)[...]` — full-canvas slide with no title band (`show-footer-left: auto` follows `page-number`).
   - `bibliography-slide(title:, bib:, style:, full:, size:)` — references slide (pass `bib: read("refs.bib")`).
   - `#show: appendix` — starts backup slides excluded from the main slide total.
 - **Helpers (from `sci-propos-core:0.2.0` and `presentation`):**
