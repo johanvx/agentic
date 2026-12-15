@@ -22,7 +22,13 @@
 <Optional steps a reviewer can perform; keep separate from checks already run.>
 
 ## Reviewing
-<For several commits or a large diff: ordered commit roadmap with dependencies, where to start reading, or note if the diff is purely mechanical.>
+- **Start here:** <Core commit, entry point, or test to read first.>
+- **Skippable / mechanical:** <Omit if none; e.g., pure moves, deletions, or formatter-only commits.>
+
+1. **<Plain-language intent (note if core or depends on an earlier step)>**
+   `<12-char-sha>` — <commit subject>
+2. **<Next step intent (depends on 1)>**
+   `<12-char-sha>` — <commit subject>
 
 ## Related issues
 <Verified issue/bug references only; do not invent links.>

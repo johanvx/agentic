@@ -40,7 +40,11 @@ Following Google's *Small CLs* guidance and Linux kernel patch discipline, err o
 - **Never shrink a PR by dropping tests:** A behavioral change ships with the tests that verify it.
 - **When a large PR is acceptable:** Large diffs are reasonable as a single PR when they are one mechanical change—such as whole-file deletions, pure renames/moves, or output of a trusted automated refactoring/formatting tool—**provided** they are not mixed with hand-written logic edits. State upfront that the diff is mechanical so reviewers know how to inspect it.
 
-When one PR holds several dependent commits meant to be reviewed in order, the description serves as a **kernel cover letter**: list the commits in order with a one-line summary of each and note dependencies. For a large behavioral PR, point reviewers to where to start reading (often the public interface, core algorithm, or the test demonstrating the new behavior).
+When one PR holds several dependent commits meant to be reviewed in order, the description serves as a **kernel cover letter**. Format it for fast scanning rather than jamming SHAs, subjects, and prose into one dense bullet:
+- Open with short pointers on **where to start reading** (often the core logic, public interface, or a test demonstrating the new behavior) and any **mechanical/skippable commits** (pure moves, deletions, or formatter-only sweeps).
+- List the commits in order using a **two-line numbered layout**: put the plain-language intent (and any dependency or core-change marker) in **bold** on the first line, and place `` `<12-char-sha>` — <subject> `` on the indented second line as a reference index.
+
+For a large single-commit behavioral PR, still point reviewers to where to start reading.
 
 ## Address key review criteria without boilerplate
 
