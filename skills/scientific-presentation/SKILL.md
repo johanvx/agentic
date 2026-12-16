@@ -18,11 +18,12 @@ scripts rehearsed in your own words) — without rigid slide dogma:
   muted-gray **navigation zone** in the bottom-right (section title + `n / N`),
   and a restrained **identity zone** (top-right logo + optional bottom-left
   institution/group name or independent second logo).
-- **Concise topical titles by default:** prefer crisp, restrained noun-phrase
-  subtitles/topics ("Spatial accuracy and runtime at matched error") in the
-  top-left rather than forcing long assertion sentences on every slide.
-  Assertion-Evidence finding headlines and `#lead[...]` takeaway lines remain
-  opt-in when they genuinely sharpen scanning.
+- **Audience-matched genre (`Peer` vs `Broad` slider):** keep the same Tufte
+  grayscale visual discipline in every venue, while adjusting title style,
+  text density, and methodological depth to the audience — concise topical
+  titles and structurally traceable verification chains for `Peer` venues,
+  versus 3-second question/plain-conclusion headlines and single-visual
+  anchors for `Broad` venues.
 - **First-class visual + concise text layouts:** side-by-side figure-and-point
   splits (`cols`), small-multiple plot comparisons, clean three-line tables,
   and tight bullet lists are all first-class layouts — choose whichever form
@@ -70,12 +71,21 @@ is available, ask the user which Python to use.
 Before designing anything, know the following. Ask only for what the request
 and files don't already tell you.
 
-- **Audience:** field, level, what they already know, why they came, and any
-  skepticism toward the claim.
-- **Purpose and occasion:** inform, persuade, or teach; external talk
-  (conference, salon, recruiting, invited seminar) vs. internal talk (group
-  meeting, course lecture, internal review) — this determines the bottom-left
-  identity treatment.
+- **Audience & genre tier (`Peer` vs `Broad`):** field, level, what they
+  already know, and any skepticism toward the claim. Infer the tier from the
+  occasion and **confirm with the presenter**:
+  - **`Peer`** — formal specialist or review venues (thesis defence, group
+    meeting, design review, specialist conference session).
+  - **`Broad`** — relaxed or cross-level venues (undergraduate salon,
+    recruiting talk, cross-disciplinary exchange, broad plenary, outreach).
+- **External vs. internal occasion (orthogonal to tier):** external talks
+  (conferences, salons, recruiting, invited seminars) vs. internal talks
+  (group meetings, course lectures, internal reviews) — determines bottom-left
+  identity color or logo treatment independently of `Peer`/`Broad`.
+- **Delivery vs. offline readability:** confirm whether the deck is a **live
+  visual anchor** (default) or an explicitly requested **offline leave-behind
+  document**. Never cram prose onto live slides for offline readability; use
+  a Notes Handout (§6) or companion document when offline reading is needed.
 - **Scope boundary:** which modules or topics are covered by other speakers in
   the same session and must **not** be expanded in this deck.
 - **Length:** minutes, hard or soft limit, and time for questions.
@@ -108,6 +118,17 @@ Plan the logical arc before building slides:
 4. **Time.** Budget roughly one minute per content slide in a research talk.
    Script at about 140 spoken words per minute (or ~200–240 Chinese characters
    per minute) and keep a running total with checkpoints.
+
+**Audience–genre slider (`Peer` vs `Broad`)** — dial between these two poles
+rather than forcing one density everywhere:
+
+| Dimension | `Peer` (specialist / review) | `Broad` (cross-level / engaging) |
+|---|---|---|
+| **Slide role** | Live anchor, **structurally traceable** (not paper-like prose; full offline detail goes to Notes Handout) | Strictly **live visual anchor**; never pad slides for offline reading (use Notes Handout if needed) |
+| **Titles** | Concise noun-phrase topics by default; finding headlines & `#lead` opt-in | 3-second **question** or **plain-language conclusion** headlines; avoid niche jargon in titles |
+| **Text density** | 1–2 concise bullet levels (3–5 items, 1–2 lines each) | **1 core visual + 1–2 short phrases**; no 2-level nested bullet lists |
+| **Methods & equations** | Full method evolution intact; skip mechanical algebra, state method/assumption bridging A → B; schematics + key equations | Core intuition + 1–2 representative results on main path; move full derivations & secondary benchmarks to Backup; iconic equations allowed **only** as annotated visual anchors (2–3 labeled physical terms, no derivation) |
+| **Opening bridge** | Direct entry into domain problem, gap, and research question | Bridge from the audience's existing courses, physical intuition, or familiar examples |
 
 Talk recipes — adapt to the occasion and state which one you used:
 
@@ -178,16 +199,18 @@ Talk recipes — adapt to the occasion and state which one you used:
 
 ### 5.1 Titles and optional leads
 
-- **Concise topical title by default:** write a crisp, restrained noun-phrase
-  topic or subtitle (e.g., "Spatial accuracy and runtime at matched error") in
-  pure ink (`#141414`, bold/semibold). Keep titles to 1 line when possible (at
-  most 2 lines) and never prefix them with the section title (`Section: Topic`
-  is redundant with the bottom-right locator and crowds the top-right logo).
-  Sentence case, no final period (no trailing `。` in Chinese).
-- **Optional finding headlines & `#lead[...]`:** switch to a direct finding
-  headline or add a subordinate `#lead[...]` takeaway line only when a short
-  conclusion sentence genuinely helps the audience scan the evidence. Never
-  force an assertion sentence or lead on every slide.
+- **Match title style to tier:**
+  - **`Peer`:** default to a crisp, restrained noun-phrase topic or subtitle
+    (e.g., "Spatial accuracy and runtime at matched error") in pure ink
+    (`#141414`, bold/semibold). Finding headlines and `#lead[...]` takeaway
+    lines are opt-in when they genuinely sharpen scanning.
+  - **`Broad`:** default to a 3-second **question headline** (framing an
+    intuitive conflict or puzzle) or **plain-language conclusion** without
+    niche jargon, keeping the audience listening rather than decoding.
+- **Length & hygiene (both tiers):** keep titles to 1 line when possible (at
+  most 2 lines), sentence case, no final period (no trailing `。` in Chinese),
+  and never prefix them with the section title (`Section: Topic` duplicates
+  the bottom-right locator and crowds the top-right logo).
 
 ### 5.2 Evidence, layouts, emphasis, and academic typography
 
@@ -204,6 +227,14 @@ Choose the visual or structural form that maximizes data-ink ratio:
 | Software / algorithm behavior | Native syntax-highlighted code block beside output |
 | Structured takeaways or constraints | Concise bullets: 3–5 items, 1–2 lines each, parallel grammar |
 
+- **Text density & equations by tier:**
+  - **`Peer`:** 1–2 concise bullet levels (3–5 items, 1–2 lines each), written
+    as compact traceable phrases rather than paper-style connecting prose.
+  - **`Broad`:** cap each content slide to **1 core visual + 1–2 short
+    phrases** and avoid 2-level nested bullet lists. Iconic governing equations
+    are allowed sparingly **as annotated visual anchors** (point directly to
+    the physical meaning of 2–3 key terms; never show raw multi-line
+    derivations).
 - **Two body-emphasis modes (set in Brief; pure grayscale by default):**
   - **Pure grayscale (default):** slide titles and level-1 bullets use bold or
     semibold `#141414`; level-2 prose uses regular `#47484C`. Emphasize key
@@ -242,15 +273,20 @@ Choose the visual or structural form that maximizes data-ink ratio:
   primary source. Never fabricate data; if mock data is needed for a layout
   prototype, state so clearly in the conversation or speaker notes rather than
   plastering repeated badges across slides.
-- **1-to-1 case-to-figure verification:** for every experimental or numerical
-  benchmark, verify slide-by-slide that the described case, geometry/apparatus
-  schematic (any cross-section must pair with a planar/radial locator view),
-  operating-condition/parameter figure, and result curves belong to the exact
-  same case. Never borrow figures across cases.
-- **Complete methodological chain:** when comparing progressive methods or
-  corrections (baseline → refinement A → refinement B), do not skip steps;
-  core mechanism slides must pair schematics with governing equations rather
-  than stating prose conclusions alone.
+- **1-to-1 case-to-figure verification (both tiers):** for every experimental
+  or numerical benchmark, verify slide-by-slide that the described case,
+  geometry/apparatus schematic (any cross-section must pair with a
+  planar/radial locator view), operating-condition/parameter figure, and
+  result curves belong to the exact same case. Never borrow figures across
+  cases.
+- **Methodological depth by tier:**
+  - **`Peer`:** preserve the complete method evolution chain (baseline →
+    refinement A → refinement B) without skipping steps; omit mechanical
+    algebra, but state clearly what method/assumption bridges A to B and pair
+    core mechanism slides with schematics and key equations so the logic is
+    structurally traceable.
+  - **`Broad`:** keep the main path lean (core intuition + 1–2 representative
+    results) and move full derivations and secondary benchmarks to Backup.
 - Code shown next to its output must match the code that produced it.
 - Reuse one shared figure source (e.g., `figures.typ`) across the talk, report,
   and poster so numbers and visual style never drift.
@@ -321,11 +357,19 @@ Content, scope, and academic rigor:
 3. Slide titles (and any optional leads), read in sequence, tell a coherent
    story and respect agreed scope boundaries (no encroachment on co-presenters'
    sections).
-4. **1-to-1 case-to-figure match:** every numerical/experimental case matches
-   its geometry schematic (cross-sections paired with planar/radial locators),
-   operating-condition plot, and result curves with zero cross-case borrowing.
-5. **Complete method chain:** progressive methods/corrections show every step
-   without gaps, with schematics and key equations on mechanism slides.
+4. **1-to-1 case-to-figure match (both tiers):** every numerical/experimental
+   case matches its geometry schematic (cross-sections paired with
+   planar/radial locators), operating-condition plot, and result curves with
+   zero cross-case borrowing.
+5. **Tier-specific rigor & density:**
+   - **`Peer`:** progressive methods/corrections show every step without gaps,
+     mechanism slides pair schematics with key equations, and methodology is
+     structurally traceable (without turning slides into dense paper prose).
+   - **`Broad`:** main path is trimmed (full derivations and secondary
+     benchmarks moved to Backup), slides stay within 1 visual + 1–2 short
+     phrases (no 2-level nested lists), titles are 3-second questions or plain
+     conclusions, iconic equations are annotated, and the opening bridges from
+     audience knowledge.
 6. Acronyms are expanded at first body appearance (deferred cleanly from
    titles); physical variables use italic symbols with upright text subscripts
    (no plain-text `_`); citations are formatted cleanly and verified.
