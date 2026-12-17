@@ -1,37 +1,28 @@
 ---
 name: skill-development
-description: Create, review, and improve Agent Skills for Antigravity CLI (agy) and Pi. Use when drafting a SKILL.md, auditing a skill's structure or instructions, refining an existing skill, or checking whether a skill triggers and works on realistic tasks.
+description: Create, review, and improve portable Agent Skills across Antigravity CLI (agy) and Pi. Use when authoring a SKILL.md, auditing or slimming an existing skill, or distilling workflow lessons back into a skill.
 ---
 
 # Skill Development
 
-Help the user build skills that are useful when invoked, not merely valid on disk. Prefer the portable Agent Skills directory layout so skills work cleanly in both Antigravity CLI (`agy`) and Pi; add host-specific behavior only when requested.
+Author and refine Agent Skills that stay concise, verifiable, and portable between Antigravity CLI (`agy`) and Pi. Consult built-in host docs (`agy-customizations` on `agy`; installed `docs/skills.md` on Pi) for discovery paths, frontmatter schemas, and host CLI flags rather than duplicating them inside a skill.
 
-Read [skill design guidance](references/skill-design-guide.md) when checking format, structure, or cross-host portability. For a new skill, start with the [minimal template](templates/skill-template.md), then remove sections the task does not need. For host-specific discovery or packaging details, consult the built-in `agy-customizations` skill (on Antigravity CLI) or the installed Pi Skills and Packages documentation (on Pi).
+## Portability and structure
 
-## Establish the task
+- **No duplication**: Document only the unique workflow, domain decisions, and failure modes. Do not restate general coding practices or global rules the agent already follows.
+- **Progressive disclosure**: Keep `SKILL.md` short (routing and core workflow). Add `references/`, `templates/`, or `scripts/` only when they save repeated work, and state *when* to read each bundled file using relative links.
+- **Cross-host hygiene**: Match the directory name to frontmatter `name`. Never hardcode host-specific tool names (`read` vs. `read_file`, `bash` vs. `run_command`), host-only slash commands, or unstated sandbox/network assumptions.
+- **Executable helpers**: Resolve bundled scripts from the skill directory path reported in the catalog (never assume `cwd`), and state runtime, dependency, and sandbox requirements honestly.
+- **Right abstraction**: Use a skill for on-demand multi-step procedures or domain runbooks; use project rules (`AGENTS.md`) for always-on constraints and plain prompts for one-off tasks.
 
-First use what the conversation and files already tell you. Determine whether the user wants a new skill, a review, or an improvement; identify the intended users, triggering situations, desired outcome, and any existing scripts, references, and examples. For a revision, read the entire skill and the supporting files it actually depends on before proposing changes.
+## Create, review, or improve
 
-Ask only for information that affects the design. Group a few targeted questions rather than running a fixed intake questionnaire; if two approaches have a real trade-off, explain it and let the user choose before committing to one. Do not invent missing facts or silently fill important gaps with assumptions. A request to edit a named skill authorizes edits to that skill, not deletion of unrelated work or replacement of a different skill.
+- **Create**: Confirm destination and check for name collisions. Write a specific `description` stating both *what* the skill does and *when* to trigger it.
+- **Review**: Read `SKILL.md` and every bundled file it relies on before judging. Report what works, concrete issues (with locations), and minimal fixes; do not rewrite when asked only to review.
+- **Improve and distill**: Identify strengths worth keeping before cutting. When distilling lessons from a finished task, strip task-specific business details and extract only reusable principles—never overfit a skill to one incident. Ask before changing a skill's contract or deleting unrelated work.
 
-## Design or review
+## Lightweight verification
 
-- **Create:** Confirm the destination and check for collisions. Draft a specific frontmatter `description` that states both what the skill does and when it should be loaded. Map the user's workflow into short, actionable instructions.
-- **Review:** Check the frontmatter, trigger description, workflow, supporting-file paths, safety, and fitness for the user's actual tasks. Report what works, what does not, and concrete improvements; do not rewrite a skill when asked only to review it.
-- **Improve:** Identify strengths worth keeping before removing anything. Compare alternatives against the user's goals, preserve intended behavior, and explain changes that alter the skill's scope or contract. Ask before destructive changes or unresolved design choices.
-
-Use `SKILL.md` for routing and the core workflow; put detailed, optional material in referenced files, and include scripts or templates only when they save repeated work. Explain when to read a reference. Keep links relative to the *delivered* skill directory, not to a source or template directory. Do not require every generated skill to adopt this skill's sections or output format.
-
-Keep claims and examples honest: do not invent references, measurements, test outcomes, or technical capabilities. Mark unverified details as such, or ask the user when they affect a decision. Inspect unfamiliar scripts before recommending or running them; never assume host-specific commands, extensions, subagents, or viewers are available across every agent.
-
-## Check and improve with examples
-
-1. Check the directory and `SKILL.md`: matching, valid name; useful description; concise core instructions (progressive disclosure into `references/`); resolvable bundled-file links; and dependencies, sandbox, or environment requirements stated where needed. For host-specific features, verify against `agy-customizations` or the installed Pi documentation rather than guessing.
-2. Propose two or three realistic prompts that exercise different parts of the skill. Include a near miss when deciding whether its description is too broad. For a revision, compare against the previous version where practical.
-3. Ask for the user's view of the proposed prompts. If model runs are worthwhile and the user agrees to their cost, read [testing a skill](references/testing.md) for controlled resource selection, separate automatic/forced cases, and verification across Antigravity CLI and Pi. Record the test environment and observed behavior, not imagined runs or numbers. Static checks and a review of the draft are enough when live runs are not warranted.
-4. Revise from the observations and the user's feedback, aiming for reusable guidance rather than rules tailored only to the example prompts. Repeat when there is a specific problem to address; automated benchmarks are optional, not a prerequisite.
-
-## Deliver
-
-For a review, provide passes, issues with locations and suggested fixes, and optional recommendations. For a new or revised skill, point to the files created or changed, explain consequential decisions, and state what was and was not tested. Surface remaining uncertainty and the next useful action without imposing a six-part report on every interaction. Do not install the skill or change global agent settings (`~/.gemini/config/skills.json`, `~/.pi/agent/settings.json`, etc.) unless the user asks.
+- **Static checks first**: Verify `name`/directory match, trigger specificity in `description`, resolvable relative links, no dead or redundant files, and honest safety/environment boundaries.
+- **Example prompts**: Propose 2–3 realistic prompts covering distinct workflows plus 1 near-miss prompt to check for over-triggering.
+- **Live runs only when warranted**: Agree on scope and cost before running model evaluations. When running live tests, separate *automatic selection* (without naming the skill) from *forced invocation*, check current host flags via `--help` or built-in docs instead of relying on stale command templates, and report only observed outcomes. Never modify global agent settings (`~/.gemini/config/skills.json`, `~/.pi/agent/settings.json`) unless asked.
