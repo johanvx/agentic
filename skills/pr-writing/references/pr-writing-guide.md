@@ -40,7 +40,7 @@ Following Google's *Small CLs* guidance and Linux kernel patch discipline, err o
 - **Never shrink a PR by dropping tests:** A behavioral change ships with the tests that verify it.
 - **When a large PR is acceptable:** Large diffs are reasonable as a single PR when they are one mechanical change—such as whole-file deletions, pure renames/moves, or output of a trusted automated refactoring/formatting tool—**provided** they are not mixed with hand-written logic edits. State upfront that the diff is mechanical so reviewers know how to inspect it.
 
-When one PR holds several dependent commits meant to be reviewed in order, the description serves as a **kernel cover letter**. Format it for fast scanning rather than jamming SHAs, subjects, and prose into one dense bullet:
+When one PR holds several dependent commits meant to be reviewed in order, the description serves as a **kernel cover letter**; when commits are parallel additions, iterative fixups, or squash-merged, skip per-commit enumeration and group changes by logical theme (separating primary changes from incidental maintenance fixes) so commit archaeology does not crowd out the design. When a commit walkthrough is warranted, format it for fast scanning rather than jamming SHAs, subjects, and prose into one dense bullet:
 - Open with short pointers on **where to start reading** (often the core logic, public interface, or a test demonstrating the new behavior) and any **mechanical/skippable commits** (pure moves, deletions, or formatter-only sweeps).
 - List the commits in order using a **two-line numbered layout**: put the plain-language intent (and any dependency or core-change marker) in **bold** on the first line, and place `` `<12-char-sha>` — <subject> `` on the indented second line as a reference index.
 
@@ -50,7 +50,7 @@ For a large single-commit behavioral PR, still point reviewers to where to start
 
 Proactively answer the questions experienced maintainers check (as formalized in projects like OpenMC, Linux, and Swift), including **only** the points relevant to this diff:
 
-- **Validation & tests:** Report what actually ran—unit/regression suites, build configurations, linters, memory/sanitizer checks (e.g., ASan/Valgrind), or numerical/physics checks—and their observed outcome. Separate **performed checks** from **steps for a reviewer to try**. If nothing was run, say "Not run" and why. Never fabricate console output, passing runs, or fixed races.
+- **Validation & tests:** Report what actually ran—unit/regression suites, build configurations, linters, memory/sanitizer checks (e.g., ASan/Valgrind), or numerical/physics checks—and their observed outcome. For large test suites or benchmark matrices, summarize pass/fail bounds and explain only anomalies or behavior changes in the main flow; place bulky per-case tables in a trailing appendix with constant columns moved to subheadings and irrelevant columns (such as unrequested timings) removed. Separate **performed checks** from **steps for a reviewer to try**. If nothing was run, say "Not run" and why. Never fabricate console output, passing runs, or fixed races.
 - **Performance & memory:** Quantify claimed speedups, memory reductions, or size changes with measured numbers, workload, and baseline. Note regressions, extra allocations, or complexity costs honestly; present unmeasured design expectations as expectations.
 - **Compatibility, APIs, & deprecation:** Highlight breaking changes, deprecations (and warning/fallback lifecycle), CLI or file-format changes (e.g., XML, HDF5, JSON, statepoints), and any migration or release-note impact.
 - **Documentation & dependencies:** Note whether user/API documentation was updated for user-facing changes, and justify any new external software dependency.
@@ -60,22 +60,23 @@ Proactively answer the questions experienced maintainers check (as formalized in
 
 - **Verify the target branch:** Do not assume `main`. Repositories like OpenMC target `develop` (keeping `master` for releases); projects like Swift target `main` for new work and `release/X.Y` for release-branch fixes.
 - **Flag noisy commit history:** Following Swift and kernel hygiene, note when a branch contains `WIP`, `fixup`, or `Address review comments` commits so the author can clean them up if the repo preserves per-commit history (never rewrite history unasked).
-- **Keep references grounded and self-contained:** Cross-reference verified issues/bugs (`Fixes #123`, bug URL) only when supplied or verified; include both short SHA (12+ chars) and subject when citing a commit. Never rely on a prior PR, chat, or bare link to explain the change.
+- **Keep references grounded and self-contained:** Cross-reference verified issues/bugs (`Fixes #123`, bug URL) only when supplied or verified; include both short SHA (12+ chars) and subject when citing a commit. Never rely on a prior PR, chat, or bare link to explain the change. When an external URL is repeated or long, prefer shortcut reference links (`[display name]` with one consistent label and `[display name]: <url>` definitions grouped at the bottom, avoiding backticks inside the label for renderer compatibility).
 - **DCO & AI disclosure:** Never forge a human's `Signed-off-by` certification—only the human submitter can legally certify origin. Add AI-assistance attribution only when requested; if a repository mandates disclosure, surface that rule for the user to confirm.
-- **No artificial bloat:** Fixed line-count targets (like 150–220 lines), mandatory per-file tables, and platform-specific Markdown gimmicks are not universal requirements. Keep small PRs short; give complex PRs the space their risks and evidence warrant.
+- **No artificial bloat:** Fixed line-count targets (like 150–220 lines), mandatory per-file tables, redundant PR-UI metadata (such as raw base-branch SHAs), and platform-specific Markdown gimmicks are not universal requirements. In Markdown tables, prefer splitting into clean rows with blank repeated cells over inline HTML `<br>`. Keep small PRs short; give complex PRs the space their risks and evidence warrant.
 
-## After review and before merge
+## Final-state snapshot, not a development diary
 
 Follow Google's *Review the description before submitting* rule and the Linux kernel's `---` changelog convention:
-- Keep the PR title and body an accurate description of the **final diff as it now stands**—not a diary of how it evolved. This is doubly critical when a repository uses **squash-and-merge**, where the PR title and body become the permanent commit message.
+- Keep **every** PR title and body—on initial submission as well as post-review updates—an accurate description of the **final diff as it now stands**, not a diary of how the branch evolved or how verification runs were backfilled. This is doubly critical when a repository uses **squash-and-merge**, where the PR title and body become the permanent commit message.
 - When review rounds alter the approach, scope, or validation, update the main description to match, and record what changed since the previous review in a brief separate note or review reply.
 
 ## Revision checklist
 
-- Do the title and first paragraph alone tell a reviewer what changes and why?
+- Do the title and first paragraph alone tell a reviewer what changes, why, and any hard cross-PR merge dependency?
 - Is the target base branch verified (e.g., `main` vs `develop` vs `release/*`), and is the diff measured from `merge-base` to `HEAD`?
-- Is every claim (bug cause, speedup, test run, memory/compatibility impact, issue link) backed by the diff, measurements, or the user?
+- Is every claim (bug cause, speedup, test run, acceptance threshold, memory/compatibility impact, issue link) backed by the diff, measurements, or the user?
 - Does the description stand alone without the issue tracker, chat, or an earlier PR?
-- Is the PR focused on one logical goal (with tests included), or is a split proposed / the mix described honestly?
-- For multi-commit or large PRs, can a reviewer follow the commits in order or see where to start reading?
-- Are stale pre-review details, diff-repeating per-file tables, empty headings, and unauthorized `Signed-off-by` / AI tags removed?
+- Is the PR focused on one logical goal (with tests included), or is a split proposed / primary vs. incidental work clearly separated?
+- For multi-commit or large PRs, is the change organized by logical theme—or by ordered commit walkthrough only when commit-by-commit review is actually needed?
+- Are bulky validation matrices placed in a trailing appendix with constant/irrelevant columns stripped, and are untested scope and known limitations placed in their own section before any appendix?
+- Does the draft read as a clean final-state snapshot with stale pre-review details, development-diary phrasing, diff-repeating per-file tables, empty headings, and unauthorized `Signed-off-by` / AI tags removed?

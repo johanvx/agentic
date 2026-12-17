@@ -12,11 +12,11 @@
 
 ## Validation
 
-<What checks actually ran (tests, builds, linters, benchmarks, memory/numerical checks) and with what result? If none, say so.>
+<Summary of checks actually run (coverage, pass/fail, bounds) plus root-cause notes only for anomalies or behavior changes. If none ran, say so.>
 
 <!-- Add only if relevant:
-## Risks, compatibility, and trade-offs
-<Known limitations, rejected alternatives, performance/memory trade-offs, deprecations, API/format migration, documentation, or new dependencies.>
+## Limitations, compatibility, and untested scope
+<Untested/unrun scope, resource limits, known limitations, intentional follow-ups, rejected alternatives, breaking changes, migration notes, or new dependencies. Place before any appendix.>
 
 ## How to test
 <Optional steps a reviewer can perform; keep separate from checks already run.>
@@ -32,4 +32,7 @@
 
 ## Related issues
 <Verified issue/bug references only; do not invent links.>
+
+## Appendix
+<Optional trailing tables for large multi-case test/benchmark matrices; drop constant and irrelevant columns.>
 -->
