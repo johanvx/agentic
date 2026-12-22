@@ -79,6 +79,7 @@ name and the `SKILL.md` frontmatter `name` must match.
 | [scientific-writing](skills/scientific-writing/SKILL.md) | Draft, revise, and proofread scientific and engineering documents in Alley's style, with grammar, format, and proofreading guidance. A journal manuscript goes through the `paper` skill. |
 | [skill-development](skills/skill-development/SKILL.md) | Create, review, or improve Agent Skills for Antigravity CLI and Pi. |
 | [ste-writing](skills/ste-writing/SKILL.md) | Apply ASD-STE100 Issue 9 to English or Chinese technical and academic prose, with language-porting guidance. |
+| [tandem](skills/tandem/SKILL.md) | Run understanding-first pairing workflows with explicit roles, phase gates, and diff-first reviews. |
 | [tmux](skills/tmux/SKILL.md) | Work with tmux panes, including authenticated SSH shells. |
 | [uv](skills/uv/SKILL.md) | Manage new Python work with `uv` without changing an existing project's tooling. |
 | [xlsx](skills/xlsx/SKILL.md) | Inspect or edit spreadsheets and formulas. |
