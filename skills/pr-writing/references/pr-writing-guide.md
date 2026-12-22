@@ -13,7 +13,7 @@ This is guidance for writing a **draft**, not permission to submit anything.
 
 Explain what prompted the work, under what circumstances it matters, and who or what is affected. A crash, a reproducible regression, wrong numerical output, an operational limitation, or a maintenance bottleneck can all motivate a change. Give a reviewer enough context to judge the need without opening an issue tracker first. For a refactoring PR, name the **long-range architectural goal** this step serves and explain why the intermediate state is clean and safe on its own. If the user hasn't supplied the cause or impact, ask about the important gap; don't infer a dramatic failure from a mechanical diff.
 
-Once the problem is clear, describe the intended behavior and approach in plain English. State consequential technical details when they let reviewers check whether the code matches the intent. Avoid vague claims ("improve reliability") and file-by-file inventories that merely repeat the patch. A title can use imperative mood matching the repository's convention; the body should read clearly and naturally.
+Once the problem is clear, describe the intended behavior and approach in plain English. State consequential technical details—including exact parameter names, default values, thresholds, and before/after behavior—when they let reviewers check whether the code matches the intent without asking follow-up questions. Avoid vague claims ("improve reliability", "align defaults") and file-by-file inventories that merely repeat the patch. A title can use imperative mood matching the repository's convention; the body should read clearly and naturally.
 
 ## Lead with the point, then layer the detail
 
@@ -30,7 +30,7 @@ Within each part, apply crisp technical-writing habits:
 - **Specific words.** "Retries the upload up to three times on HTTP 503" instead of "improves robustness"; `drop`, `split`, `cache`, `reject` instead of `handle` or `update`.
 - **Consistent terms.** Use the codebase's exact name for a concept throughout; switching between "session" and "connection" suggests two different things.
 - **No filler.** Cut "This PR", "basically", "in order to"; cut hedges the evidence doesn't need, and keep the ones it does.
-- **Lists for parallel items only;** an argument stays prose.
+- **Lists for parallel items only;** an argument stays prose. Keep nested lists at most three levels deep and avoid packing multiple parenthetical explanations into one long bullet; split dense bullets into short sub-bullets (especially in multi-commit walkthroughs and test-suite summaries).
 
 ## Right-size PRs, separate changes, and guide the reader
 
@@ -67,7 +67,7 @@ Proactively answer the questions experienced maintainers check (as formalized in
 ## Final-state snapshot, not a development diary
 
 Follow Google's *Review the description before submitting* rule and the Linux kernel's `---` changelog convention:
-- Keep **every** PR title and body—on initial submission as well as post-review updates—an accurate description of the **final diff as it now stands**, not a diary of how the branch evolved or how verification runs were backfilled. This is doubly critical when a repository uses **squash-and-merge**, where the PR title and body become the permanent commit message.
+- Keep **every** PR title and body—on initial submission as well as post-review updates—an accurate description of the **final diff as it now stands**, not a diary of how the branch evolved or how verification runs were backfilled. Strip internal execution artifacts—such as ad-hoc test batch IDs (`A01`/`D04`), internal stage/phase labels, temporary rerun or process-pause notes, and "extra recheck" buckets—before publishing. This is doubly critical when a repository uses **squash-and-merge**, where the PR title and body become the permanent commit message.
 - When review rounds alter the approach, scope, or validation, update the main description to match, and record what changed since the previous review in a brief separate note or review reply.
 
 ## Revision checklist
