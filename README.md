@@ -39,6 +39,7 @@ with `/reload` after editing a skill. Git installations can be refreshed with
 | Extension | What it does | Load |
 | --- | --- | --- |
 | [output-discipline](extensions/output-discipline/README.md) | Keep reviews read-only, verify authorized changes, and write precise English or Chinese. Includes role-specific reminders and an advisory prose checker. | `pi -e ./extensions/output-discipline` |
+| [tandem](extensions/tandem/README.md) | Enforce `tandem` skill phases (`explore`, `header`, `code`, `off`) with tool gates, slice limits, and a diff-first widget. Loads with the package, starts `off`. | `/tandem explore` or `pi -e ./extensions/tandem` |
 | [save-response](extensions/save-response/README.md) | Copy the last assistant response to the clipboard, or save it to a file. Defaults to clipboard. | `pi -e ./extensions/save-response` |
 
 The output-discipline extension loads with the package and is on by default for

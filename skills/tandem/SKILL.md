@@ -27,9 +27,11 @@ Track the active phase explicitly when relevant:
 - `code` — sliced implementation, drafting, and verification.
 - `off` — exit pairing mode and return to normal execution.
 
-These phases are behavioral rules that work standalone on any host. If the host
-provides a `/tandem` guardrail extension enforcing these same states, follow
-its active phase lock.
+These phases are behavioral rules that work standalone on any host. In Pi,
+the bundled `extensions/tandem` extension enforces these exact phase names:
+`/tandem explore`, `/tandem header [globs...]`, `/tandem code [maxLines]`, and
+`/tandem off` (or text `tandem: <mode>`). Follow its active phase lock; marker
+syntax stays `@???` and `@!!!` with native comment prefixes (such as `// @???`).
 
 ## 1. Align and slice
 
