@@ -38,6 +38,7 @@ with `/reload` after editing a skill. Git installations can be refreshed with
 
 | Extension | What it does | Load |
 | --- | --- | --- |
+| [prose](extensions/prose/README.md) | Enforce lightweight English/Chinese prose discipline (structure, lists, parenthetical/hierarchy caps, certainty conservation) across all models via one named system-prompt section. Loads with the package, starts `on`. | `/prose off` or `pi -e ./extensions/prose` |
 | [tandem](extensions/tandem/README.md) | Enforce `tandem` skill phases (`explore`, `header`, `code`, `off`) with tool gates, slice limits, and a diff-first widget. Loads with the package, starts `off`. | `/tandem explore` or `pi -e ./extensions/tandem` |
 | [swarm](extensions/swarm/README.md) | Read-only multi-role review (`@physics`/`@cpp`/`@bdfl`) and code recon (`@map`/`@flow`/`@data`) swarms with shared board, `@mention` routing, bounded debate, and consensus synthesis. Loads with the package. | `/swarm review` or `/swarm recon <topic>` |
 | [save-response](extensions/save-response/README.md) | Copy the last assistant response to the clipboard, or save it to a file. Defaults to clipboard. | `pi -e ./extensions/save-response` |
