@@ -136,11 +136,25 @@ Leave out:
 ### 5.2 Concise text
 
 - Keep paragraphs to **2–4 short sentences** (mean sentence length under 20
-  words) or **3–5 crisp bullets** (1–2 lines each).
-- Aim for roughly **300–500 words** of running text on an A0 poster, fewer on
-  a 16:9 e-poster.
-- State what to notice in each figure in the accompanying text or caption.
-- Cite sources by number `[1]` in text; keep bottom-band references short.
+  words) or **3–5 crisp bullets** (1–2 lines each), aiming for **300–500 words**
+  of running text on A0 and fewer on a 16:9 e-poster.
+- **Lists over semicolon chains; no parenthetical overload:** use bullets for
+  3+ parallel points and numbered lists for ordered steps rather than inline
+  semicolon chains, and avoid stacking multiple parenthetical explanations in
+  one sentence or caption.
+- **Cohesion, connectors, and entity anchoring:** open short prose blocks with
+  a full-scope claim, pair `this`/`these` with concrete shell nouns (`this
+  bottleneck`, `these bounds`) rather than bare `this` or cross-column `the
+  same ...`, and match connectors to the actual relation (`because` cause vs.
+  `to ...` purpose vs. `helped limit` partial attribution). Anchor recurring
+  entities on first mention and expand acronyms at first body appearance
+  rather than crowding the title.
+- **Certainty conservation:** preserve the source paper's hedging strength
+  across the title, optional `summary` strip, section headings, and
+  conclusions—never turn a hedged finding (`point to`, `helped limit`) into an
+  unqualified claim (`proved`, `eliminated`) for punch.
+- State what to notice in each figure in the accompanying text or caption, and
+  cite sources by number `[1]` with short bottom-band references.
 
 ## 6. Evidence and data-ink discipline
 
@@ -239,8 +253,8 @@ and rebuilding the PowerPoint `.potx` poster templates (`powerpoint/posters/`).
      banner clutter;
    - QR code resolves cleanly and states its destination; any logos are clean
      and unobtrusive;
-   - all numbers, units, and references match the primary source; placeholders
-     marked.
+   - all numbers, units, references, and hedging/certainty levels match the
+     primary source; placeholders marked.
 
 ## Related skills
 
