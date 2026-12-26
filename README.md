@@ -72,6 +72,7 @@ name and the `SKILL.md` frontmatter `name` must match.
 | [pdf](skills/pdf/SKILL.md) | Inspect, create, or modify PDFs, forms, and scans. |
 | [pptx](skills/pptx/SKILL.md) | Read, author, or edit PowerPoint decks. |
 | [pr-writing](skills/pr-writing/SKILL.md) | Draft PR/MR descriptions without publishing a PR. |
+| [prose-review](skills/prose-review/SKILL.md) | Diagnose and revise English or Chinese prose for structure, cohesion, and certainty conservation using `Before -> After` diffs. |
 | [scientific-poster](skills/scientific-poster/SKILL.md) | Plan, build, and review minimalist Swiss-grid posters (Tufte visual discipline, traditional or conclusion-headed) in Typst or PowerPoint. |
 | [scientific-presentation](skills/scientific-presentation/SKILL.md) | Plan, build, and review minimalist, message-driven talks (Tufte visual discipline + Alley structure, `Peer`/`Broad` tiers) in Typst, PowerPoint, or Beamer. |
 | [scientific-writing](skills/scientific-writing/SKILL.md) | Draft, revise, and proofread scientific and engineering documents combining Alley's clear writing with Tufte's zero-chrome typography. A journal manuscript goes through the `paper` skill. |
