@@ -38,14 +38,9 @@ with `/reload` after editing a skill. Git installations can be refreshed with
 
 | Extension | What it does | Load |
 | --- | --- | --- |
-| [output-discipline](extensions/output-discipline/README.md) | Keep reviews read-only, verify authorized changes, and write precise English or Chinese. Includes role-specific reminders and an advisory prose checker. | `pi -e ./extensions/output-discipline` |
 | [tandem](extensions/tandem/README.md) | Enforce `tandem` skill phases (`explore`, `header`, `code`, `off`) with tool gates, slice limits, and a diff-first widget. Loads with the package, starts `off`. | `/tandem explore` or `pi -e ./extensions/tandem` |
 | [swarm](extensions/swarm/README.md) | Read-only multi-role review (`@physics`/`@cpp`/`@bdfl`) and code recon (`@map`/`@flow`/`@data`) swarms with shared board, `@mention` routing, bounded debate, and consensus synthesis. Loads with the package. | `/swarm review` or `/swarm recon <topic>` |
 | [save-response](extensions/save-response/README.md) | Copy the last assistant response to the clipboard, or save it to a file. Defaults to clipboard. | `pi -e ./extensions/save-response` |
-
-The output-discipline extension loads with the package and is on by default for
-every new session. Run `/discipline off` to turn it off for the current session,
-or start Pi with `--no-discipline` to turn it off for the run.
 
 ## Prompt templates
 
@@ -80,7 +75,6 @@ name and the `SKILL.md` frontmatter `name` must match.
 | [scientific-presentation](skills/scientific-presentation/SKILL.md) | Plan, build, and review assertion-evidence talks in Typst, PowerPoint, or Beamer. |
 | [scientific-writing](skills/scientific-writing/SKILL.md) | Draft, revise, and proofread scientific and engineering documents in Alley's style, with grammar, format, and proofreading guidance. A journal manuscript goes through the `paper` skill. |
 | [skill-development](skills/skill-development/SKILL.md) | Create, review, or improve Agent Skills for Antigravity CLI and Pi. |
-| [ste-writing](skills/ste-writing/SKILL.md) | Apply ASD-STE100 Issue 9 to English or Chinese technical and academic prose, with language-porting guidance. |
 | [tandem](skills/tandem/SKILL.md) | Run understanding-first pairing workflows with explicit roles, phase gates, and diff-first reviews. |
 | [tmux](skills/tmux/SKILL.md) | Work with tmux panes, including authenticated SSH shells. |
 | [uv](skills/uv/SKILL.md) | Manage new Python work with `uv` without changing an existing project's tooling. |
