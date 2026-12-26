@@ -96,3 +96,22 @@ Appending an ASCII slice reallocated even when spare capacity already
 exceeded the combined length. Reuse the existing buffer when uniquely
 referenced and capacity suffices.
 ```
+
+```text
+perf(sweep): reuse per-thread scratch buffers via generation stamps
+
+Allocating a fresh segment scratch vector on every ray sweep triggered
+frequent heap contention across OpenMP threads and increased wall-clock
+time by 14% on 32 cores.
+
+Introduce a generation-stamped scratch buffer per thread: an integer
+epoch counter paired with each entry lets the sweep treat entries from
+earlier epochs as empty in O(1) time without zeroing the full array.
+This design is safe as long as the epoch counter resets the array on
+32-bit wraparound.
+
+Key effects on the 1,968-group 3D benchmark (32 physical cores):
+- Eliminates per-ray heap allocations inside the inner transport loop.
+- Reduces sweep wall-clock time from 41.2 s to 36.1 s (-12.4%).
+- Adds 4 MiB of resident memory per OpenMP thread.
+```

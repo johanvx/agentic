@@ -38,7 +38,7 @@ Match the repository's prefix convention (`<subsystem>:`, `[<component>]`, plain
 
 1. **Problem.** What was wrong or missing, and under what circumstances? Even a one-line fix has a reason. For a refactor, describe the maintenance cost and—following Google's CL guidance—state the **long-range architectural goal** this step advances and why the intermediate state is safe on its own.
 2. **Impact.** Who or what is affected, and how visibly: a crash, wrong numerical result, memory leak, slow path, or confusing API. Downstream maintainers decide whether to backport from this paragraph.
-3. **Solution.** Describe what the change does in plain English and **imperative mood** ("Invalidate the entry...", not "This patch invalidates..." or "I changed..."), with enough technical detail to verify against the diff. Explain non-obvious design choices, rejected alternatives, and **known limitations or shortcomings** when relevant.
+3. **Solution & new mechanisms.** Describe what the change does in plain English and **imperative mood** ("Invalidate the entry...", not "This patch invalidates..." or "I changed..."), with enough technical detail to verify against the diff. Whenever the diff introduces a **new concept, abstraction, data structure, or non-obvious/"clever" trick** (e.g., bit-packing, sentinel values, ordering invariants, lock-free tricks), define it on first mention, explain how it works and why it is safe/necessary over a naive approach, and state any invariant future maintainers must preserve. Explain non-obvious design choices, rejected alternatives, and **known limitations or shortcomings** when relevant.
 4. **Costs and evidence.** Give measured numbers with workload and baseline for performance or memory claims ("parsing a 40 MB log drops from 3.4 s to 2.1 s on 1 core"). Name what gets worse: memory for speed, complexity for generality, or compatibility constraints. Without measurements, describe an expectation as an expectation, never as a measured result.
 
 ### Errors, traces, and references
@@ -49,13 +49,13 @@ Match the repository's prefix convention (`<subsystem>:`, `[<component>]`, plain
 
 ## Writing techniques
 
-- **Known before new.** Begin a sentence or paragraph with what the reader already knows (the function, the symptom just named), and end it with the new information in the stress position.
-- **One idea per paragraph.** Problem, impact, and solution each get clear separation. A paragraph that shifts topic halfway is two paragraphs.
-- **Specific words.** "Retry the request up to three times on HTTP 503" says more than "improve robustness". Prefer concrete verbs (`drop`, `split`, `cache`, `reject`) over `handle`, `update`, or `deal with`.
-- **Consistent terms.** Call a concept by the codebase's exact name throughout. Switching between "session" and "connection" implies two different things.
-- **No filler.** Cut "This commit", "This patch", "I changed", "basically", "in order to", and "it should be noted that". Cut hedges the evidence doesn't need; keep the ones it does.
-- **Numbers with units and a baseline.** "From 120 ms to 45 ms at p99 on the staging load test", not "much faster".
-- **Lists only for parallel items.** Three independent effects can be a list; a logical argument stays prose.
+- **General → Specific → Takeaway, without parenthetical overload.** Open each paragraph with a full-scope topic sentence, unpack details or rationale in short follow-up sentences or a list, and close with the consequence or invariant when helpful. Allow at most one brief `(...)` per sentence for a short symbol or unit; never stack multiple parenthetical explanations inside one sentence or paragraph.
+- **Lists for parallel or sequential items.** Use a bullet list (`-`) for 3+ parallel items and a numbered list (`1.`, `2.`) for ordered steps. Never cram parallel or sequential items into one long inline sentence separated by semicolons; keep prose for single-line causal arguments.
+- **Known before new and shell nouns.** Begin each sentence with familiar context and place new information at the end. Pair `this`/`these` with concrete shell nouns such as `this race` or `these retries` instead of bare `this`, and never use vague `the same ...` or unanchored `also` across paragraph breaks.
+- **Main-clause focus and precise connectors.** Put the core change or root cause in the main clause rather than burying it in `which` clauses or stacking choppy short sentences. Match connectors to the actual relation: `because` for a verified root cause, `to ...` for engineering intent, `although`/`whereas` for trade-offs, and `helps avoid`/`contributes to` for partial attribution.
+- **Certainty conservation.** Keep the subject's claim strength aligned with the body's evidence. Never claim a commit "eliminates" or "proves" what the body only mitigates or expects.
+- **Specific words and consistent terms.** Write "Retry the request up to three times on HTTP 503" rather than "improve robustness". Prefer concrete verbs (`drop`, `split`, `cache`, `reject`) over `handle` or `update`, and keep the codebase's exact term throughout.
+- **No filler and concrete numbers.** Cut "This commit", "This patch", "I changed", "basically", "in order to", and "it should be noted that". Always report numbers with units and a baseline, such as "from 120 ms to 45 ms at p99".
 
 ## Separate your changes
 
@@ -97,8 +97,10 @@ Each commit gets its own full message. If the user prefers one commit anyway, wr
 
 ## Revision checklist
 
-- Does the subject match the repository's convention and stand alone in `git log --oneline`?
-- Does the body state problem and impact before solution, using imperative mood for the change?
+- Does the subject match the repository's convention, stand alone in `git log --oneline`, and match the body's certainty level (no overstated claims)?
+- Does the body state problem and impact before solution, using imperative mood for the change, and clearly define/explain any new concept, invariant, or non-obvious/"clever" mechanism in the diff?
+- Are parallel items (bullet list) and sequential steps (numbered list) formatted as lists rather than inline semicolon chains, with no parenthetical overload (`(...)` stacking) and clear General → Specific → Takeaway flow?
+- Do paragraphs open with full-scope topic sentences, follow Given–New with concrete shell nouns, and use accurate logical connectors (cause vs. design intent vs. trade-off) without cross-paragraph vague references?
 - For refactors or trade-offs, are the long-range goal, non-obvious alternatives, and limitations clear?
 - Is every claim (bug cause, speedup, test run, `Fixes:` hash, issue ref) backed by the diff, Git history, measurements, or the user?
 - Are `Signed-off-by:` and attribution/AI trailers absent unless legally appropriate and explicitly requested?
