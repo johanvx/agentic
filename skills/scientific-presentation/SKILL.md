@@ -290,9 +290,13 @@ Choose the visual or structural form that maximizes data-ink ratio:
 ### 5.3 Facts, data, and visual integrity
 
 - Verify every number, equation, unit, version, and citation against the
-  primary source. Never fabricate data; if mock data is needed for a layout
-  prototype, state so clearly in the conversation or speaker notes rather than
-  plastering repeated badges across slides.
+  primary source, and **conserve certainty across slides and scripts**: never
+  escalate hedged findings (`point to`, `helped limit`) into unqualified
+  claims (`proved`, `eliminated`) in `Broad` headlines, `#lead` lines,
+  `closing-slide` takeaways, or spoken narration. Never fabricate data; if
+  mock data is needed for a layout prototype, state so clearly in the
+  conversation or speaker notes rather than plastering repeated badges across
+  slides.
 - **1-to-1 case-to-figure verification (both tiers):** for every experimental
   or numerical benchmark, verify slide-by-slide that the described case,
   geometry/apparatus schematic (any cross-section must pair with a
@@ -314,8 +318,10 @@ Choose the visual or structural form that maximizes data-ink ratio:
 ## 6. Notes, cue sheets, rehearsal, and handout
 
 - **Rehearsal script** in `#speaker-note[...]` (or PowerPoint Notes) for every
-  slide: written for the ear in short sentences, with estimated duration and a
-  running time total.
+  slide: written for the ear in short sentences with **Given–New transitions**
+  bridging each slide from the previous takeaway, core causal points in main
+  clauses with accurate connectors (cause vs. purpose vs. partial attribution),
+  estimated duration, and a running time total.
 - **Key phrases:** list 3–5 cue phrases under the script so the presenter speaks
   naturally rather than reading verbatim. Mark the opening and closing
   sentences to memorize.
@@ -365,8 +371,10 @@ layout:
    file-read tool (for PowerPoint, convert a copy first with
    `soffice --headless --convert-to pdf --outdir tmp deck.pptx`). Never judge
    slides from source alone. If you cannot view images, ask the user to check.
-5. **Review** against §9 with slide-numbered findings (and what works well).
-   Repeat until clean.
+5. **Review** against §9 with slide-numbered findings prioritized from logic,
+   facts, and certainty conservation down to structure, density, and visual
+   polish (plus what works well), giving concise Before → After rewrites for
+   title or bullet fixes. Repeat until clean.
 6. **Rehearsal pack:** notes handout PDF (or standalone cue sheet) plus scripts
    with running times.
 
@@ -425,8 +433,9 @@ Visual discipline:
 Script and facts:
 12. Every slide has a speaker note (or cue-sheet entry), timing, and cue
     phrases fitting the time budget, in a restrained, hype-free register.
-13. All numbers, units, versions, and references match the source; private
-    details stay marked placeholders.
+13. All numbers, units, versions, references, and **certainty/hedging levels**
+    match the source across titles, summaries, and scripts; private details
+    stay marked placeholders.
 
 ## Related skills
 
