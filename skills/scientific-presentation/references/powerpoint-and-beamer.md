@@ -98,11 +98,25 @@ complete working script covering all of these steps.
 
 ### PowerPoint engineering pitfalls
 
-- **Prefer native editable OMML equations:** author mathematical expressions as
-  native PowerPoint OMML (`<a14:m><m:oMathPara>` using `Cambria Math`) so
-  equations stay crisp and editable in Office. Fall back to high-DPI (300+ dpi)
-  static images only for extremely complex layouts or when porting from Typst
-  cannot emit native OMML cleanly.
+- **Strip unused inherited layout placeholders from slide XML:** when adding
+  slides programmatically from an institutional or custom `.pptx` master via
+  `python-pptx`, unused empty body/content placeholders stay hidden in headless
+  LibreOffice PDF export but appear as dashed `"单击此处编辑母版文本样式"` /
+  `"Click to add text"` boxes overlapping slide text in PowerPoint edit view.
+  Always remove unused placeholders from each slide's XML
+  (`ph._element.getparent().remove(ph._element)`), keeping only populated
+  placeholders (e.g., title), and assert `len(slide.placeholders)` in your
+  build script.
+- **Patch in place after manual presenter edits:** once a presenter manually
+  tweaks a generated `.pptx`, load their latest saved file and patch only the
+  requested shapes/slides in place rather than regenerating from scratch and
+  wiping out their adjustments.
+- **Prefer native editable OMML or high-DPI serif math:** author mathematical
+  expressions as native PowerPoint OMML (`<a14:m><m:oMathPara>` using `Cambria
+  Math`) where feasible; when rendering static serif math (Typst or `pdflatex`
+  Computer Modern at 300+ dpi transparent PNG), render any accompanying
+  `Symbol   Meaning` legend in the exact same math font paired with `Noto Sans
+  CJK SC` (or matching body sans) at matched optical height.
 - **Prevent `python-pptx` placeholder collapse:** when resizing a title
   placeholder inherited from a slide layout, **always set `left`, `top`,
   `width`, and `height` explicitly together**. Setting `width` alone on an

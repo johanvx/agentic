@@ -15,11 +15,14 @@ inflation:
      - *Pure grayscale (default):* pull key terms or headline numbers inside
        `#47484C` level-2 prose back to bold `#141414`, using luminance and
        weight contrast without color.
-     - *Grayscale frame + surgical semantic emphasis (opt-in):* keep titles,
-       structure, and level-1 bullets strictly grayscale; allow 1–3
-       low-saturation semantic highlights inside level-2 prose (e.g., primary
-       accent for core mechanism/gain, muted crimson `#C21F30` or bronze for
-       bottleneck/error). Never color level-1 bullets or full sentences.
+     - *Grayscale frame + surgical semantic emphasis (opt-in):* cap slide
+       typography and tables to **at most 2 semantic accent colors** aligned
+       with any institutional master (e.g., SYSU green `#00561F` for
+       solutions/methods/deliverables/headers and deep crimson `#740003` for
+       pain points/challenges/risks/boundaries). Enforce strict category
+       consistency (same category = same color), at most **1 color anchor** in
+       a topic sentence, and **100% pure black inside bullet bodies and table
+       cells**.
 2. **Navigation zone (bottom-right):**
    - Section title + `n / N` (e.g., `02 Method    4 / 18`) in **unbolded muted
      gray** (`#5E616D`, `11–12.5 pt`: Typst default `12.5 pt`, PowerPoint
@@ -48,11 +51,16 @@ inflation:
 | `rule` | `#c4cbcf` | Thin structural dividers (when enabled) |
 | `surface` | `#f5f6f7` | Native code blocks and understated `callout` fill |
 
-**Categorical chart palette** (restrained, high-contrast series on white):
-- Series 1: ink (`#141414`) or institutional `accent`
-- Comparison baseline: `subtle` (`#b2bbbe`)
-- Additional series: `#1661ab` (deep blue), `#c21f30` (crimson), `#806332`
-  (bronze/ochre), `#1e9eb3` (cyan-blue), `#12aa9c` (teal).
+**Categorical chart palette** (restrained, high-contrast, colorblind-safe on white):
+- Series 1: ink (`#141414`) or scientific cobalt blue (`#005A9C`, luminance
+  `~0.097`, `7.1:1` on white)
+- Comparison baseline: `subtle` (`#b2bbbe`) or black dashed (`#141414`)
+- Contrasting / error / perturbed series: crimson (`#740003` or `#c21f30`),
+  paired with line-style encoding (solid vs. dashed). Avoid pairing dark red
+  and dark green on thin curves (low luminance separation + red-green
+  colorblindness).
+- Additional series: `#1661ab` (deep blue), `#806332` (bronze/ochre),
+  `#1e9eb3` (cyan-blue), `#12aa9c` (teal).
 
 All text tokens (`ink`, `secondary`, `muted`) exceed WCAG AA 4.5:1 contrast on
 white. Never use `subtle` or `rule` for readable body text.
@@ -73,8 +81,9 @@ white. Never use `subtle` or `rule` for readable body text.
 
 ## Sizes
 
-Standard 16:9 canvas. Never enlarge the page or shrink text below readable
-limits to cram content — split the slide instead.
+Standard 16:9 canvas. Enforce a **hard `≥ 16 pt` floor** on all body text,
+bullets, and table cells; cut redundant `< 16 pt` gray margin notes and
+parenthetical glosses rather than shrinking text, or split the slide instead.
 
 | Element | Typst (841.89 × 473.56 pt) | PowerPoint (960 × 540 pt) |
 |---|---|---|
@@ -145,6 +154,16 @@ limits to cram content — split the slide instead.
   and a thin `1.5 pt` left rule for one pivotal equation, theorem, or result —
   never stack multiple tinted cards, dashed boxes, or pill badges across a
   slide.
-- **Figures & annotations:** direct-label curves and bars on the figure itself;
-  use `annotate` for ≤ 4 clean pointer labels on diagrams or photographs.
+- **Figures, UI wireframes & symbol legends:** direct-label curves and bars on
+  the figure itself; use `annotate` for ≤ 4 clean pointer labels on diagrams or
+  photographs. Render software/web UI schematics as **black-line wireframes on
+  white** (minimal data/status color only) with explanatory text placed
+  **outside the frame** (callout lines or left-wireframe / right-bullets
+  split). Render variable definitions beside equations as a clean two-column
+  left-aligned `Symbol   Meaning` block (no header, bullets, or colons), using
+  the **same serif math font** as the equation and body sans for meanings.
   Attach provenance directly underneath with `#source[...]`.
+- **Companion handouts & guides:** keep exported PDF/DOCX scripts, cue sheets,
+  and student reference guides restrained and monochrome (minimal accent color,
+  bold reserved for headings and labels, zero tiny explanatory notes, and
+  separate short list items rather than long inline comma/semicolon chains).

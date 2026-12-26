@@ -147,13 +147,16 @@ Talk recipes — adapt to the occasion and state which one you used:
 
 - **Title slide.** Specific title, presenter, affiliation, and date. Centered
   by default; omit the subtitle unless it adds real context (e.g., defence
-  designation, course session, venue). For Chinese covers, omit redundant
-  labels like `报告人：`; place the presenter's name (bold `#141414`) and date
-  (`#141414`) on two separate lines, and keep clear separation between any
-  top-right logo and the title block. Logos are omitted unless supplied
-  (`logo: none`, `logo-on: "title-only"` by default) — never render empty
-  `[Logo]` placeholder boxes. Use `title-slide(image: ...)` (PowerPoint
-  `Title Split`) when a strong visual clarifies the domain or apparatus.
+  designation, course session, venue). For Chinese covers, keep metadata in
+  pure black ink (no accent color on names): for solo talks, omit `报告人：`
+  and place name and date on separate lines; for multi-role team/defence
+  covers, align role–name pairs in a centered two-column block (`项目负责人 /
+  项目成员 / 指导老师`) with the school/college on its own centered line.
+  Keep clear separation between any top-right logo and the title block. Logos
+  are omitted unless supplied (`logo: none`, `logo-on: "title-only"` by
+  default) — never render empty `[Logo]` placeholder boxes. Use
+  `title-slide(image: ...)` (PowerPoint `Title Split`) when a strong visual
+  clarifies the domain or apparatus.
 - **Speaker / team profile slide (resume-list layout).** Omit portraits unless
   explicitly requested. Never pack prose paragraphs into bullet items; use a
   minimalist resume layout — bold section headers + `1 pt` thin horizontal
@@ -180,7 +183,9 @@ Talk recipes — adapt to the occasion and state which one you used:
     small figure or QR code) plus contact details. Leave this slide visible
     during Q&A.
   - **Minimal thank-you / Q&A** works by calling `#closing-slide(contact: ...)`
-    without a title or body when a summary slide precedes it.
+    without a title or body when a summary slide precedes it. Never tuck a tiny
+    thank-you line into the bottom corner of a dense final content slide —
+    give it a standalone closing slide with large centered text.
   - **Backup slides** follow `#show: appendix`: they show their own slide
     number without inflating the main slide total.
 - **Three-zone header, footer & numbering.** The title slide counts as slide 1
@@ -240,12 +245,15 @@ Choose the visual or structural form that maximizes data-ink ratio:
     semibold `#141414`; level-2 prose uses regular `#47484C`. Emphasize key
     terms or headline numbers inside level-2 prose by pulling them back to
     bold `#141414` — luminance and weight carry hierarchy without color.
-  - **Grayscale frame + surgical semantic emphasis (opt-in):** keep titles,
-    structural chrome, and level-1 bullets strictly pure grayscale; allow at
-    most 1–3 low-saturation semantic highlights inside level-2 prose (e.g.,
-    primary accent for core mechanism or positive gain, muted warning tone for
-    bottleneck/error). Never color level-1 bullets or whole sentences.
-- **Abbreviations & scientific symbols:**
+  - **Grayscale frame + surgical semantic emphasis (opt-in):** cap the deck to
+    **at most two semantic accent colors** (matching any institutional master,
+    e.g., institutional green for solutions/methods/deliverables/headers and
+    deep crimson for pain points/challenges/risks/boundaries). Enforce strict
+    category consistency (same category = same color), at most **1 visual
+    anchor** in any topic sentence, and **100% pure black inside bullet bodies
+    and table cells**. Keep chart series colorblind-safe (prefer crimson vs.
+    cobalt blue + line-style encoding over dark red vs. dark green).
+- **Abbreviations, equations & symbol legends:**
   - Spell out domain acronyms at their **first appearance in body text** (e.g.,
     `中文全称（English Full Name，ACRONYM）` or `English Full Name (ACRONYM)`).
     If an acronym first appears in a **slide title**, keep the title concise
@@ -254,6 +262,15 @@ Choose the visual or structural form that maximizes data-ink ratio:
   - Strictly distinguish italic physical variables from upright Roman text
     subscripts (e.g., $k_{\mathrm{eff}}$, $\Sigma_{\mathrm{tr}}$). Never
     render math subscripts with plain-text underscores (`k_eff`) on slides.
+  - When listing symbol definitions beside an equation, drop redundant headers
+    (e.g., "核心物理量"), bullets, and colons; use a clean **two-column
+    left-aligned `Symbol   Meaning` block** with wide spacing, rendering
+    symbols in the **same serif math font** as the equation and meanings in
+    the body sans font.
+- **UI / system schematics decoupled from prose:** keep software or web UI
+  mockups as crisp **black-line wireframes on white** (color only on data
+  curves or essential status markers), and move explanatory text **outside the
+  frame** (callout lines or left-wireframe / right-bullets split at `≥ 16 pt`).
 - **Direct labeling & provenance:** label curves, bars, and axes directly on
   plots. Attach quiet provenance right under a figure or table with
   `#source[...]` (e.g., "256-core reference ($1.2 \times 10^7$ DOFs).") instead
@@ -262,10 +279,13 @@ Choose the visual or structural form that maximizes data-ink ratio:
   directly to the cited claim or figure, formatted cleanly (`Author, Journal
   vol, pages (year)`). Reserve full reference lists for `bibliography-slide`
   when needed.
-- **Anti-AI-chrome rules:** do not draw horizontal title rules unless requested
-  (`title-rule: false` default); do not wrap bullets in tinted cards, colored
-  side-stripe boxes, dashed frames, or pill tags; do not leave placeholder
-  boxes or verbose instructional text on slides.
+- **Anti-AI-chrome rules:** enforce a hard **`≥ 16 pt` floor** on all body
+  text and table cells (cut `< 16 pt` gray notes and redundant parenthetical
+  glosses, and split inline comma/semicolon lists into bullets); do not draw
+  horizontal title rules unless requested (`title-rule: false` default); do
+  not wrap bullets in tinted cards, colored side-stripe boxes, dashed frames,
+  or pill tags; do not leave placeholder boxes or verbose instructional text
+  on slides.
 
 ### 5.3 Facts, data, and visual integrity
 
@@ -312,6 +332,11 @@ Choose the visual or structural form that maximizes data-ink ratio:
 - **Notes handout:** compile Typst with `handout: "notes"` (or
   `--input handout=notes`) to place each slide above its notes; in PowerPoint,
   export Notes Pages to PDF. Distribute the PDF rather than raw slides.
+- **Companion handouts, guides, and printed scripts:** apply the same visual
+  restraint as the deck — monochrome ink (`#121212` / `#141414`) on white with
+  minimal or zero accent color, restrained inline bolding (headings and labels
+  only), zero tiny explanatory footnotes or gray captions, and short separate
+  bullet items instead of long inline comma/semicolon-chained lists.
 
 ## 7. Visual style & format references
 
@@ -378,19 +403,24 @@ Content, scope, and academic rigor:
    inflating the main slide total.
 
 Visual discipline:
-8. Three-zone separation holds: content frame is pure grayscale (`#141414` /
-   `#47484C`; any opt-in semantic highlights limited to 1–3 phrases in level-2
-   prose), bottom-right navigation (`section + n / N`) is unbolded muted gray
-   (`#5E616D`), and identity elements match the external/internal occasion.
-9. Zero AI-chrome clutter: no unrequested title rules, tinted bullet cards,
-   dashed boxes, pill badges, `[Logo]` boxes, or detached gray sample-data
-   stickers.
+8. Three-zone separation and color restraint hold: pure grayscale default (or
+   at most two strictly categorized semantic accents with ≤ 1 anchor per topic
+   sentence and 100% pure black bullet/table bodies), colorblind-safe chart
+   curves (no dark-red vs. dark-green), unbolded muted-gray bottom-right
+   navigation (`#5E616D`), and occasion-matched identity elements.
+9. Zero AI-chrome clutter: hard `≥ 16 pt` body/table floor (no `< 16 pt` gray
+   notes or parenthetical clutter), no unrequested title rules, tinted bullet
+   cards, dashed boxes, pill badges, `[Logo]` boxes, detached sample-data
+   stickers, or leftover empty PowerPoint layout placeholders.
 10. High data-ink ratio: direct curve labels, clean three-line tables with
-    tabular numerals, small multiples aligned cleanly, native syntax-highlighted
-    code (and editable OMML equations in PowerPoint where feasible).
+    tabular numerals, small multiples aligned cleanly, black-frame UI
+    wireframes decoupled from outside explanations, matching-font `Symbol
+    Meaning` legends beside equations, and native syntax-highlighted code
+    (or editable OMML / serif math in PowerPoint).
 11. Typography and geometry match [references/visual-style.md](references/visual-style.md);
     no top-level `#set` leaks across slides; PowerPoint builds pass
-    `powerpoint/source/validate.py`.
+    `powerpoint/source/validate.py` (and preserve user edits via in-place
+    patching when iterating on a manually adjusted `.pptx`).
 
 Script and facts:
 12. Every slide has a speaker note (or cue-sheet entry), timing, and cue
