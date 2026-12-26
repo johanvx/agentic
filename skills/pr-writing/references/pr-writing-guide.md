@@ -13,7 +13,7 @@ This is guidance for writing a **draft**, not permission to submit anything.
 
 Explain what prompted the work, under what circumstances it matters, and who or what is affected. A crash, a reproducible regression, wrong numerical output, an operational limitation, or a maintenance bottleneck can all motivate a change. Give a reviewer enough context to judge the need without opening an issue tracker first. For a refactoring PR, name the **long-range architectural goal** this step serves and explain why the intermediate state is clean and safe on its own. If the user hasn't supplied the cause, impact, architectural rationale, or rejected alternatives, ask about the gap instead of inventing plausible motives from the code; don't infer a dramatic failure from a mechanical diff.
 
-Once the problem is clear, describe the intended behavior and approach in plain English. State consequential technical details—including exact parameter names, default values, thresholds, and before/after behavior—when they let reviewers check whether the code matches the intent without asking follow-up questions. Avoid vague claims ("improve reliability", "align defaults") and file-by-file inventories that merely repeat the patch. A title can use imperative mood matching the repository's convention; the body should read clearly and naturally.
+Once the problem is clear, describe the intended behavior and approach in plain English. Whenever the diff introduces a **new concept, abstraction, data structure, or complex/"clever" mechanism** (e.g., bit-packing, sentinel states, ordering invariants, non-obvious coupling), **define it on first mention**, explain how it works and why it is safe/necessary instead of the obvious naive approach, and call out any subtle invariant reviewers or maintainers must preserve—never drop new terminology in passing as if readers already know it. State consequential technical details—including exact parameter names, default values, thresholds, and before/after behavior—when they let reviewers check whether the code matches the intent without asking follow-up questions. Avoid vague claims ("improve reliability", "align defaults") and file-by-file inventories that merely repeat the patch. A title can use imperative mood matching the repository's convention; the body should read clearly and naturally.
 
 ## Lead with the point, then layer the detail
 
@@ -25,12 +25,12 @@ Reviewers read in layers. Many see only the title in a list of open PRs; most re
 
 Within each part, apply crisp technical-writing habits:
 
-- **Known before new.** Start a sentence with what the reader already knows (the component, the symptom just named) and end it with the new information in the stress position.
-- **One idea per paragraph,** and headings only when they help a longer description; a tiny PR needs none.
-- **Specific words.** "Retries the upload up to three times on HTTP 503" instead of "improves robustness"; `drop`, `split`, `cache`, `reject` instead of `handle` or `update`.
-- **Consistent terms.** Use the codebase's exact name for a concept throughout; switching between "session" and "connection" suggests two different things.
-- **No filler.** Cut "This PR", "basically", "in order to"; cut hedges the evidence doesn't need, and keep the ones it does.
-- **Lists for parallel items only;** an argument stays prose. Keep nested lists at most three levels deep and avoid packing multiple parenthetical explanations into one long bullet; split dense bullets into short sub-bullets (especially in multi-commit walkthroughs and test-suite summaries).
+- **General → Specific → Takeaway, without parenthetical overload.** Open each paragraph with a full-scope topic sentence, unpack details or caveats in short follow-up sentences or a list, and close with the consequence when helpful. Allow at most one brief `(...)` per sentence for a short symbol, unit, or acronym; never stack multiple parenthetical explanations inside one sentence, paragraph, or bullet. Use headings only when they help a longer description; a tiny PR needs none.
+- **Lists for parallel or sequential items.** Use a bullet list (`-`) for 3+ parallel items and a numbered list (`1.`, `2.`) for sequential steps. Never cram parallel or ordered items into one long inline paragraph separated by semicolons. Keep prose for single-line causal arguments, limit nested lists to three levels, and split dense bullets into short sub-bullets.
+- **Known before new and shell nouns.** Start each sentence with familiar context and place new information at the end. Pair `this`/`these` with concrete shell nouns such as `this fallback` or `these bounds` instead of bare `this`, and never use vague `the same ...` or unanchored `also` across paragraphs or headings.
+- **Main-clause focus and precise connectors.** Place the core change or root cause in the main clause rather than burying it in `which` clauses or stacking choppy short sentences. Match connectors to the actual relation: `because` for verified root cause, `to ...` for engineering intent, `although`/`whereas` for trade-offs, and `helps reduce`/`contributes to` for partial attribution.
+- **Certainty conservation across layers.** Preserve the same hedging strength across Title, opening summary, Validation, and Limitations. Never escalate a hedged caveat, partial mitigation, or unmeasured expectation into an unqualified claim in the Title or first paragraph.
+- **Specific words, consistent terms, and no filler.** Write "Retries the upload up to three times on HTTP 503" rather than "improves robustness". Prefer concrete verbs (`drop`, `split`, `cache`, `reject`) over `handle` or `update`, keep the codebase's exact term throughout, and cut "This PR", "basically", and "in order to".
 
 ## Right-size PRs, separate changes, and guide the reader
 
@@ -50,9 +50,9 @@ For a large single-commit behavioral PR, still point reviewers to where to start
 
 Proactively answer the questions experienced maintainers check (as formalized in projects like OpenMC, Linux, and Swift), including **only** the points relevant to this diff:
 
-- **Validation & tests:** Report what actually ran—unit/regression suites, build configurations, linters, memory/sanitizer checks (e.g., ASan/Valgrind), or numerical/physics checks—and their observed outcome. For large test suites or benchmark matrices, summarize pass/fail bounds and explain only anomalies or behavior changes in the main flow; place bulky per-case tables in a trailing appendix with constant columns moved to subheadings and irrelevant columns (such as unrequested timings) removed. Separate **performed checks** from **steps for a reviewer to try**. If nothing was run, say "Not run" and why. Never fabricate console output, passing runs, or fixed races.
-- **Performance & memory:** Quantify claimed speedups, memory reductions, or size changes with measured numbers, workload, and baseline. Note regressions, extra allocations, or complexity costs honestly; present unmeasured design expectations as expectations.
-- **Compatibility, APIs, & deprecation:** Highlight breaking changes, deprecations (and warning/fallback lifecycle), CLI or file-format changes (e.g., XML, HDF5, JSON, statepoints), and any migration or release-note impact.
+- **Validation and tests:** Report what actually ran—unit/regression suites, builds, linters, memory sanitizers, or numerical checks—and their observed outcome. For large matrices, summarize pass/fail bounds and explain only anomalies or behavior changes in the main flow; move bulky per-case tables to a trailing appendix with constant columns lifted into subheadings and irrelevant columns dropped. Separate **performed checks** from **reviewer steps**, state "Not run" and why if nothing ran, and never fabricate results.
+- **Performance and memory:** Quantify claimed speedups, memory reductions, or size changes with measured numbers, workload, and baseline. Note regressions, extra allocations, or complexity costs honestly, and present unmeasured expectations as expectations.
+- **Compatibility, APIs, and deprecation:** Highlight breaking changes, deprecations and their fallback lifecycle, CLI or file-format changes (XML, HDF5, JSON, statepoints), and any migration or release-note impact.
 - **Documentation & dependencies:** Note whether user/API documentation was updated for user-facing changes, and justify any new external software dependency.
 - **Rejected alternatives & shortcomings:** Explain non-obvious design trade-offs and known limitations so reviewers don't waste a round asking "why didn't you do X?" Don't add a trade-offs section just to fill space.
 
@@ -72,7 +72,10 @@ Follow Google's *Review the description before submitting* rule and the Linux ke
 
 ## Revision checklist
 
-- Do the title and first paragraph alone tell a reviewer what changes, why, and any hard cross-PR merge dependency?
+- Do the title and first paragraph alone tell a reviewer what changes, why, and any hard cross-PR merge dependency—at the same certainty level as Validation and Limitations?
+- Is every new concept, abstraction, invariant, or complex/"clever" mechanism introduced in the diff defined on first mention and explained clearly (how it works, why it is safe/necessary)?
+- Are parallel items (bullet list) and sequential steps (numbered list) formatted as lists rather than inline semicolon chains, with no parenthetical overload (`(...)` stacking) and clear General → Specific → Takeaway flow?
+- Do paragraphs open with full-scope topic sentences, follow Given–New with concrete shell nouns, and use accurate logical connectors (cause vs. design intent vs. trade-off) without cross-section vague references?
 - Is the target base branch verified (e.g., `main` vs `develop` vs `release/*`), and is the diff measured from `merge-base` to `HEAD`?
 - Is every claim (bug cause, speedup, test run, acceptance threshold, memory/compatibility impact, issue link) backed by the diff, measurements, or the user?
 - Does the description stand alone without the issue tracker, chat, or an earlier PR?

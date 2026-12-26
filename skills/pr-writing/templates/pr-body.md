@@ -4,11 +4,13 @@
 
 ## Problem
 
-<What prompted this change? Describe the observable, numerical, or maintenance impact—and the long-range goal if this is a preparatory refactor.>
+<What prompted this change? State the observable, numerical, or maintenance impact—and the long-range goal if this is a preparatory refactor.>
 
 ## Approach
 
-<What behavior or design changes, and why does this approach solve the problem?>
+<Explain the core design or behavior change in General -> Specific -> Takeaway order.
+- Define any new concept, abstraction, invariant, or non-obvious mechanism on first mention and explain why it is safe/necessary.
+- Use a bullet list for 3+ parallel changes or a numbered list for sequential steps rather than semicolon-chained prose.>
 
 ## Validation
 
