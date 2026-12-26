@@ -41,11 +41,11 @@ package isn't on Typst Universe yet.
 1. **Typst.** Compile a two-line test file:
    `#import "@preview/sci-propos-poster:0.2.0": *` then `#show: poster`. If
    the package is missing, look for a `sci-propos` checkout in the user's
-   folders and run `./scripts/install-local.sh` from its root (macOS/Linux
-   symlinks `core/`, `presentation/`, `writing/`, and `poster/` into Typst's
-   local `preview/sci-propos-<name>/0.2.0/` folder; on Windows, copy or symlink
-   them to `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.2.0\`). Ask
-   before modifying system folders.
+   folders and run `./scripts/install-local.sh` from its root. On macOS and
+   Linux this symlinks `core/`, `presentation/`, `writing/`, and `poster/` into
+   Typst's local `preview/sci-propos-<name>/0.2.0/` folder; on Windows, copy or
+   symlink them to `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.2.0\`.
+   Ask before modifying system folders.
 2. **PowerPoint.** Templates live in `powerpoint/posters/`, built in pure
    Python with `uv run --with python-pptx python powerpoint/source/make_poster.py ...`.
 3. **Nothing found?** Ask for the repository, or build from the rules in this
@@ -138,10 +138,11 @@ Leave out:
 - Keep paragraphs to **2–4 short sentences** (mean sentence length under 20
   words) or **3–5 crisp bullets** (1–2 lines each), aiming for **300–500 words**
   of running text on A0 and fewer on a 16:9 e-poster.
-- **Lists over semicolon chains; no parenthetical overload:** use bullets for
+- **Lists, parenthetical restraint, and hierarchy depth:** use bullets for
   3+ parallel points and numbered lists for ordered steps rather than inline
-  semicolon chains, and avoid stacking multiple parenthetical explanations in
-  one sentence or caption.
+  semicolon chains, keep both heading depth and list nesting at most 3 levels
+  deep, and avoid stacking multiple parenthetical explanations in one sentence
+  or caption.
 - **Cohesion, connectors, and entity anchoring:** open short prose blocks with
   a full-scope claim, pair `this`/`these` with concrete shell nouns (`this
   bottleneck`, `these bounds`) rather than bare `this` or cross-column `the
@@ -242,19 +243,13 @@ and rebuilding the PowerPoint `.potx` poster templates (`powerpoint/posters/`).
    text and axis labels read comfortably at arm's length, they will read at
    ~1.5 m on printed A0.
 5. Check before delivering:
-   - strictly one page (`pdfinfo poster.pdf` shows `Pages: 1`) with no red
-     overflow flag;
-   - title is clear in ≤ 2 lines; column flow and section hierarchy are obvious
-     from across the room;
-   - figures dominate the canvas with direct labels at ≥ caption size (`23 pt`
-     on A0) and borrowed images credited;
-   - text is tight (short paragraphs/bullets, ~300–500 words on A0);
-   - type sizes meet the §7 ladder; contrast ≥ 4.5:1; zero AI-chrome box or
-     banner clutter;
-   - QR code resolves cleanly and states its destination; any logos are clean
-     and unobtrusive;
-   - all numbers, units, references, and hedging/certainty levels match the
-     primary source; placeholders marked.
+   - **One page:** `pdfinfo poster.pdf` shows `Pages: 1` with no red overflow flag.
+   - **Hierarchy and flow:** The title fits in ≤ 2 lines, and column flow plus section hierarchy read cleanly from across the room.
+   - **Figures:** Figures dominate the canvas with direct labels at ≥ caption size (`23 pt` on A0), and borrowed images are credited.
+   - **Text economy:** Running text stays tight (~300–500 words on A0) in short paragraphs or bullets.
+   - **Visual restraint:** Type sizes follow the §7 ladder, contrast is ≥ 4.5:1, and zero AI-chrome box or banner clutter appears.
+   - **Footer and logos:** Any QR code resolves cleanly and states its destination, and logos remain unobtrusive.
+   - **Grounding:** All numbers, units, references, and hedging/certainty levels match the primary source, with missing details marked as placeholders.
 
 ## Related skills
 

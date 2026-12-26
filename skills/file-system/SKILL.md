@@ -6,11 +6,18 @@ compatibility: Requires uv on PATH to run scripts/fs.py (stdlib-only Python 3.11
 
 # File System
 
-Apply this rule set; do not invent a competing taxonomy. The zones follow **sync, versioning, and security boundaries**: `~/inbox`, `~/dev` (formal Git projects + lightweight `labs/`), `~/files` (personal library + auto-generated `_catalog/`), `~/private` (hub / encrypted travel drive / personal encrypted container), plus cold `archive/` and `data/` on hub/external drives.
+Apply this rule set; do not invent a competing taxonomy. The four active zones follow **sync, versioning, and security boundaries**:
+
+- `~/inbox` — unsorted staging and short-lived drops.
+- `~/dev` — formal Git projects and lightweight `labs/`.
+- `~/files` — personal reference library and auto-generated `_catalog/`.
+- `~/private` — sensitive vault on hub, encrypted travel drive, or encrypted container.
+
+Cold `archive/` and `data/` live on the hub or external drives.
 
 ## Resolve bundled files & CLI
 
-The skill catalog reports the absolute path of this skill; call its directory `$SKILL`. Run all CLI commands with `uv` (check `command -v uv` first; if absent, stop and ask the user before falling back) using `$SKILL` as an absolute path without `cd`ing into the skill directory:
+The skill catalog reports the absolute path of this skill; call its directory `$SKILL`. Run all CLI commands with `uv` using `$SKILL` as an absolute path without `cd`ing into the skill directory. Check `command -v uv` first; if `uv` is absent, stop and ask the user before falling back:
 
 ```bash
 SKILL="<absolute directory reported for file-system>"
@@ -22,18 +29,23 @@ Read `$SKILL/references/cheatsheet.md` for a quick lookup and `$SKILL/references
 ## Boundaries
 
 - **Inspect first, act on approval.** Do not move, rename, delete, archive, or sync files without explicit approval of the exact paths or manifest.
-- **Hard red lines:** Never write to `~/files`, `~/private`, `archive/`, or another project's repository without permission; never print `~/private` file contents; never run `restic`, Syncthing, SMB, or Zotero mutations without approval.
-- **Coding/writing workflow (Git-first):** Inside an active `~/dev/<area>/<project>/` where the user assigned a task, edit `src/`, `assets/`, and tests directly using a Git branch or `.worktrees/<task>/` so the human reviews via `git diff`. Reserve `output/` for rebuildable deliverables (PDFs, submission bundles).
+- **Agent red lines:**
+  - Never write to `~/files`, `~/private`, `archive/`, or another project's repository without permission.
+  - Never print `~/private` file contents.
+  - Never run `restic`, Syncthing, SMB, or Zotero mutations without approval.
+- **Coding/writing workflow (Git-first):** Inside an active `~/dev/<area>/<project>/` where the user assigned a task, edit `src/`, `assets/`, and tests directly on a Git branch or `.worktrees/<task>/` so the human reviews via `git diff`. Reserve `output/` for rebuildable deliverables (PDFs, submission bundles).
 - **Governance clerk role:** Propose batch JSON manifests for `triage --apply`, draft centralized daily log snippets via `log draft`, and preview archives via `archive --dry-run`. Do not silently overwrite `next:` or write directly into centralized logs without confirmation.
 
 ## Workflow
 
 1. **Inspect the actual tree.** Check OS, `$HOME`, `~/.config/file-system/config.json` (if present), and existing folders. Never assume unmigrated directories already exist.
-2. **Classify (3 questions).**
-   - Sensitive personal / financial / legal / student data → `private` (never Git, `~/files`, or office devices).
-   - Active code/paper/course needing Git history → `~/dev/<area>/<project>/`; quick script, short experiment, or multi-repo workspace → `~/dev/labs/` (no Git/README ceremony).
-   - Reference, event/course bundle, template, or slow-changing non-code doc → `~/files/<purpose>/<collection>/` (≤ 3 levels); unsure → `~/inbox`.
-3. **Name & slug.** Read `$SKILL/references/naming.md` when needed. Lowercase ASCII, hyphens, ISO dates (`YYYY-MM-DD`); no spaces, Chinese, or status words (`final`, `v2`, `(1)`). Run `uv run --no-project "$SKILL/scripts/fs.py" slug "<title>"`.
+2. **Classify.**
+   - Sensitive personal, financial, legal, or student data → `private` (never Git, `~/files`, or office devices).
+   - Active code, paper, or course needing Git history → `~/dev/<area>/<project>/`.
+   - Quick script, short experiment, or multi-repo workspace → `~/dev/labs/` (no Git/README ceremony).
+   - Reference, event/course bundle, template, or slow-changing non-code doc → `~/files/<purpose>/<collection>/` (≤ 3 levels).
+   - Unsure → `~/inbox`.
+3. **Name & slug.** Read `$SKILL/references/naming.md` when needed. Use lowercase ASCII, hyphens, and ISO dates (`YYYY-MM-DD`). Avoid spaces, non-ASCII characters, and status words such as `final`, `v2`, or `(1)`. Run `uv run --no-project "$SKILL/scripts/fs.py" slug "<title>"`.
 4. **Use the unified CLI (`scripts/fs.py`).**
    - **Health & naming check:** `fs.py doctor` (add `--json`, `--check-naming`, or `--role office`).
    - **Pre-leave gate:** `fs.py leave`.
@@ -50,11 +62,13 @@ Read `$SKILL/references/cheatsheet.md` for a quick lookup and `$SKILL/references
 
 ## Five Red Lines
 
-1. New paths: lowercase ASCII, hyphens, `YYYY-MM-DD`; keep readable/Chinese display names in content or README.
-2. Never put `~/dev` (`.git`) or `~/Zotero` inside Syncthing.
+Apply these non-negotiable governance rules across every device:
+
+1. New paths use lowercase ASCII, hyphens, and `YYYY-MM-DD`. Keep readable or Chinese display names inside file content or READMEs.
+2. Never put `~/dev` or `~/Zotero` inside Syncthing, because concurrent sync corrupts `.git` repositories and Zotero's SQLite database.
 3. Never put `~/private` or student grades inside Git, `~/files`, or office machines.
-4. Sync ≠ Backup; protect core data with multi-drive `restic` snapshots.
-5. One canonical copy; use pointers or read-only exports elsewhere, and rename intentional forks.
+4. Sync is not backup: sync propagates accidental deletions and corruption immediately, so protect core data with multi-drive `restic` snapshots.
+5. Keep one canonical copy, use pointers or read-only exports elsewhere, and rename intentional forks.
 
 ## Output
 

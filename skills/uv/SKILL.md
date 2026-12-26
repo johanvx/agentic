@@ -10,9 +10,11 @@ Use `uv` as the default for **new** Python work, including instructions and scri
 
 ## Check availability before proceeding
 
-Before Python-related work, check that `uv` is on `PATH` (on a POSIX shell, `command -v uv`). If it is absent, tell the user and **stop the Python-related work**. Wait for them to install `uv` or explicitly decide on a fallback. Do not install it, run `pip` or bare `python`/`venv`, or silently substitute another tool. Even when an alternative seems obvious, the choice belongs to the user.
+Run this 3-step gate before any Python-related work:
 
-If `uv` is available, inspect the project's existing Python configuration before choosing commands. Respect its current dependency manager, lockfile, build backend, and CI workflow. Do not migrate an existing project just to enforce this preference; follow an explicit user choice of tooling.
+1. **Check `PATH`:** Verify that `uv` is installed (on a POSIX shell, `command -v uv`).
+2. **Stop if missing:** If `uv` is absent, tell the user and **stop the Python-related work** until they install `uv` or explicitly choose a fallback. Do not install it, run `pip` or bare `python`/`venv`, or silently substitute another tool, even when an alternative looks obvious.
+3. **Inspect existing tooling first:** If `uv` is available, check the project's current dependency manager, lockfile, build backend, and CI workflow before choosing commands. Never migrate an existing project just to enforce `uv`; follow the project's toolchain or an explicit user choice.
 
 ## Choose a workflow
 
@@ -26,10 +28,15 @@ If `uv` is available, inspect the project's existing Python configuration before
 | Explicit virtual environment outside a uv project | `uv venv` and, where appropriate, `uv pip`. Confirm the target before creating a venv: `uv venv` can replace an existing one. |
 | Package build | `uv build` uses the project's configured backend. For a **new pure-Python** package, consider `uv_build`; retain the backend of an existing package. |
 
-For script metadata, locks, Python versions, indexes, and portable shebangs, read [running scripts](references/scripts.md). For `uv_build`, package layouts, namespaces, and file inclusion, read [building packages](references/build.md). In network-restricted or sandboxed shells, `--with`, `uvx`, and uncached Python downloads fail on cache misses: pass `--offline` when dependencies are already cached locally, or request network access before downloading. The reference repository that informed these guides is [agent-stuff's uv skill](https://github.com/mitsuhiko/agent-stuff/tree/main/skills/uv); these instructions are rewritten for this skills package.
+- For script metadata, locks, Python versions, indexes, and portable shebangs, read [running scripts](references/scripts.md).
+- For `uv_build`, package layouts, namespaces, and file inclusion, read [building packages](references/build.md).
+- In network-restricted or sandboxed shells, `--with`, `uvx`, and uncached Python downloads fail on cache misses: pass `--offline` when dependencies are already cached locally, or request network access before downloading.
 
 ## Apply the preference to other skills
 
-When creating or reviewing a skill that runs Python, check its executable examples, scripts, dependency setup, and stated compatibility. For **new** workflows, show `uv` commands rather than assuming `pip install`, `python script.py`, or `python -m venv`; specify any script dependencies in inline metadata or a project manifest. Explain to the skill's users that `uv` is needed and that they should stop and ask if it is missing, rather than using an automatic fallback.
+Follow these boundaries when creating or reviewing skills that run Python:
 
-Do not edit unrelated skills or translate established project commands without a request. `uv run python -m ...` is still the right way to invoke a Python module in many contexts; `uv venv` and `uv pip` are legitimate when a workflow requires an explicit environment. The preference is for `uv` to manage Python work, not a ban on the word `python`.
+- **Audit the full Python surface:** Check executable examples, bundled scripts, dependency declarations, and stated compatibility.
+- **Default new workflows to `uv`:** Show `uv` commands instead of `pip install`, `python script.py`, or `python -m venv`, and declare script dependencies in inline PEP 723 metadata or a project manifest.
+- **Require stop-and-ask on missing `uv`:** State that `uv` is required and instruct the agent to stop and ask the user if it is missing, rather than falling back automatically.
+- **Respect existing scope and legitimate subcommands:** Do not edit unrelated skills or rewrite established project commands unrequested. `uv run python -m ...`, `uv venv`, and `uv pip` remain valid when a module invocation or explicit environment is needed; this preference is for `uv` as the manager, not a ban on the word `python`.

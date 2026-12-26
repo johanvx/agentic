@@ -18,7 +18,11 @@ for sheet in book:
 book.close()
 ```
 
-Run `uv run --no-project --with openpyxl tmp/xlsx-inspect.py input.xlsx > tmp/xlsx-preview.txt`, then inspect that file with the file-read tool. This is a *sample*, not an assertion that the data ends at row 6 or column H. Inspect additional ranges named by the user; a sheet's used-range dimensions may be inflated by formatting or wrong in read-only mode. Read-only mode does not expose every workbook feature (notably charts and images), so open normally for a structural audit when memory permits. Check hidden sheets, merged cells, tables, named ranges, charts, and input conventions when they matter. Write only to the upper-left anchor of a merged range.
+Run `uv run --no-project --with openpyxl tmp/xlsx-inspect.py input.xlsx > tmp/xlsx-preview.txt`, then open the preview with the file-read tool while keeping these limits in mind:
+
+- **Treat previews as samples:** Printing rows 1–6 and columns A–H does not mean data ends there. Inspect additional ranges named by the user, because reported used-range dimensions can be inflated by formatting or inaccurate in read-only mode.
+- **Know `read_only=True` limits:** Read-only mode omits some workbook features (notably charts and images), so open the workbook normally for a structural audit when memory permits.
+- **Inspect structural elements before editing:** Check hidden sheets, merged cells, tables, named ranges, charts, and input conventions when they matter. Always write only to the upper-left anchor cell of a merged range.
 
 ## Create a small editable workbook
 
@@ -43,10 +47,11 @@ Run `uv run --no-project --with openpyxl tmp/xlsx-task.py orders.xlsx` outside a
 
 ## Respect file types and data boundaries
 
-To edit an existing `.xlsx`, load it normally (`data_only=False`), target explicit sheet names/cells, save to a *new* filename, and compare representative formulas and structure to the original. `read_only=True` and `data_only=True` are for inspection; do not save that view to produce an edited model. An openpyxl round trip can discard workbook elements it does not support, including some shapes. If the file contains pivots, external connections, embedded objects, or features outside the library's support, avoid claiming that a successful save preserved them; agree on a compatible editor or conversion method first.
+Handle each spreadsheet format according to what the library can safely preserve:
 
-For `.xlsm`, `keep_vba=True` can preserve VBA parts while editing, but cannot execute or edit macros; verify the output in an appropriate application before delivery. Match extensions and template flags for `.xltx` / `.xltm`; a rename alone is not conversion. Legacy `.xls` requires a separate, authorized conversion path.
-
-For CSV/TSV, use the standard-library `csv` module for small jobs (explicit encoding, delimiter, and newline handling). CSV has no sheet tabs, styles, or formulas. Keep identifiers with leading zeroes as text. Untrusted strings beginning with `=`, `+`, `-`, or `@` can be interpreted as formulas by spreadsheet programs on import; decide how the recipient will open exported data before escaping those values, since escaping also changes the contents.
+- **Editing `.xlsx` with `openpyxl`:** Load normally with `data_only=False`, target explicit sheet names and cells, save to a *new* filename, and compare representative formulas and structure against the original. Never save a `read_only=True` or `data_only=True` view as an edited model.
+- **Unsupported `.xlsx` features:** An `openpyxl` round trip can silently drop unsupported elements such as certain shapes, pivots, external connections, or embedded objects. Never claim a successful save preserved them; agree on a compatible editor or conversion route first.
+- **Macro, template, and legacy formats:** For `.xlsm`, `keep_vba=True` can preserve VBA parts but cannot edit or run macros, so verify in Excel or LibreOffice before delivery. Match extensions and template flags for `.xltx` / `.xltm` instead of renaming extensions, and use a separate authorized conversion path for legacy `.xls`.
+- **CSV/TSV exports:** Use the standard-library `csv` module with explicit encoding, delimiter, and newline handling, keeping identifiers with leading zeroes as text (CSV has no tabs, styles, or formulas). Because spreadsheet apps can evaluate untrusted cells starting with `=`, `+`, `-`, or `@` as formulas on import, decide how the recipient will open the file before escaping them, since escaping alters the stored text.
 
 Public documentation: [openpyxl tutorial](https://openpyxl.readthedocs.io/en/stable/tutorial.html), [optimized modes](https://openpyxl.readthedocs.io/en/stable/optimized.html), and [Python's CSV module](https://docs.python.org/3/library/csv.html).

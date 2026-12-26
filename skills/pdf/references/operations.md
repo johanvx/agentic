@@ -30,21 +30,23 @@ For tables in a digitally generated PDF, write a task-specific `pdfplumber` scri
 
 ## See the page
 
-If Poppler is present, render only the pages you need: `pdftoppm -f 2 -l 2 -r 160 -png input.pdf tmp/pdf-page`. Check the produced filename, then open its PNG with the file-read tool. For higher-resolution inspection raise `-r`; large pages consume more time and image context. If Poppler is absent, a task-specific `pypdfium2` script can render a selected page to PNG; run it with `uv run --no-project --with pypdfium2 --with pillow ...`. When previewing a form, call `PdfDocument.init_forms()` **before** retrieving the page; otherwise its field values may not appear in the rendered image. Do not claim visual verification until an image or native PDF page has actually been examined.
+Inspect rendered images whenever visual layout or form appearance matters:
+
+- **Poppler (`pdftoppm`):** Render only the needed pages with `pdftoppm -f 2 -l 2 -r 160 -png input.pdf tmp/pdf-page`, check the generated filename, and open the PNG with the file-read tool. Raise `-r` only when finer detail is needed, because high-resolution renders consume more time and image context.
+- **Python fallback (`pypdfium2`):** If Poppler is absent, render selected pages to PNG with a small `pypdfium2` script via `uv run --no-project --with pypdfium2 --with pillow ...`.
+- **Form rendering pitfall:** With `pypdfium2`, always call `PdfDocument.init_forms()` **before** retrieving a page, or saved form field values may render blank.
+- **Verification honesty:** Never claim visual verification until an image or native PDF page has actually been examined.
 
 ## Reorganize or produce pages
 
-Use `pypdf` for routine page changes. `PdfWriter.append(source)` copies a document's pages; `PdfWriter.append(source, pages=(start - 1, end))` selects the user's inclusive 1-based page range `start`–`end` (the Python end index is exclusive). Append several inputs in the requested order, then `writer.write(output)`. For repeated work, create a small script in `tmp/` that accepts input and output paths as arguments, run it with `uv run --no-project --with pypdf ...`, and check the output page count. If `qpdf` is already installed, it is another option for page-level operations; consult its help for the installed version rather than assuming a particular release.
+Use these targeted routes for page manipulation, extraction, protection, and generation:
 
-Page-copying is not the same as preserving every feature: inspect bookmarks, attachments, annotations, and interactive forms when they matter. When merging forms that reuse field names, address those collisions before merging; the [pypdf merging guide](https://pypdf.readthedocs.io/en/stable/user/merging-pdfs.html) describes namespacing with `add_form_topname()`. Rotations and overlays require a visual check. Cropping or drawing a black rectangle does **not** securely redact underlying content.
-
-To extract *embedded raster images*, check for `pdfimages` and use `pdfimages -list input.pdf` to inspect candidates, then `pdfimages -all input.pdf tmp/pdf-image` for the originals. This differs from rendering pages: vector drawings and text are not standalone embedded images. Inspect the extracted files and their page associations before naming them as figures.
-
-For an overlay or watermark, `pypdf` can merge a PDF page over or under existing page content. Check orientation, page dimensions, stacking order, and the rendered result; an overlay is not a redaction. If the document is signed, get agreement before altering it.
-
-For password protection, use the [pypdf encryption guide](https://pypdf.readthedocs.io/en/stable/user/encryption-decryption.html) and explicitly select a supported AES algorithm; pypdf's default encryption algorithm is not suitable for new secure PDFs. AES operations may require the `cryptography` dependency. Work only with documents the user is authorized to access. Arrange a safe way to provide any password, rather than placing it in a command, script, or chat log; confirm the output opens as intended. Do not promise that PDF passwords replace proper access control.
-
-For a new PDF, prefer the source project's normal export or build workflow when one exists (for example, a document generator already configured by the project). For a standalone report, `reportlab` can lay out text and tables; run task-specific code with `uv run --no-project --with reportlab ...`. Choose page size and fonts deliberately, especially for non-Latin text. Reopen and render the output before delivery: valid PDF syntax does not prove text fits on the page.
+- **Reorder, slice, or merge pages (`pypdf` / `qpdf`):** Use `PdfWriter.append(source)` to copy pages and `PdfWriter.append(source, pages=(start - 1, end))` for an inclusive 1-based range `start`–`end` (Python end indices are exclusive). Append inputs in order, write to a new file, and verify the output page count. If `qpdf` is installed, check its `--help` for version-specific syntax instead of assuming flags.
+- **Document-level metadata and redaction limits:** Copying pages does not automatically preserve bookmarks, attachments, annotations, or interactive forms. When merging forms with colliding field names, namespace them with `add_form_topname()` (see the [pypdf merging guide](https://pypdf.readthedocs.io/en/stable/user/merging-pdfs.html)). Visually verify rotations and overlays, and never treat cropping or a black rectangle as secure redaction—underlying content remains in the PDF.
+- **Extract embedded raster images (`pdfimages`):** List candidates with `pdfimages -list input.pdf`, then extract originals with `pdfimages -all input.pdf tmp/pdf-image`. Unlike page rendering, this extracts only embedded bitmaps (not vector graphics or text); inspect each extracted file and its page association before naming figures.
+- **Overlays and watermarks:** `pypdf` can merge a PDF page over or under existing content. Check orientation, page dimensions, stacking order, and the rendered result, and get agreement before altering a signed document.
+- **Password protection:** Follow the [pypdf encryption guide](https://pypdf.readthedocs.io/en/stable/user/encryption-decryption.html) and explicitly choose a supported AES algorithm (installing `cryptography` if needed), because `pypdf`'s default algorithm is too weak for new secure PDFs. Work only on authorized documents, pass passwords safely outside commands, scripts, or chat logs, and never claim PDF passwords replace proper access control.
+- **Create a new PDF:** Prefer the project's existing export or build pipeline when one exists. For a standalone generated report, use `reportlab` via `uv run --no-project --with reportlab ...`, choose page size and fonts deliberately (especially for non-Latin text), and render the output to verify that text actually fits on the page.
 
 ## Public API documentation
 

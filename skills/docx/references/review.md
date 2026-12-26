@@ -10,7 +10,12 @@ Pandoc's DOCX reader **accepts tracked edits and omits comments by default**. Fo
 pandoc -f docx -t markdown -s --track-changes=all draft.docx -o tmp/draft-review.md
 ```
 
-Read the Markdown with the file-read tool and distinguish original text, inserted/deleted text, and comments. `-s` includes metadata such as a Word Title-style heading that otherwise may disappear from Markdown output. For an accepted-text view, choose `--track-changes=accept` deliberately; don't conflate it with the original or with a Word-rendered review view. Use `--extract-media=tmp/docx-media` when embedded images are relevant. Neither Markdown view guarantees precise page layout or support for every Word feature. If Pandoc is unavailable, `python-docx` can inspect ordinary text and tables, but do not claim it recovered all comments or revisions.
+Open the converted Markdown with the file-read tool and keep these caveats in mind:
+
+- **Distinguish review layers:** Separate original text, insertions/deletions, and comments when summarizing or quoting.
+- **Keep metadata and media when needed:** `-s` preserves document metadata such as a Title-style heading that Pandoc otherwise drops, and `--extract-media=tmp/docx-media` extracts embedded images.
+- **Be explicit about accepted text:** Use `--track-changes=accept` only when an accepted-text view is requested, and never conflate it with the original document or a Word-rendered review view.
+- **Respect conversion limits:** Markdown conversion does not preserve exact page layout or every Word feature. If Pandoc is unavailable, `python-docx` can inspect ordinary paragraphs and tables, but do not claim it recovered all comments or revisions.
 
 `.dotx` templates carry a different content type from `.docx`; `.doc` is a legacy binary format. Check the actual file before choosing a converter, keep the template untouched, and ask whether the result should be a new `.docx` or a template. Do not relabel an extension to force a library to open it. Pandoc's `--reference-doc` uses a `.docx` style reference, not a general-purpose `.dotx` template merge.
 
@@ -18,7 +23,6 @@ Read the Markdown with the file-read tool and distinguish original text, inserte
 
 Do not accept/reject changes, manufacture revision markup, or add/remove comments by rewriting XML as a routine text edit. These features involve document-wide relationships and metadata; a DOCX that opens can still misrepresent the review history. Preserve the original, agree on the intended reviewer/acceptance policy, and use the target editor or a separately tested tool when such changes are explicitly requested. If only a clean *reading copy* is needed, label a Pandoc conversion as a conversion, not as the edited original.
 
-<!-- TODO: Add a separately tested, redistributable workflow for tracked-change and comment edits if users need one. -->
 
 ## Verify structure, content, and appearance
 

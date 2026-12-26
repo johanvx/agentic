@@ -6,7 +6,12 @@ Read this before changing formula cells or delivering a workbook whose computed 
 
 `openpyxl` reads a formula such as `=B2*C2` with `data_only=False` (the default). Loading the *same input file separately* with `data_only=True` returns its last stored result, if any. It does not execute the formula; the stored result can be stale or absent. Never save a `data_only=True` workbook as the edited copy: that view does not retain its formula expressions.
 
-Use formulas for results that need to update when inputs change; use literal values when the user requested a static snapshot. Preserve existing assumptions and refer to their labeled cells rather than baking unexplained numbers into formulas. Excel formulas use English function names and commas in the file format. Quote sheet names containing spaces, and check absolute versus relative references when copying across rows. Ask about the target Excel/LibreOffice version before choosing functions with limited cross-application support.
+Follow these formula-writing conventions so expressions stay transparent and portable:
+
+- **Formulas vs. static values:** Use formulas for results that should update when inputs change, and literal values only when the user requested a static snapshot.
+- **Reference labeled inputs:** Preserve existing assumptions and point to their labeled cells rather than baking unexplained numbers into formulas.
+- **Syntax and references:** Use English function names and commas (the `.xlsx` file-format standard), quote sheet names containing spaces, and verify absolute vs. relative references when copying across rows.
+- **Version compatibility:** Ask about the target Excel or LibreOffice version before using functions with limited cross-application support.
 
 `openpyxl` **does not calculate formulas**. After writing one, reopen the output twice: once to confirm the expression and references, and again with `data_only=True` to see whether any cached result exists. New formula cells usually have no cache, so a `None` result is not proof of an empty calculation. Setting a workbook to recalculate on open is only a request to a future application, not evidence that the numbers have been checked.
 

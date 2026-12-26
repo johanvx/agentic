@@ -18,20 +18,19 @@ reports, documentation, commit messages, and PR/MR descriptions.
 
 Track the active phase explicitly when relevant:
 
-- `explore` — read-only discovery and guided tour (code: key files, call
-  chains, and data ownership; writing: source materials, diffs, or data); no
-  edits.
-- `header` — contract or outline design only (code: `.h`/`.hpp` headers or
-  interfaces; writing: structure, thesis, and key claims); freeze before
-  implementation or drafting.
+- `explore` — read-only discovery and guided tour with no edits. For code, map
+  key files, call chains, and data ownership; for writing, review source
+  materials, diffs, or data.
+- `header` — contract or outline design only, frozen before implementation or
+  drafting. For code, define `.h`/`.hpp` headers or interfaces; for writing,
+  lock structure, thesis, and key claims.
 - `code` — sliced implementation, drafting, and verification.
 - `off` — exit pairing mode and return to normal execution.
 
 These phases are behavioral rules that work standalone on any host. In Pi,
-the bundled `extensions/tandem` extension enforces these exact phase names:
+the bundled `extensions/tandem` extension enforces these exact phase names via
 `/tandem explore`, `/tandem header [globs...]`, `/tandem code [maxLines]`, and
-`/tandem off` (or text `tandem: <mode>`). Follow its active phase lock; marker
-syntax stays `@???` and `@!!!` with native comment prefixes (such as `// @???`).
+`/tandem off` (or `tandem: <mode>`). Always follow its active phase lock.
 
 ## 1. Align and slice
 
@@ -55,16 +54,16 @@ Apply these gates to keep speed from eroding comprehension:
   refactors, define `.h`/`.hpp` headers or interface contracts first and review
   them line-by-line; for non-trivial writing, lock the outline and core claims
   first. Move to `code` only after the contract or outline is frozen.
-- **Honor inline source annotations**: Treat markers written in uncommitted
-  changes (`git diff`) or user-specified files—using the file's native comment
-  prefix (`//` in C/C++/JS/Rust/Typst, `#` in Python/Shell/CMake, `%` in
-  LaTeX, etc.)—as direct triggers, leaving unrelated historical comments alone:
+- **Honor inline source annotations**: Treat `@???` and `@!!!` markers in
+  uncommitted `git diff` changes or user-specified files as direct triggers,
+  using each file's native comment prefix (such as `//`, `#`, or `%`) and
+  leaving unrelated historical comments alone:
   - `@???` (e.g., `// @???`, `# @???`): Answer the question only; do not edit
     code.
-  - `@!!!` (e.g., `// @!!!`, `# @!!!`): Always report your explanation,
-    verification, or proposed edit first and wait for confirmation (an `@!!!`
-    note may flag a doubt or invariant check rather than a change). Apply the
-    edit and remove the marker only after the user confirms.
+  - `@!!!` (e.g., `// @!!!`, `# @!!!`): Report your explanation, verification,
+    or proposed edit first and wait for confirmation. An `@!!!` note may flag
+    a doubt or invariant check rather than a change; apply an edit and remove
+    the marker only after the user confirms.
 - **No silent workarounds**: When hitting caller incompatibility, unclear
   boundaries, or failing tests, never quietly add compatibility forwarding
   layers, retain legacy/dead fields, or introduce temporary detours just to
@@ -72,6 +71,8 @@ Apply these gates to keep speed from eroding comprehension:
   user.
 
 ## 3. Short-turn execution and dynamic roles
+
+Keep each turn scoped to one reviewable unit so the user stays in control of decisions:
 
 - Never dump multi-file refactors, full paper sections, or long unstructured
   walls of text in one turn.
@@ -112,6 +113,8 @@ Propose a role handoff in one sentence whenever any condition below triggers:
      critique a specific choice from the previous turn.
 
 ## 4. Diff-first review and teach-back gate
+
+Keep core diffs small enough to audit line by line, and verify comprehension through targeted questions rather than long summaries:
 
 - Keep each core-logic slice small (target <= 150–250 changed lines) and split
   mechanical or bulk edits into separate slices and commits.

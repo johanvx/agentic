@@ -38,6 +38,15 @@ tmux send-keys -t '%7' Enter
 tmux capture-pane -p -J -t '%7' -S -80
 ```
 
-Poll the same pane for `__AGENT_DONE_run-91dca60e` with a bounded timeout. The marker is split across two arguments in the typed line, so matching the **joined** marker avoids matching its echoed input. Use a different hard-to-guess token every time; never search for a generic prompt or a match from old scrollback. This was tested with a local fish pane, but shells and interactive applications vary. The marker only shows that the shell reached `printf`; it does **not** prove the preceding command succeeded. If it does not appear, or the shell asks for input, stop and ask rather than sending further commands blindly.
+Poll the same pane for `__AGENT_DONE_run-91dca60e` with a bounded timeout, following these rules:
 
-Before a write, preview the exact text to be sent—including any marker or wrapper—and obtain approval according to the current session policy. Afterwards, perform an appropriate read-only verification. If an exact exit status, complete contents, binary data, or large file transfer matters, propose a fresh direct SSH/SFTP transfer or a remote agent process instead of treating pane scraping as reliable transport; ask before switching away from the existing pane. Never print an entire capture on timeout: it may contain secrets.
+- **Split the typed marker:** Splitting the token across two `printf` arguments ensures that matching the joined output cannot accidentally match the echoed command line.
+- **Use a fresh token every time:** Generate a new hard-to-guess token per command, and never match a generic shell prompt or text from old scrollback.
+- **Do not equate the marker with success:** The marker proves only that the shell reached `printf`, **not** that the preceding command succeeded. This pattern was tested in a local fish pane, and shells or interactive programs can behave differently.
+- **Stop on anomalies:** If the marker does not appear or the shell asks for input, stop and ask instead of sending more commands blindly.
+
+Follow these boundaries for writes and larger transfers:
+
+- **Preview and verify every write:** Show the exact text to be sent (including any marker or wrapper) and obtain approval under the current session policy. Afterward, run an appropriate read-only verification.
+- **Switch transports when precision matters:** If an exact exit status, complete file contents, binary data, or a large transfer is needed, propose a direct SSH/SFTP transfer or a remote agent process instead of scraping a pane. Ask before switching away from the existing pane.
+- **Protect secrets on timeout:** Never print an entire pane capture after a timeout, because it may contain credentials or other sensitive output.

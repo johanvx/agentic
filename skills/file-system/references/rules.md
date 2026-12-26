@@ -204,7 +204,10 @@ uv run --no-project "$SKILL/scripts/fs.py" archive ~/dev/academic/paper-1 \
 | `archive/`、`data/` | 中枢硬盘 + 出差随身盘（按需挂载或可选只读 SMB）；离线靠 `~/files/_catalog/` 检索 | restic + 多盘冗余 |
 | Zotero | Zotero 官方数据同步（关“同步全文内容”）；PDF 放 `files/reference/papers/` | `~/Zotero` 纳入 restic |
 
-- **多移动硬盘 + 随身盘策略**：日常至少维护两块外置盘（一块常驻中枢/住处做日常 restic 与冷存储，一块作为随身/异地盘，出差携带时可直接离线访问 `archive/`、`data/` 与加密 `private/`，回来后用 `restic copy` 或 `rsync` 同步差异）。未来若需要全自动异地灾备，restic 可零改动新增 S3/B2/R2 加密云端仓库（详见 `references/restic.md`）。
+- **多移动硬盘 + 随身盘策略**：日常至少维护两块外置盘，兼顾常驻备份与出差离线可用：
+  - **常驻盘**：留在中枢或住处，承担日常 `restic` 备份与冷存储。
+  - **随身/异地盘**：出差随身携带，离线直接访问 `archive/`、`data/` 与加密 `private/`；返程后用 `restic copy` 或 `rsync` 同步差异。
+  - **可选云端扩展**：未来需要全自动异地灾备时，`restic` 可零改动新增 S3/B2/R2 加密云端仓库（详见 `references/restic.md`）。
 
 ---
 

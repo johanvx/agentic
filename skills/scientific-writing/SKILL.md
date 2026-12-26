@@ -44,11 +44,11 @@ Typst package isn't on Typst Universe yet.
    submit a Typst manuscript unless the venue accepts it. Compile a two-line file:
    `#import "@preview/sci-propos-writing:0.2.0": *` then `#show: report`.
    If the package is missing, look for a `sci-propos` checkout in the user's
-   folders and run `./scripts/install-local.sh` from its root (macOS/Linux
-   symlinks `core/`, `presentation/`, `writing/`, and `poster/` into Typst's
-   local `preview/sci-propos-<name>/0.2.0/` folder; on Windows, copy or symlink
-   them to `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.2.0\`). Ask
-   before modifying system folders.
+   folders and run `./scripts/install-local.sh` from its root. On macOS and
+   Linux this symlinks `core/`, `presentation/`, `writing/`, and `poster/` into
+   Typst's local `preview/sci-propos-<name>/0.2.0/` folder; on Windows, copy or
+   symlink them to `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.2.0\`.
+   Ask before modifying system folders.
 4. **Nothing found?** Ask for the repository, or build from the rules in
    this file and say so.
 
@@ -85,21 +85,22 @@ text, where it tends to lose precision.
 - **The author does the thinking.** For important documents (a paper, a
   thesis chapter, a proposal), encourage the author to draft and use this
   skill to revise. Drafting is where writers find out what they think.
-- **Good uses:** revise a human draft toward a stated goal; summarize a
-  trusted document; tighten to a page limit; polish a second-language
-  draft; proofread. After each, check nothing essential was cut.
+- **Good uses:** revise a human draft toward a stated goal, summarize a
+  trusted document, tighten to a page limit, polish a second-language draft,
+  or proofread. After each pass, verify that nothing essential was cut.
 - **Precision check, every time.** Compare the output with the source,
   above all the **first sentence (scope)** and the **last sentence (next
   steps)**, where AI summaries most often go wrong.
 - **Never invent a citation, a number or a result.** Verify every
   reference against the source before it goes into a document.
-- **Accountability and disclosure** (Nature Portfolio's policy): the
-  authors stay responsible for everything; AI is never an author; language
-  polishing is fine, drafting summaries needs oversight and disclosure,
-  fabricated data or citations and undisclosed AI reasoning are not
-  allowed. Offer a short statement when disclosure is expected, for
-  example: "We used [tool] to check grammar and to shorten Section 3. The
-  authors wrote and verified all content."
+- **Accountability and disclosure (Nature Portfolio policy):**
+  - Authors stay responsible for every claim, and AI is never an author.
+  - Language polishing is permitted, whereas drafting summaries requires
+    human oversight and disclosure.
+  - Fabricated data, fabricated citations, and undisclosed AI reasoning are
+    prohibited.
+  - Offer a short disclosure when expected, such as: "We used [tool] to check
+    grammar and shorten Section 3. The authors wrote and verified all content."
 
 ### 3.1 Use AI where you can red-team it
 
@@ -250,14 +251,16 @@ said, granted, alternatively).
   matters (show it: for curiosity-driven work, raise the question), the
   background needed (in research, a literature review that credits others
   and shows the gap), and a map of the document.
-- **Middle and paragraph coherence:** logical and persuasive; stages in groups
-  of two to four; parallel headings; never a lone subsection; paragraphs mostly
-  7–11 lines, none over 15. Open every paragraph with a **topic sentence**
-  (`Topic + Controlling Idea`) whose scope covers the *entire* paragraph—avoid
-  broad macro-background openers before pivoting, and never let a narrow topic
-  sentence omit a second topic introduced later in the same paragraph. Check
-  macro flow with a **reverse outline** (extracting each paragraph's topic
-  sentence or each section's one-line claim and reading it alone).
+- **Middle, hierarchy depth, and paragraph coherence:** Group stages in twos
+  to fours, keep headings parallel, avoid lone subsections, and cap both
+  **heading depth** (`#` → `##` → `###`) and **list nesting** at 3 levels.
+  Keep paragraphs mostly 7–11 lines (none over 15), use bullet or numbered
+  lists instead of inline semicolon chains for 3+ parallel or ordered items,
+  and allow at most one brief `(...)` per sentence. Open every paragraph with
+  a **topic sentence** (`Topic + Controlling Idea`) covering the *entire*
+  paragraph rather than starting with macro background before pivoting. Check
+  macro flow with a **reverse outline** that reads each paragraph's topic
+  sentence alone.
 - **IMRaD section boundaries and tense:**
   - *Methods:* reproducibility-first, no findings mixed in; when
     forward-referencing a later Results figure or table to explain a protocol,
@@ -319,13 +322,17 @@ Read the targeted reference before drafting a specific document type, auditing g
 1. **Ask what kind of review** if unclear: a light proofread, a style
    edit, or a full review. Respect the author's voice; never rewrite
    silently.
-2. **Read in passes and tier by priority:** (1) **High priority** — macro
-   coherence (reverse outline, topic-sentence scope), IMRaD section boundaries,
-   Given–New / entity anchoring, and cross-section certainty conservation;
-   (2) **Medium priority** — sentence focus (core claim in main clause),
-   explicit logical relations (no forced single-cause `because`), and cohesion
-   (shell nouns, combining choppy simple sentences); (3) **Low priority** —
-   register, precision, grammar → punctuation → usage ([references/form-and-format.md](references/form-and-format.md)), and format.
+2. **Read in passes and tier by priority:**
+   - **High priority:** macro coherence (reverse outline and topic-sentence
+     scope), IMRaD section boundaries, Given–New and entity anchoring, and
+     cross-section certainty conservation.
+   - **Medium priority:** sentence focus (core claim in the main clause),
+     explicit logical connectors (no forced single-cause `because`), lists over
+     semicolon chains, parenthetical restraint, and cohesion (shell nouns,
+     combining choppy simple sentences).
+   - **Low priority:** register, precision, grammar → punctuation → usage
+     ([references/form-and-format.md](references/form-and-format.md)), and
+     format.
 3. **State reason, method, and full before/after sentences:** name the rule in
    every item, explain the issue and revision method concisely, and show the
    **full original sentence(s) and full revised sentence(s)** side by side so
@@ -405,24 +412,24 @@ workflow below.
    (`pdftoppm -r 60 -png doc.pdf tmp/p`; for Word, convert a copy with
    `soffice --headless --convert-to pdf`) and open each image with the
    file-read tool. If you can't view images, ask the user to check.
-6. Check, before delivering:
-   - the title specifies the scope; the summary is informative, with
-     numbers, and stands alone;
-   - the reverse outline reads coherently; every paragraph's topic sentence
-     covers the full paragraph; the conclusion adds no new evidence and
-     conserves body-text certainty;
-   - every figure and table is mentioned before it appears, with captions
-     in the right place;
-   - every number has a unit and a source; every citation is verified; no
-     invented content; placeholders are marked;
-   - sentences average under 20 words without choppy simple-sentence stacks;
-     core claims sit in main clauses; logical connectors match evidence
-     strength (no forced single-cause `because`); openers vary; no standalone
-     "this" or ambiguous cross-paragraph "the same"; no comma splices or
-     dangling modifiers;
-   - the format and language conventions in [references/document-types.md](references/document-types.md) and [references/form-and-format.md](references/form-and-format.md), or the course's or
-     journal's own;
-   - an AI-use statement where one is expected.
+6. Check before delivering:
+   - **Scope and summary:** The title specifies scope, and the summary is
+     informative, quantitative, and self-contained.
+   - **Macro coherence and certainty:** The reverse outline reads cleanly,
+     every topic sentence covers its full paragraph, heading and list depth
+     stay ≤ 3, and the conclusion adds no new evidence while conserving
+     body-text certainty.
+   - **Figures and tables:** Every figure and table is referenced before it
+     appears, with captions in the right place.
+   - **Grounding:** Every number has a unit and source, every citation is
+     verified, no content is invented, and missing items use `[placeholder]`.
+   - **Sentence craft:** Mean length stays under 20 words without choppy
+     simple-sentence stacks, core claims sit in main clauses, connectors match
+     evidence strength, openers vary, and lists replace inline semicolon chains
+     without parenthetical overload.
+   - **Reference and mechanics:** No standalone "this", ambiguous
+     cross-paragraph "the same", comma splices, or dangling modifiers.
+   - **Conventions and disclosure:** Matches [references/document-types.md](references/document-types.md), [references/form-and-format.md](references/form-and-format.md) (or the venue's guide), and includes an AI-use statement when expected.
 
 ## 9. Projects that run over several sessions
 
@@ -470,49 +477,4 @@ style and pure-black (or single-accent) palette.
 
 ## Sources
 
-The text paraphrases the sources. It reproduces no text or templates from them.
-
-- M. Alley, *The Craft of Scientific Writing*, 4th ed., Springer, 2018
-  (Lessons 1–10, Appendices A–D).
-- E. R. Tufte, *The Visual Display of Quantitative Information* (2nd ed.,
-  Graphics Press, 2001) and *Beautiful Evidence* (Graphics Press, 2006):
-  data-ink ratio, direct labeling, small multiples, and high-density technical
-  briefs.
-- M. Alley, H. Hobrom, and S. Sijwali, "Three Stylistic Weaknesses of AI
-  Writing in Engineering Documents and Prompts to Address Those Weaknesses,"
-  extended abstract, 2026 ASEE St. Lawrence Regional Conference, Ithaca, NY,
-  25 April 2026, summarized at
-  <https://www.craftscicom.org/chatgpt_style_summaries.html>. The §4 figures
-  come from this study.
-- craftscicom.org: Writing; Emails and Letters; Professional Email Format;
-  Professional Letter Format; Reports; Sample Report Format; Design Reports;
-  Laboratory Reports; Research Papers; Grammar Refresher, Grammar,
-  Punctuation, Usage, Grammar Glossary; AI Writing; Strong Examples of AI
-  Writing; Writing Styles of AI; Writing Style of Claude; Writing Style of
-  ChatGPT; Faculty Quotations: AI Writing.
-- M. Alley, sentence-variety handout; model design report (Penn State
-  ME 340); Penn State engineering writing workbooks (sample abstract,
-  laboratory reports, documentation).
-- G. M. Whitesides, "Whitesides' Group: Writing a Paper", *Advanced
-  Materials* 16(15), 2004.
-- Argonne National Laboratory, *Communicating Science* ("Mapping Out Your
-  Science Report" and "Guide to Formatting Research Reports").
-- MIT Communication Lab (NSE, ChemE, CEE, MechE CommKits) and MIT NSE
-  22.THT (*Undergraduate Thesis Tutorial*, OCW).
-- K. M. Hanson (LANL, ret.), "Writing for Publication" workshop slides.
-- Nature Portfolio, editorial policy on artificial intelligence.
-
-The case studies and the failure table in §9 draw on these sources. Full links
-and the caveats are in [references/ai-research-workflow.md](references/ai-research-workflow.md).
-
-- A. Gupta, "Effective and cautious use of AI for research," 2026, and the
-  associated preprint on AI-assisted analytical theory.
-- M. D. Schwartz, "Vibe physics: The AI grad student," 2026.
-- M. Zimmer, N. Pelleriti, C. Roux, and S. Pokutta, "The Agentic Researcher,"
-  2026.
-- T. Tao, "On writing," and "Terence Tao on AI in mathematics (and beyond),"
-  2026. The latter is a curated summary drafted with AI and reviewed by Tao.
-- H. Cohn, "The technical debt of AI-generated mathematics," 2026, and
-  "Advice for amateur mathematicians on writing and publishing papers."
-- R. Webb, "How AI does, and does not, change the way I do math," 2026.
-- D. Koukoulopoulos, "A CERN for AI-assisted science?" 2026.
+Full bibliographic attributions for Alley, Tufte, Nature Portfolio, and the AI-assisted research case studies are in [references/sources.md](references/sources.md).

@@ -2,7 +2,12 @@
 
 Agent entry point: `SKILL.md`. Full rules: `references/rules.md`. Unified CLI: `scripts/fs.py` (stdlib-only Python 3.11+, invoked via `uv`).
 
-This skill implements a modern four-zone file system built around **infrastructure boundaries** (`inbox`, `dev` formal projects + lightweight `labs/`, `files` personal library + offline archive `_catalog/`, and `private` sensitive vault), **centralized chronological logs**, **multi-drive / travel-drive backups**, and **Git-first AI Agent collaboration**.
+This skill implements a modern four-zone file system built around **infrastructure boundaries**, **centralized chronological logs**, **multi-drive / travel-drive backups**, and **Git-first AI Agent collaboration**:
+
+- `inbox` — unsorted staging and short-lived drops
+- `dev` — formal Git projects and lightweight `labs/`
+- `files` — personal library and offline archive `_catalog/`
+- `private` — sensitive vault
 
 It is advisory by default: it inspects first, proposes exact paths or `--dry-run` plans, and only creates, moves, deletes, or archives files after explicit user confirmation.
 
@@ -12,7 +17,7 @@ It is advisory by default: it inspects first, proposes exact paths or `--dry-run
 ~/dev/personal/agentic/skills/file-system/
 ```
 
-Loaded directly in place by both Pi (`~/.pi/agent/settings.json` under `packages`) and Antigravity CLI (`~/.gemini/config/skills.json`). Do not copy this directory into `~/.pi/agent/skills/file-system`, `~/.agents/skills/file-system`, or `~/.gemini/config/skills/file-system`.
+Loaded directly in place by Pi via `~/.pi/agent/settings.json` under `packages` and by Antigravity CLI via `~/.gemini/config/skills.json`. Do not copy this directory into `~/.pi/agent/skills/file-system`, `~/.agents/skills/file-system`, or `~/.gemini/config/skills/file-system`.
 
 - **Pi:** edit here and run `/reload`; invoke with `/skill:file-system <request>`.
 - **Antigravity CLI:** edit here and start a new turn or session.
@@ -37,7 +42,7 @@ Loaded directly in place by both Pi (`~/.pi/agent/settings.json` under `packages
 
 ## Optional per-device config
 
-Copy `templates/config.example.json` to `~/.config/file-system/config.json` to set each device's `role` (`hub | personal | office`), `archive_root` (e.g. external drive path), `log_dir`, and `restic_log`. All CLI subcommands still work without a config file.
+Copy `templates/config.example.json` to `~/.config/file-system/config.json` to configure per-device `role` (`hub`, `personal`, or `office`), `archive_root`, `log_dir`, and `restic_log`. All CLI subcommands still work without a config file.
 
 ## Test & Verify
 

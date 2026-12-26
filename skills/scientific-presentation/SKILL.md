@@ -49,11 +49,11 @@ aren't on Typst Universe yet, so check before building:
    `#import "@preview/sci-propos-presentation:0.2.0": *` then
    `#show: presentation-theme`. If it fails with "package not found", look for
    a `sci-propos` checkout in the user's folders and run
-   `./scripts/install-local.sh` from its root (macOS/Linux symlinks `core/`,
-   `presentation/`, `writing/`, and `poster/` into Typst's local
-   `preview/sci-propos-<name>/0.2.0/` folder; on Windows, copy or symlink them
-   to `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.2.0\`). Ask before
-   modifying system folders.
+   `./scripts/install-local.sh` from its root. On macOS/Linux, that script
+   symlinks `core/`, `presentation/`, `writing/`, and `poster/` into Typst's
+   local `preview/sci-propos-<name>/0.2.0/` folder; on Windows, copy or symlink
+   them to `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.2.0\`. Ask
+   before modifying system folders.
 2. **PowerPoint templates** are in the checkout's `powerpoint/` folder, built
    and validated in pure Python (`uv run --with python-pptx ...`).
 3. **Nothing found?** Ask the user for the repository. If they prefer, build
@@ -90,11 +90,13 @@ and files don't already tell you.
   the same session and must **not** be expanded in this deck.
 - **Length:** minutes, hard or soft limit, and time for questions.
 - **Central message:** the one sentence the audience should remember.
-- **Format, language, emphasis mode, and style:** Typst, PowerPoint, or Beamer;
-  `en` or `zh-Hans`; sans (default) or serif; body emphasis mode — **pure
-  grayscale (default)** vs. **grayscale frame + surgical low-saturation
-  semantic emphasis (opt-in)**; optional institutional accent color for the
-  external bottom-left identity footer.
+- **Format, language, emphasis mode, and style:**
+  - **Format & locale:** Typst, PowerPoint, or Beamer; `en` or `zh-Hans`; sans
+    (default) or serif.
+  - **Emphasis & identity accent:** **pure grayscale (default)** vs.
+    **grayscale frame + surgical low-saturation semantic emphasis (opt-in)**,
+    plus an optional institutional accent color for the external bottom-left
+    identity footer.
 - **Placeholders:** presenter, affiliation, date, optional top-right and/or
   independent bottom-left logo, photos, and data the presenter will supply.
   Never invent private details or fabricated numbers; keep reusable files free
@@ -279,13 +281,16 @@ Choose the visual or structural form that maximizes data-ink ratio:
   directly to the cited claim or figure, formatted cleanly (`Author, Journal
   vol, pages (year)`). Reserve full reference lists for `bibliography-slide`
   when needed.
-- **Anti-AI-chrome rules:** enforce a hard **`≥ 16 pt` floor** on all body
-  text and table cells (cut `< 16 pt` gray notes and redundant parenthetical
-  glosses, and split inline comma/semicolon lists into bullets); do not draw
-  horizontal title rules unless requested (`title-rule: false` default); do
-  not wrap bullets in tinted cards, colored side-stripe boxes, dashed frames,
-  or pill tags; do not leave placeholder boxes or verbose instructional text
-  on slides.
+- **Anti-AI-chrome rules:**
+  - **Readability & list depth:** enforce a hard **`≥ 16 pt` floor** on all
+    body text and table cells, cut `< 16 pt` gray notes and redundant
+    parenthetical glosses, split inline comma/semicolon lists into bullets, and
+    keep list nesting at ≤ 2 levels (`Peer`) or 1 level (`Broad`).
+  - **No decorative chrome:** do not draw horizontal title rules unless
+    requested (`title-rule: false` default), and never wrap bullets in tinted
+    cards, colored side-stripe boxes, dashed frames, or pill tags.
+  - **Clean canvas:** never leave placeholder boxes or verbose instructional
+    text on slides.
 
 ### 5.3 Facts, data, and visual integrity
 
@@ -425,10 +430,10 @@ Visual discipline:
     wireframes decoupled from outside explanations, matching-font `Symbol
     Meaning` legends beside equations, and native syntax-highlighted code
     (or editable OMML / serif math in PowerPoint).
-11. Typography and geometry match [references/visual-style.md](references/visual-style.md);
-    no top-level `#set` leaks across slides; PowerPoint builds pass
-    `powerpoint/source/validate.py` (and preserve user edits via in-place
-    patching when iterating on a manually adjusted `.pptx`).
+11. Typography and geometry match [references/visual-style.md](references/visual-style.md),
+    with no top-level `#set` leaks across slides. PowerPoint builds pass
+    `powerpoint/source/validate.py` and preserve user edits via in-place
+    patching when iterating on a manually adjusted `.pptx`.
 
 Script and facts:
 12. Every slide has a speaker note (or cue-sheet entry), timing, and cue

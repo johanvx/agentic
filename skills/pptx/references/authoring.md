@@ -36,14 +36,20 @@ Run `uv run --no-project --with python-pptx tmp/pptx-task.py facilities-update.p
 
 ## Keep it editable and readable
 
-Use real paragraphs for lists; size and align text boxes to the chosen canvas. Prefer native PowerPoint charts for supported chart types (`CategoryChartData` and `slide.shapes.add_chart()`), with units, labelled axes, and the user's verified data. Tables or diagrams may work better than a crowded chart; rasterized charts are a last resort when editability matters. Include meaningful headings and source context on the slide or in notes. Fonts are not automatically embedded by naming them: check availability and leave room for substitution in the user's editor.
+Design slides so the user can edit every element cleanly in PowerPoint:
 
-Pictures inserted with `slide.shapes.add_picture()` must come from an authorized asset; document image credits when required. Avoid external asset services unless the user approves. A PDF or image pasted as a full-slide background is not an editable deck. Keep contrast and typography readable at presentation size and vary layouts to fit the argument rather than applying one decorative template to every slide.
+- **Native text and charts:** Use real paragraphs for lists, size and align text boxes to the chosen canvas, and prefer native PowerPoint charts (`CategoryChartData` and `slide.shapes.add_chart()`) with units, labeled axes, and verified data. Choose tables or diagrams over crowded charts, and treat rasterized charts as a last resort when editability matters.
+- **Font availability:** Naming a font in `python-pptx` does not embed it in the file. Check font availability on the target machine and leave room for font substitution in the user's editor.
+- **Authorized images and real editability:** Pictures inserted with `slide.shapes.add_picture()` must come from authorized assets, with image credits documented when required. Avoid external asset services without approval, and never paste a full-slide PDF or image as a background while calling the result an editable deck.
+- **Readable visual hierarchy:** Include meaningful headings and source context on the slide or in speaker notes, keep contrast and typography legible at projection size, and vary layouts to match each slide's argument.
 
 ## Edit a copy, not the ZIP
 
-Load a regular `.pptx` with `Presentation(input_path)`, target the intended slide and shape, and save to a new path. Replacing `shape.text` or `shape.text_frame.text` clears its existing paragraphs and run-level formatting. For a small text substitution, inspect the paragraphs and runs and edit the correct run if possible; phrases split across runs need a considered approach, not blanket string replacement. Check groups, tables, charts, speaker notes, and master-derived elements before claiming a slide is fully updated.
+Make targeted high-level edits rather than raw XML surgery:
 
-`python-pptx` has a public API to append new slides but not a general, fidelity-preserving API to duplicate, reorder, or combine arbitrary slides across presentations. Don't copy slide XML or delete relationship parts by hand for a routine request; those operations can break links to layouts, notes, charts, and media. If exact duplication or complex template surgery is required, discuss using PowerPoint or another independently tested tool. A `.potx` template and legacy `.ppt` need a verified conversion or compatible application, not just a renamed extension.
+- **Preserve run-level formatting:** Load a regular `.pptx` with `Presentation(input_path)`, edit the target slide and shape, and save to a new path. Assigning `shape.text` or `shape.text_frame.text` clears existing paragraphs and run-level styling, so inspect paragraphs and runs for small text substitutions.
+- **Check non-obvious containers:** Inspect groups, tables, charts, speaker notes, and master-derived elements before claiming a slide is fully updated.
+- **Respect `python-pptx` API limits:** `python-pptx` can append new slides, but it has no fidelity-preserving public API to duplicate, reorder, or combine arbitrary slides across decks. Do not copy slide XML or delete relationship parts by hand, because manual ZIP edits break links to layouts, notes, charts, and media.
+- **Handle templates and legacy formats properly:** A `.potx` template or legacy `.ppt` file needs a verified conversion or compatible application, not a renamed file extension. If exact duplication or complex template surgery is needed, discuss using PowerPoint or another tested tool.
 
 Public documentation: [python-pptx presentations](https://python-pptx.readthedocs.io/en/latest/user/presentations.html), [slides and layouts](https://python-pptx.readthedocs.io/en/latest/user/slides.html), [charts](https://python-pptx.readthedocs.io/en/latest/user/charts.html), and [speaker notes](https://python-pptx.readthedocs.io/en/latest/user/notes.html).

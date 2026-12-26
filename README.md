@@ -1,6 +1,6 @@
 # Agentic
 
-skills, extensions, and other agent-related files for [Antigravity CLI](https://antigravity.google/) (`agy`) and [Pi]
+Skills, extensions, and other agent-related files for [Antigravity CLI](https://antigravity.google/) (`agy`) and [Pi].
 
 [Pi]: https://github.com/earendil-works/pi
 
@@ -20,7 +20,7 @@ Mount `skills/` directly in place via `~/.gemini/config/skills.json` (zero copy,
 }
 ```
 
-Use `"include_only"` or `"exclude"` inside the entry to load a subset of skills. Do **not** mount `extensions/subagent/skills` in Antigravity CLI (Antigravity has native subagent tools).
+Use `"include_only"` or `"exclude"` inside the entry to load a subset of skills. Do **not** mount `extensions/subagent/skills` in Antigravity CLI: Antigravity has native subagent tools, and `extensions/subagent` is kept only as a legacy Pi extension.
 
 ### Pi
 
@@ -64,16 +64,16 @@ name and the `SKILL.md` frontmatter `name` must match.
 
 | Skill | When to use it |
 | --- | --- |
-| [commit-writing](skills/commit-writing/SKILL.md) | Draft or review Conventional Commit messages; commit only on explicit request. |
+| [commit-writing](skills/commit-writing/SKILL.md) | Draft or review Git commit messages (matching repository conventions or defaulting to Conventional Commits); commit only on explicit request. |
 | [docx](skills/docx/SKILL.md) | Read, create, or edit Word documents. |
 | [file-system](skills/file-system/SKILL.md) | Apply the four-zone file system to projects, records, names, and backups. |
 | [paper](skills/paper/SKILL.md) | Run six gated stages for an ANE/PNE reactor physics manuscript, from literature matrix to DOCX and `elsarticle` build. |
 | [pdf](skills/pdf/SKILL.md) | Inspect, create, or modify PDFs, forms, and scans. |
 | [pptx](skills/pptx/SKILL.md) | Read, author, or edit PowerPoint decks. |
 | [pr-writing](skills/pr-writing/SKILL.md) | Draft PR/MR descriptions without publishing a PR. |
-| [scientific-poster](skills/scientific-poster/SKILL.md) | Plan, build, and review assertion-evidence posters in Typst or PowerPoint. |
-| [scientific-presentation](skills/scientific-presentation/SKILL.md) | Plan, build, and review assertion-evidence talks in Typst, PowerPoint, or Beamer. |
-| [scientific-writing](skills/scientific-writing/SKILL.md) | Draft, revise, and proofread scientific and engineering documents in Alley's style, with grammar, format, and proofreading guidance. A journal manuscript goes through the `paper` skill. |
+| [scientific-poster](skills/scientific-poster/SKILL.md) | Plan, build, and review minimalist Swiss-grid posters (Tufte visual discipline, traditional or conclusion-headed) in Typst or PowerPoint. |
+| [scientific-presentation](skills/scientific-presentation/SKILL.md) | Plan, build, and review minimalist, message-driven talks (Tufte visual discipline + Alley structure, `Peer`/`Broad` tiers) in Typst, PowerPoint, or Beamer. |
+| [scientific-writing](skills/scientific-writing/SKILL.md) | Draft, revise, and proofread scientific and engineering documents combining Alley's clear writing with Tufte's zero-chrome typography. A journal manuscript goes through the `paper` skill. |
 | [skill-development](skills/skill-development/SKILL.md) | Create, review, or improve Agent Skills for Antigravity CLI and Pi. |
 | [tandem](skills/tandem/SKILL.md) | Run understanding-first pairing workflows with explicit roles, phase gates, and diff-first reviews. |
 | [tmux](skills/tmux/SKILL.md) | Work with tmux panes, including authenticated SSH shells. |

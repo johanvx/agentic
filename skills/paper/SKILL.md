@@ -40,7 +40,9 @@ An empty repository with only `AGENTS.md` is a stage-00 problem: fill the `[...]
 5. **Do not start stage 05 on your own initiative.** Revision mutates the manuscript, so it starts only from an explicit user request. Stage 04 is read-only and may run when the user asks for a check.
 6. **The audit must not inherit drafting context.** Run stage 04 in a fresh session or delegate it to an isolated subagent (`invoke_subagent` on Antigravity CLI, or `subagent` on Pi). Never run the audit inline in the session that just wrote the draft, and warn the user when such a review is biased.
 7. **Stage 06 never edits prose.** Builds and comment extraction are mechanical.
-8. **Global prose, discourse, and terminology hygiene.** All prose in stages 01–05 must follow `references/ane_pne_style_policy.md` §3–§4 (no English/Chinese AI-slop, verified ANE/PNE terminology, Given–New cohesion, full-paragraph topic sentences, precise logical connectors, and certainty conservation across sections) and `references/storytelling_and_naming_checklist.md` §5 (no cross-domain terminology collisions). Heavy gate checks (prose metrics, full audit) run at stage 03 handoff, stage 04, and stage 05 `--pass 3`, but clean domain prose applies from stage 01 onward.
+8. **Global prose, discourse, and terminology hygiene.** Apply clean domain prose from stage 01 onward, with heavy gate checks running at stage 03 handoff, stage 04, and stage 05 `--pass 3`:
+   - Follow `references/ane_pne_style_policy.md` §3–§4 for anti-AI-slop rules, verified ANE/PNE terminology, Given–New cohesion, full-paragraph topic sentences, precise connectors, and certainty conservation.
+   - Follow `references/storytelling_and_naming_checklist.md` §5 to avoid cross-domain terminology collisions.
 
 The full contract, including the repository layout, the Elsevier invariants, and the ID syntax, is in `references/manuscript-contract.md`. Copy it to `<paper repo>/AGENTS.md` when the repository has none, and fill its `[...]` fields once per manuscript.
 
@@ -71,7 +73,11 @@ bash "$BASE/scripts/build_docx.sh" paper/draft.md paper/build/draft_v1.docx
 
 Check the toolchain once per session with `command -v pandoc pandoc-crossref pdftotext`. `pdftotext` comes from Poppler.
 
-The DOCX build looks for `assets/ane_style_template.docx` and `assets/elsevier-with-titles.csl` inside the skill directory (neither ships with the skill). On the first build, `build_docx.sh` generates the template with `scripts/make_ane_template.py` and attempts a one-time download of the Elsevier CSL (~5 KiB, CC BY-SA 3.0). When the skill directory is not writable (for example inside a workspace-scoped terminal sandbox), the script automatically falls back to `<output_dir>/.paper-assets/` inside the paper repository; without network access it proceeds with Pandoc's default citation style and prints a warning. Ask before writing generated assets into the skill directory or making network calls unless the user already approved it.
+Keep these first-build asset behaviors in mind when running `build_docx.sh`:
+
+- **Generated assets:** Neither `assets/ane_style_template.docx` nor `assets/elsevier-with-titles.csl` ships with the skill. On the first build, `build_docx.sh` generates the DOCX template via `scripts/make_ane_template.py` and attempts a one-time download of the Elsevier CSL (~5 KiB, CC BY-SA 3.0).
+- **Sandbox and offline fallbacks:** When the skill directory is read-only, the script falls back to `<output_dir>/.paper-assets/` inside the paper repository. Without network access, it continues with Pandoc's default citation style and prints a warning.
+- **Approval boundary:** Ask before writing generated assets into the skill directory or making network calls unless the user already approved it.
 
 ## Session mechanics
 
@@ -79,8 +85,8 @@ The DOCX build looks for `assets/ane_style_template.docx` and `assets/elsevier-w
 - **Fresh-context audit.** Delegate to a fresh-context subagent (`invoke_subagent` with `TypeName: "self"` on Antigravity CLI, or `subagent` on Pi). The prompt carries only repository paths, the audit mode, and the audit request—no drafting history. A child run costs a model call, so name the cost and wait for the user to accept.
 - **One stage at a time.** State the stage plan in one line and keep one stage in progress. A full pass spans several stages, so do not open the next stage before the current gate passes.
 - **Deliverables.** Report the absolute path of each file the user must open: DOCX, LaTeX, and submission-pack files. Do not paste a compiled manuscript into the reply.
-- **Reporting.** End each stage with the artifacts written, the quality gate result, and the single next action. Reply in the user's language. The manuscript (`paper/draft.md`) stays in English; by default, `paper/outline.md` is a concise single-language overview (Chinese-primary or English-primary, retaining bilingual pairs for newly proposed and key domain concepts), with full bilingual paragraph storyboards used only when explicitly requested.
-- **Skill edits.** This skill is loaded in place (via `~/.gemini/config/skills.json` on Antigravity CLI and `~/.pi/agent/settings.json` on Pi; run `/reload` in Pi after editing). Do not copy the skill to another directory.
+- **Reporting.** End each stage with the artifacts written, the quality gate result, and the single next action, replying in the user's language. Keep `paper/draft.md` in English. By default, write `paper/outline.md` as a concise single-language overview (Chinese-primary or English-primary) that keeps bilingual pairs for newly proposed and key domain concepts; produce a full bilingual paragraph storyboard only when explicitly requested.
+- **Skill edits.** Both Antigravity CLI (`~/.gemini/config/skills.json`) and Pi (`~/.pi/agent/settings.json`) load this skill in place. Do not copy the skill to another directory; run `/reload` in Pi after editing.
 
 ## Dependencies
 
