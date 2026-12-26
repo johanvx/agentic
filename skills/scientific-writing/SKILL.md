@@ -125,9 +125,13 @@ and compared the AI summaries with the originals. The AI sentences were longer
 revision it proposes, meets these targets:
 
 1. **Mean sentence length under 20 words**, with real variety: some of 10
-   words, some of 25.
+   words, some of 25. Do **not** stack 4–6 choppy simple sentences when they
+   carry a contrast, concession, or causal link—combine related clauses so the
+   logical hierarchy stays visible.
 2. **Short, plain words.** Prefer verbs to abstract nouns: "identify", not
-   "identification"; "portable", not "portability".
+   "identification"; "portable", not "portability" (while keeping concise
+   shell nouns such as "this increase" or "these constraints" when they
+   compress prior information for cohesion).
 3. **Vary the openers.** At most about half the sentences start with the
    subject. Use the openers of §5.5, choosing the one that states the real
    link: cause, contrast, purpose, time.
@@ -166,9 +170,15 @@ EOF
 - Avoid needless complexity: unexplained abbreviations, long noun stacks,
   words such as "utilize" for "use".
 
-### 5.2 Ambiguity
+### 5.2 Ambiguity, reference, and shell nouns
 
-- Never let **"this"** stand alone: write "this result", "this method".
+- Never let **"this"** or **"these"** stand alone: pair them with a **shell
+  (carrier) noun** that summarizes the preceding specifics ("this increase",
+  "this bottleneck", "these estimates") to tighten cohesion.
+- **Cross-paragraph reference boundary:** never rely on vague anaphors such as
+  "the same ..." or an unanchored "also" across a paragraph break, subheading,
+  or intervening sentence on another topic—name the referent explicitly or
+  write one self-contained clause.
 - Place **"only"** next to what it limits.
 - Use **"it"** sparingly, and only when the antecedent is clear.
 - Put a **comma after an introductory phrase or clause**.
@@ -183,13 +193,38 @@ EOF
   "because". Challenge every *-ability*, *-ize*, *-ization*.
 - Don't call anything "obvious" or "clearly".
 
-### 5.4 Begin with the familiar
+### 5.4 Begin with the familiar (Given–New and entity anchoring)
 
-Each first sentence orients the reader and also takes a step forward.
-Define unavoidable unfamiliar terms. Map long sections. Anchor
-illustrations in something the reader knows.
+Follow **Given–New (Theme–Rheme)** progression: open each sentence with
+familiar context from the previous sentence or shared domain knowledge, and
+place new information at the end. Define unavoidable unfamiliar terms at first
+use, map long sections, and anchor illustrations in what the reader already
+knows. When a document uses recurring identifiers across sections (for example,
+hardware models paired with architecture generations, benchmark parameters, or
+measurement tools), anchor the mapping once at first appearance so later
+sections never introduce an unanchored alias.
 
-### 5.5 Connecting ideas
+### 5.5 Sentence organization and connecting ideas
+
+Apply a **four-step sentence rule** before accepting any complex sentence:
+
+1. **Put the core claim in the main clause.** Never bury the main finding or
+   primary reason inside a non-restrictive `which` clause or a flat `and` verb
+   chain; demote background actions and methods to prepositional phrases,
+   `by -ing`, `to`-infinitives, or past-participle modifiers.
+2. **Match the connector to the actual relation.** Strictly distinguish
+   **cause** (`because`), **purpose or design choice** (`to serialize ...`),
+   **concession** (`although`, `despite`), **contrast** (`whereas`, `in
+   contrast`), and **partial/contributing attribution** (`helped limit`, `may
+   help explain`). Never force `because` for an engineering design choice or
+   one contributing factor among several, and never fabricate logic not
+   supported by the evidence.
+3. **Post-modify long modifiers and make implicit links explicit.** Place long
+   relative, participial, or prepositional modifiers *after* the head noun
+   rather than stacking pre-modifiers; state implicit cause, purpose, or
+   contrast explicitly instead of juxtaposing bare facts.
+4. **Check boundaries.** Verify logical subjects (no dangling modifiers),
+   modifier attachment, and split overcrowded sentences.
 
 Begin each sentence so it links to the one before. Sentence openers that
 make connections (Alley's handout):
@@ -205,7 +240,7 @@ a result, consequently); **pause** (in other words, for example, in
 particular, likewise); **reversal** (however, in contrast, conversely, that
 said, granted, alternatively).
 
-### 5.6 Organization
+### 5.6 Organization, paragraph coherence, and IMRaD boundaries
 
 - **Title:** specifies the scope: the field first, then what separates the
   work from others. Keep the small words that show relations. Name special
@@ -215,11 +250,29 @@ said, granted, alternatively).
   matters (show it: for curiosity-driven work, raise the question), the
   background needed (in research, a literature review that credits others
   and shows the gap), and a map of the document.
-- **Middle:** logical and persuasive; stages in groups of two to four;
-  parallel headings; never a lone subsection; paragraphs mostly 7–11
-  lines, none over 15; each paragraph opens with its point.
-- **Conclusion:** summarises the middle and looks ahead; no new evidence.
-  It reaches a plateau, not a peak.
+- **Middle and paragraph coherence:** logical and persuasive; stages in groups
+  of two to four; parallel headings; never a lone subsection; paragraphs mostly
+  7–11 lines, none over 15. Open every paragraph with a **topic sentence**
+  (`Topic + Controlling Idea`) whose scope covers the *entire* paragraph—avoid
+  broad macro-background openers before pivoting, and never let a narrow topic
+  sentence omit a second topic introduced later in the same paragraph. Check
+  macro flow with a **reverse outline** (extracting each paragraph's topic
+  sentence or each section's one-line claim and reading it alone).
+- **IMRaD section boundaries and tense:**
+  - *Methods:* reproducibility-first, no findings mixed in; when
+    forward-referencing a later Results figure or table to explain a protocol,
+    keep the main clause on the *method* rather than making the Results table
+    the subject.
+  - *Results vs. Discussion:* separate objective measurements from mechanistic
+    interpretation; state limitations without undermining authority.
+  - *Conclusion:* summarises the middle and looks ahead; **no new data, new
+    claims, or citations**; reaches a plateau, not a peak. Enforce **certainty
+    conservation**: never upgrade hedged body claims (e.g., "point to", "helped
+    limit") into unqualified absolutes ("limited", "proved") in the abstract or
+    conclusions.
+  - *Tense discipline:* use past tense for executed procedures and empirical
+    measurements, and present tense for permanent mathematical/hardware
+    definitions or general takeaways; stay consistent within each scope.
 
 ### 5.7 Emphasis and summaries
 
@@ -266,15 +319,17 @@ Read the targeted reference before drafting a specific document type, auditing g
 1. **Ask what kind of review** if unclear: a light proofread, a style
    edit, or a full review. Respect the author's voice; never rewrite
    silently.
-2. **Read in passes:** content and organization (title, summary,
-   introduction, headings, conclusion, illustrations), then style (§5),
-   then form in the order grammar → punctuation → usage ([references/form-and-format.md](references/form-and-format.md)), then format.
-   Report the most serious problems first.
-3. **Name the rule in every comment**, in brackets, then one sentence of
-   explanation and a suggested fix:
-   "Run-on (comma splice) [grammar]: two independent clauses joined by a
-   comma. Suggest: '…applications: engineers use it to design heat
-   exchangers.'"
+2. **Read in passes and tier by priority:** (1) **High priority** — macro
+   coherence (reverse outline, topic-sentence scope), IMRaD section boundaries,
+   Given–New / entity anchoring, and cross-section certainty conservation;
+   (2) **Medium priority** — sentence focus (core claim in main clause),
+   explicit logical relations (no forced single-cause `because`), and cohesion
+   (shell nouns, combining choppy simple sentences); (3) **Low priority** —
+   register, precision, grammar → punctuation → usage ([references/form-and-format.md](references/form-and-format.md)), and format.
+3. **State reason, method, and full before/after sentences:** name the rule in
+   every item, explain the issue and revision method concisely, and show the
+   **full original sentence(s) and full revised sentence(s)** side by side so
+   the author can judge logical strength and scope directly.
 4. **Return the review in the file's own format:**
    - **.docx:** Word comments anchored to the words concerned
      (python-docx 1.2: split the problem into its own run, then
@@ -285,8 +340,11 @@ Read the targeted reference before drafting a specific document type, auditing g
      short list of findings by line in the reply.
    - **Google Docs:** suggestions or comments through the connected app,
      if there is one.
-   - **Pasted text:** a list of findings in the reply, then a corrected
-     version only if asked.
+   - **Pasted or section-by-section text (including redacted drafts):** return
+     the priority-tiered list with full before/after sentences in the reply;
+     for multi-section reviews done one section at a time, establish a short
+     reverse outline upfront, track cross-section terminology and certainty
+     across turns, and review the abstract/summary last.
 5. **Check your own suggestions** against §4: they must be shorter and
    plainer, not longer.
 6. **Summarize** the review in a few lines: the main patterns (for
@@ -318,7 +376,7 @@ AI-assisted drafts fail in characteristic ways. Check these before a style pass:
   record and the question statement named in §9.
 - **Find zombie sections**, repeated paragraphs, and notation that drifted.
 - **Compare the abstract, results, and conclusion.** They must report the same
-  numbers and scope.
+  numbers, scope, and certainty (hedging strength).
 - **Ask for a line-by-line check** and repeat it. A model that says "verified"
   has not necessarily checked.
 - **Ask an independent reader.** AI review does not replace a coauthor or a
@@ -350,14 +408,18 @@ workflow below.
 6. Check, before delivering:
    - the title specifies the scope; the summary is informative, with
      numbers, and stands alone;
-   - the first sentence of each section orients and takes a step; the
-     conclusion adds no new evidence;
+   - the reverse outline reads coherently; every paragraph's topic sentence
+     covers the full paragraph; the conclusion adds no new evidence and
+     conserves body-text certainty;
    - every figure and table is mentioned before it appears, with captions
      in the right place;
    - every number has a unit and a source; every citation is verified; no
      invented content; placeholders are marked;
-   - sentences average under 20 words; openers vary; no standalone "this";
-     no comma splices or dangling modifiers;
+   - sentences average under 20 words without choppy simple-sentence stacks;
+     core claims sit in main clauses; logical connectors match evidence
+     strength (no forced single-cause `because`); openers vary; no standalone
+     "this" or ambiguous cross-paragraph "the same"; no comma splices or
+     dangling modifiers;
    - the format and language conventions in [references/document-types.md](references/document-types.md) and [references/form-and-format.md](references/form-and-format.md), or the course's or
      journal's own;
    - an AI-use statement where one is expected.
@@ -405,11 +467,6 @@ style and pure-black (or single-accent) palette.
 
 `docx` handles complex Word edits, tracked changes, and comments. Use it for a
 `.docx` that needs more than a text edit.
-
-`ste-writing` applies ASD-STE100 sentence limits and a checker to the same prose.
-Use it after the evidence and structure are in place, not as a substitute for them.
-(In Pi, when the optional `output-discipline` extension is loaded, `/discipline check` runs that
-checker on the last reply.)
 
 ## Sources
 

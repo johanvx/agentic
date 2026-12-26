@@ -472,8 +472,6 @@ the paper.
   in both languages.
 - Check the journal's structure. Chinese journals often require a Chinese abstract,
   keywords, and a different reference style. The journal wins.
-- If you have the `ste-writing` skill, use it for sentence-level control in both
-  languages.
 
 ### AI prose
 
@@ -492,7 +490,7 @@ the model's memory. "More prose" is not a fix for a missing result.
 1. **Evidence:** every number, figure, and claim traces to `claims.csv` and a check.
 2. **Structure:** title, abstract, introduction, results, discussion, conclusion.
 3. **Paragraphs:** one point per paragraph, claim first, evidence after.
-4. **Sentences:** use `SKILL.md` §5 and, if available, `ste-writing`.
+4. **Sentences:** use `SKILL.md` §5 (core claim in main clause, accurate logical connectors, Given–New cohesion).
 5. **Form:** grammar, punctuation, usage, references, format.
 6. **Policy:** AI-use statement, data statement, funding, conflicts, journal rules.
 
@@ -782,5 +780,3 @@ Checked 2026-11-16. The links are the primary sources used for this reference.
   2026 ASEE St. Lawrence Regional Conference, Ithaca, NY, 25 April 2026, summarized at
   <https://www.craftscicom.org/chatgpt_style_summaries.html>. The sentence-length,
   word-length, and subject-opener figures in `SKILL.md` §4 come from this study.
-
-The ASD-STE100 sentence rules are in the separate `ste-writing` skill.
