@@ -6,7 +6,7 @@ Apply this checklist across **Stage 03** (self-check while drafting `outline.md`
 
 ## 1. Cross-Section & Ground-Truth Consistency (Zero-Tolerance Blockers)
 
-1. **Six-Surface Alignment:** Every recommended method, accuracy figure (pcm, RMS/max power %), scaling ratio, mesh-growth rate, and `Total core-time` saving must agree verbatim across **Abstract, Highlights, Methodology, Results, Discussion, and Conclusions**.
+1. **Six-Surface Alignment & Certainty Conservation:** Every recommended method, accuracy figure (pcm, RMS/max power %), scaling ratio, mesh-growth rate, `Total core-time` saving, and **hedging/certainty level** must agree across **Abstract, Highlights, Methodology, Results, Discussion, and Conclusions**. Never escalate hedged Results/Discussion claims (*point to*, *helped limit*, *may help explain*) into unqualified assertions (*limited*, *proved*) in the Abstract or Conclusions.
 2. **Configuration-to-Metric Binding:** Never pair the accuracy of one configuration or refinement level with the runtime, iteration count, or memory cost of another. Always verify that every summary sentence cites metrics from the *same* case.
 3. **Solver, Physics & Benchmark Regime Fidelity:** Cross-check every stated approximation against `paper/context/01_facts.md` and solver logs:
    - *Spatial & angular discretisation:* Verify flat source (FS) vs. linear source (LS), quadrature order, and CMFD acceleration status. Never describe an LS calculation as using a piecewise-constant source.
@@ -19,7 +19,7 @@ Apply this checklist across **Stage 03** (self-check while drafting `outline.md`
 
 ## 2. Causal & Physical Attribution Verification
 
-1. **Verify Every Causal Claim ("because / due to / driven by"):** Whenever prose explains *why* an error peaks, a curve oscillates, iterations drop, or scaling saturates, check the claimed mechanism quantitatively against geometry, neutronics, or hardware profiles:
+1. **Verify Every Causal Claim & Connector Precision:** Whenever prose explains *why* an error peaks, a curve oscillates, iterations drop, or scaling saturates, check the claimed mechanism quantitatively against geometry, neutronics, or hardware profiles, and match the connector to the actual relation (direct single-factor cause `because` vs. engineering design purpose `to ...` vs. partial/multi-factor attribution `helped limit` / `may help explain`):
    - *Neutronics drivers:* Flux/importance weighting, optical thickness, self-shielding, leakage gradients, spectral shifts, discretisation bias vs. physical-model error.
    - *Numerical & HPC drivers:* Iteration-count reduction vs. per-iteration sweep cost, memory-bandwidth vs. compute ceiling, MPI `Allreduce`/halo communication, NUMA cross-socket traffic, cache locality, or mesh/segment growth.
    - Never guess a geometric cause (such as assuming a mismatch fraction is largest at step 1) without checking whether all steps share the same fractional geometry while flux importance varies.
@@ -54,7 +54,7 @@ Whenever a manuscript introduces new methods, data structures, or workflows (or 
 3. **Numerical Solvers & HPC Vocabulary:** Avoid ambiguous shorthand that collides with standard HPC terminology—such as bare *restart* (which implies disk checkpoint/restart; prefer *sequential warm-start* or *inter-position flux warm-start* for initial-guess reuse), or unqualified *speedup* / *efficiency* without specifying wall-clock vs. `Total core-time`.
 4. **Transport Method Families:** Preserve strict boundaries between *Direct 3D MOC*, *2D/1D coupling*, *nodal methods*, and *Monte Carlo*.
 5. **Single Canonical Form & Spelling:** Lock exactly one term, one acronym, one unit format (`core·h`, `pcm`), and one English spelling variant (British or American) throughout the manuscript. Eliminate silent acronym erosion (e.g., dropping a qualifier mid-paper) and synonym drift (e.g., alternating between *table* and *stack*, or *FSR count* and *flat-source count*).
-6. **Journal-Corpus Verification (ANE / PNE & Domestic Journals):** Before locking key technical terms or titles, search ANE/PNE titles and abstracts (and `04_refs.bib` / domestic journals such as *Nuclear Power Engineering* for Chinese terms) to verify community-standard wording. Reject unattested LLM coinages (e.g., `cusping mitigation` / “尖齿治理”) in favor of established journal usage (`cusping correction`, `cusping treatment`, `decusping`; “尖齿效应修正”, “尖齿效应处理方法”).
+6. **Journal-Corpus Verification (ANE / PNE & Domestic Journals):** Verify key English and Chinese technical terms against ANE/PNE titles/abstracts, `04_refs.bib`, and domestic nuclear-engineering journals per `references/ane_pne_style_policy.md` §3.5; reject unattested LLM coinages.
 7. **Advisor-Decision Record (Outlines):** In the default single-language overview outline, place newly proposed terminology and candidate alternatives in an explicit upfront section (`## 拟请导师重点确认事项`) directly below the title for advisor sign-off before Phase 2 drafting (in optional bilingual storyboard mode, place them in an HTML comment block below the title).
 
 ---

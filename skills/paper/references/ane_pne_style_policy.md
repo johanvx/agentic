@@ -1,6 +1,6 @@
 # ANE / PNE Engineering Style, Anti-AI-Slop & Elsevier Compliance Policy
 
-**Global rule across stages 01–05:** Apply §1–§3 to all prose written in any stage (literature matrix notes, `01_facts.md` claims, `scope.md`, `outline.md`, `draft.md`, and all revision passes) to prevent upstream style drift. Run heavy gate checks (§4–§5) at stage 03 handoff, stage 04 audit, and stage 05 `--pass 3`.
+**Global rule across stages 01–05:** Apply §1–§4 to all prose written in any stage (literature notes, `01_facts.md`, `scope.md`, `outline.md`, `draft.md`, and all revision passes) to prevent upstream style drift. Run heavy gate checks (§5–§6) at stage 03 handoff, stage 04 audit, and stage 05 `--pass 3`.
 
 ---
 
@@ -88,7 +88,44 @@ Before locking any key technical phrase, section title, or newly proposed term i
 
 ---
 
-## 4. Elsevier Mandatory Submission Components (2026 Policy)
+## 4. Discourse, Paragraph & Sentence Discipline
+
+### 4.1 Four-Step Sentence Rule & Logical Precision
+
+1. **Main-clause focus:** Place the core physical claim or causal mechanism in the main clause. Never bury a key reason in a non-restrictive `which` clause or a flat `and` chain; demote methods, conditions, or background to `by -ing`, `to do`, `-ed` participles, or prepositional phrases.
+2. **Connector-to-relation match:** Choose connectors strictly by logical relation:
+   - Direct single-factor cause: `because`, `since`, `due to`;
+   - Engineering choice or purpose: `to ...` (e.g., *To serialize flux updates, the solver locks...*, not *Because...*);
+   - Concession / contrast: `although`, `despite`, `whereas`;
+   - Multi-factor or partial attribution: `helped limit`, `may help explain`, `contributed to`, `point to` — never force single-cause `because` onto an engineering design choice or a multi-factor bottleneck.
+3. **Post-modification & explicit links:** Unpack long pre-modifying noun stacks into post-modifying `of`/participial/relative clauses, and make implicit logical links explicit.
+4. **No choppy simple-sentence stacks:** Keep mean sentence length concise (§6), but do not stack 4–6 short simple sentences that flatten contrasts, concessions, or cause-and-effect chains.
+
+### 4.2 Paragraph Coherence, Given–New & Reference Boundaries
+
+- **Topic Sentence coverage:** Open every paragraph with `Topic + Controlling Idea` covering the *entire* paragraph. If a paragraph addresses two linked topics (e.g., locking and source evaluation), state both in the opener or split the paragraph. Never open with a broad textbook/macro-background sentence.
+- **Given–New & Shell Nouns:** Start each sentence with Given (old/shared) information and place New information at the end. Pair `this`/`these` with an explicit shell noun (*this increase*, *this bottleneck*, *these estimates*) rather than bare `this`.
+- **Cross-paragraph reference boundary:** Never use vague `the same ...` or unanchored `also` across paragraph breaks, subheadings, or intervening sentences on another topic; repeat the concrete referent.
+- **Cross-section entity anchoring:** Anchor recurring entities on first appearance (e.g., map CPU model numbers to microarchitecture generations such as `EPYC 9554 (Zen 4)`, and specify group counts or profiling tools consistently across sections).
+- **Reverse Outline check:** Before finishing a section, extract one claim sentence per paragraph to verify linear narrative progression without jumps or repetition.
+
+### 4.3 IMRaD Boundaries, Certainty Conservation & Tense
+
+- **Methods forward references:** Keep Methods reproducibility-first. When referencing a Results figure or table to define a metric or protocol, keep the main clause focused on the method rather than prematurely reporting results.
+- **Certainty conservation:** Conclusions add no new data, claims, or citations, and must **preserve the hedging strength of Results/Discussion**. Never escalate hedged body claims (*point to*, *may help explain*, *helped limit*) into unqualified assertions (*limited*, *proved*, *demonstrated*) in the Abstract or Conclusions.
+- **Tense discipline:** Use past tense for executed procedures, runs, and empirical observations; use present tense for permanent mathematical/hardware properties and general engineering takeaways.
+
+### 4.4 Chinese Syntactic & Discourse Transfer Pitfalls
+
+Beyond lexical calques (§3.3), check English drafts for four structural transfers from Chinese:
+- **Stacked pre-modifiers** → split with post-modifying `of` / participial / relative clauses;
+- **Serial-verb chains** → promote one main verb and subordinate secondary actions;
+- **Implicit parataxis (意合)** → insert explicit causal, concessive, or contrastive connectors;
+- **Macro-background openers** → cut generic scene-setting and open directly with the specific physical claim.
+
+---
+
+## 5. Elsevier Mandatory Submission Components (2026 Policy)
 
 Include these blocks at the end of `paper/draft.md` (populated or clearly marked for final author sign-off):
 
@@ -125,50 +162,37 @@ _(Reminder: Never use generative AI to synthesize, alter, or enhance numerical r
 
 ---
 
-## 5. Measure the prose, do not eyeball it
+## 6. Measure the prose, do not eyeball it
 
-Run this block on the English text you just wrote, before you claim a polish pass. It reads Markdown, drops code, math, figures, tables, and headings, then prints four numbers. Run it on `paper/draft.md`, never on a Chinese or bilingual `paper/outline.md`.
+Run this check on English `paper/draft.md` (never on Chinese/bilingual `outline.md`) before claiming a polish pass:
 
 ```bash
-md=paper/draft.md   # the file or section to measure
+md=paper/draft.md
 python3 - "$md" <<'PY'
 import re, statistics as st, sys
 from pathlib import Path
 
 text = "\n".join(Path(p).read_text(encoding="utf-8") for p in sys.argv[1:])
-text = re.sub(r"```.*?```", " ", text, flags=re.S)
-text = re.sub(r"\$\$.*?\$\$", " ", text, flags=re.S)
-text = re.sub(r"\$[^$]*\$", " ", text)
-text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
-text = re.sub(r"^\s*\|.*$", " ", text, flags=re.M)
-text = re.sub(r"^\s*#+.*$", " ", text, flags=re.M)
-
+for pat, fl in [(r"```.*?```", re.S), (r"\$\$.*?\$\$", re.S), (r"\$[^$]*\$", 0),
+                (r"!\[[^\]]*\]\([^)]*\)", 0), (r"^\s*\|.*$", re.M), (r"^\s*#+.*$", re.M)]:
+    text = re.sub(pat, " ", text, flags=fl)
 sentences = [s for s in re.split(r"(?<=[.!?])\s+", text) if len(s.split()) > 2]
-if not sentences:
-    sys.exit("no prose found")
+if not sentences: sys.exit("no prose found")
 lengths = [len(s.split()) for s in sentences]
 words = re.findall(r"[A-Za-z][A-Za-z'-]*", text)
 starters = {"the", "this", "these", "a", "an", "it", "we", "our"}
-subject_first = sum(
-    1 for s in sentences if re.split(r"[\s,;:]", s.strip())[0].lower() in starters
-)
-long_sentences = sum(1 for n in lengths if n > 35)
-print(f"{len(sentences)} sentences | mean {st.mean(lengths):.1f} words | "
-      f"letters/word {st.mean(len(w) for w in words):.2f}")
-print(f"over 35 words {long_sentences} ({long_sentences / len(sentences):.0%}) | "
-      f"subject-first {subject_first / len(sentences):.0%}")
+subj = sum(1 for s in sentences if re.split(r"[\s,;:]", s.strip())[0].lower() in starters)
+long_s = sum(1 for n in lengths if n > 35)
+print(f"{len(sentences)} sentences | mean {st.mean(lengths):.1f} words | letters/word {st.mean(len(w) for w in words):.2f}")
+print(f"over 35 words {long_s} ({long_s/len(sentences):.0%}) | subject-first {subj/len(sentences):.0%}")
 PY
 ```
 
-A file that holds only equations or code stops with `no prose found` and exit code 1. That message means empty input, not a failed check.
-
-| Metric | Target | Why |
+| Metric | Target | Rationale (Alley, Hobrom & Sijwali, 2026 ASEE) |
 | :--- | :--- | :--- |
-| Mean sentence length | under 20 words | Alley, Hobrom, and Sijwali measured AI summaries at 22.2 words per sentence against 19.9 in the reports they summarized |
-| Sentences over 35 words | none | One long sentence hides a second claim |
-| Letters per word | watch the trend between drafts | The same study measured 6.1 characters per word for AI text and 4.9 for the reports. This script counts letters, so do not compare its number with those two: reactor-physics terms raise it, and the right comparison is between drafts |
-| Subject-first openers | about half or fewer | In the same study, 85% of the AI sentences began with the subject, which leaves fewer chances to connect sentences |
+| Mean sentence length | < 20 words | Guides conciseness (AI summaries 22.2 vs. source reports 19.9) |
+| Sentences > 35 words | 0 | Long sentences usually hide a second claim |
+| Letters per word | watch draft-to-draft trend | Domain terms inflate absolute value; track reduction across drafts |
+| Subject-first openers | <= 50% | AI text opens subject-first ~85%, weakening sentence-to-sentence links |
 
-The opener count is a rough keyword test. Read the flagged sentences before you rewrite them. Report the four numbers when the user asks for a polish pass, and compare them with the previous draft. A number that moves the wrong way is a reason to look, not a reason to rewrite a correct sentence. **Never sacrifice natural engineering syntax, drop necessary technical qualifiers, or introduce telegraphic / aphoristic *"not X, but Y"* punchlines merely to force mean sentence length below 20 words.**
-
-The study behind these figures rewrote reports from one engineering course and compared the summaries with the originals. It supports the direction of each target, not a hard cutoff for a reactor physics manuscript: M. Alley, H. Hobrom, and S. Sijwali, "Three Stylistic Weaknesses of AI Writing in Engineering Documents and Prompts to Address Those Weaknesses," extended abstract, 2026 ASEE St. Lawrence Regional Conference, Ithaca, NY, 25 April 2026, summarized at <https://www.craftscicom.org/chatgpt_style_summaries.html>.
+Report all four numbers on polish passes and compare against the prior draft. Treat directional drift as a signal to inspect, not a hard cutoff: **never drop technical qualifiers, create choppy simple-sentence stacks (§4.1), or inject telegraphic / *"not X, but Y"* punchlines just to force mean length under 20 words.**

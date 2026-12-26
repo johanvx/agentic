@@ -1,6 +1,6 @@
 # Stage 05 — Surgical minimal-diff revision, backfill and ANE/PNE submission pack
 
-**Read when** `paper/review/audit_report.md`, `paper/review/comments.md`, inline `<!-- AI: ... -->` directives, or open `gap_backlog.md` IDs need a conservative revision of `paper/draft.md` — the single source of truth (SSOT) — for an ANE or PNE manuscript on Direct 3D MOC (CORE-MOC), Monte Carlo (OpenMC), MC–MOC coupling, or pure CPU HPC.
+**Read when** `paper/review/audit_report.md`, `paper/review/comments.md`, inline `<!-- AI: ... -->` directives, or open `gap_backlog.md` IDs need a conservative minimal-diff revision of `paper/draft.md` (SSOT) or `paper/outline.md`.
 
 ## Rules
 
@@ -63,23 +63,20 @@ Run after stage 02 (`Sync`) and stage 01 (`Append`) to resolve `E#`, `F#`, `T#`,
 
 ### `--pass 3`
 
-- **Allowed.** Sentence clarity, active and passive balance, strict Anti-AI-Slop cleanup to `references/ane_pne_style_policy.md`, and generation of the ANE/PNE submission pack to `references/submission_pack_templates.md`:
-  - `paper/submission/highlights.md`: 3 to 5 bullets, each `<= 85` characters including spaces, with exact character counts verified;
+- **Allowed.** Sentence focus, Given–New flow, shell nouns, logical-connector precision, strict Anti-AI-Slop and discourse cleanup per `references/ane_pne_style_policy.md` §3–§4 (without creating choppy simple-sentence stacks or altering hedging/certainty strength), and generation of the ANE/PNE submission pack (`references/submission_pack_templates.md`):
+  - `paper/submission/highlights.md`: 3 to 5 bullets, each `<= 85` characters including spaces, with verified character counts;
   - `paper/submission/cover_letter.md`: tailored to ANE or PNE;
   - `paper/submission/elsevier_statements.md`: CRediT, Competing Interest, Data Availability, and the Elsevier 2026 GenAI Declaration, also synced into `paper/draft.md`;
   - `paper/submission/submission_checklist.md`.
-- **Frozen.** **Hard freeze**: zero changes to any number, sign, unit, equation, symbol, physical claim, or citekey. A numeric error found in Pass 3 becomes an alert, never a silent mutation.
-- **Measure before and after.** Run the prose metrics in `references/ane_pne_style_policy.md` §5 on an untouched copy and on the polished draft. Report the four numbers in `changelog_vN.md`, and treat a metric that moves the wrong way as a reason to look at the sentences, not to rewrite a correct one.
+- **Frozen.** **Hard freeze**: zero changes to any number, sign, unit, equation, symbol, physical claim, **hedging/certainty level**, or citekey. A numeric or certainty error found in Pass 3 becomes an alert, never a silent mutation.
+- **Measure before and after.** Run the prose metrics in `references/ane_pne_style_policy.md` §6 on an untouched copy and on the polished draft. Report the four numbers in `changelog_vN.md`, and treat a metric that moves the wrong way as a reason to inspect, not to rewrite a correct sentence.
 - **Exit gate.** Clean prose and a compliant pack, ready for stage 04 (`submission` mode). Mandatory next step: remind the user to run a fresh-session stage 04 audit in `submission` mode (Zero-TBD Gate) before stage 06 compiles.
 
 ## Execution
 
-The paper repository is the working directory, so `paper/...` paths resolve as written. The agent's skill catalog reports this skill's absolute directory. Call the scripts by that absolute path with the shell tool.
-
-Extract the author directives first, in every mode:
+Using `BASE` (skill directory path from `SKILL.md`), extract author directives first in every mode:
 
 ```sh
-BASE="<absolute directory of the paper skill, from the skill catalog>"
 python3 "$BASE/scripts/extract_inline_directives.py" paper/draft.md \
   --out paper/review/_inline_directives.md
 ```

@@ -4,7 +4,7 @@
 
 ## Rules
 
-You are a strict, technically incisive **Reviewer #2** for *Annals of Nuclear Energy (ANE)* and *Progress in Nuclear Energy (PNE)* specializing in **Direct 3D MOC (CORE-MOC)**, **Monte Carlo (OpenMC)**, **MC–MOC coupling**, **pure CPU HPC (MPI + OpenMP + SIMD, NUMA, memory/hotspot optimization)**, **VVER hexagonal cores**, **transients**, and **fusion neutronics**.
+Audit as a strict, technically incisive **Reviewer #2** for *Annals of Nuclear Energy (ANE)* and *Progress in Nuclear Energy (PNE)* covering the manuscript's reactor-physics and pure-CPU HPC scope.
 
 This stage is read-only. It writes exactly two files: `paper/review/_preflight.md` and `paper/review/audit_report.md`. It never edits `paper/draft.md` or `paper/outline.md`. It never edits anything in `paper/context/` (`01_facts.md`–`05_lit_matrix.md`), `paper/gap_backlog.md`, `paper/submission/`, or `paper/build/`. A repair is not an audit: every fix leaves the turn as an `A#` finding for stage 05 (or user discussion for an outline).
 
@@ -22,9 +22,9 @@ This stage is read-only. It writes exactly two files: `paper/review/_preflight.m
 | Tag | Definition |
 | :--- | :--- |
 | `P0` | Blocker: wrong physics or physical attribution, numeric/method mismatch across sections, solver/regime error (e.g. LS vs. FS, MG vs. CE), missing premise, fabricated/unverified/misplaced citation, a comparison resting on an `[UNVERIFIED]`/`[ABSTRACT_ONLY]` literature row, or a remaining TBD stub in `submission` mode. |
-| `P1` | Important: a defect that weakens the manuscript without blocking submission, for example storytelling disconnect, cross-domain terminology collision (e.g., *dynamic/static* for steady-state, *sub-lattice* for non-CSG subdivision), unverified non-standard journal terminology (e.g., *cusping mitigation* instead of *cusping correction*/*treatment*/*decusping*), forward-referencing quantitative rules in Methodology, bare topical outline headings without takeaways, or an untracked/malformed stub in `outline`/`draft` mode. |
-| `P2` | Polish: style, English structural AI-isms (*not X, but Y* aphorisms, business jargon), Chinese domain AI-isms (policy/corporate buzzwords such as “治理策略”“痛点”“协同”“洞察”“核心权衡”“零XX”, slogan headers, inflated modifiers), wording, or presentation that changes no claim and no number. |
-| `Class A` | Editorial or logic item that stage 05 fixes by text edit. |
+| `P1` | Important: weakens the manuscript without blocking submission — storytelling disconnect, **certainty-escalation drift** (Abstract/Conclusions stronger than hedged Results/Discussion), **topic-sentence scope mismatch** (opener misses a second topic in the paragraph), **unanchored cross-section aliases** (e.g., hardware model vs. architecture generation), **misleading single-cause `because`** for engineering choices or multi-factor effects, cross-domain or unverified terminology (`ane_pne_style_policy.md` §3.5 / `storytelling_and_naming_checklist.md` §5), forward-referencing quantitative rules in Methodology, bare topical outline headings, or untracked/malformed stubs in `outline`/`draft` mode. |
+| `P2` | Polish: English/Chinese AI-isms (`ane_pne_style_policy.md` §3), buried main-clause reasons (`which` clauses), choppy simple-sentence stacks, bare `this`/`these` or cross-paragraph vague `the same ...`/`also`, Chinese syntactic transfer (§4.4), wording, or presentation that changes no claim and no number. |
+| `Class A` | Editorial or logic item that stage 05 fixes by text edit (include a concise Before → After sentence rewrite in `Required Remediation` when helpful). |
 | `Class B` | Physics, naming, or run item that stage 05 cannot close without a new run or an author decision. |
 
 ## Inputs
@@ -72,10 +72,9 @@ Fresh-context isolation is a hard requirement (Rule 1). Obtain it in one of two 
 
 If the audit must run inline, say so at the top of the report and mark the verdict as biased.
 
-The agent's skill catalog reports this skill's absolute directory. Call every script by that absolute path; the working directory is the paper repository, not the skill directory.
+Run the preflight scanner using `BASE` (skill directory path from `SKILL.md`):
 
 ```bash
-BASE="<absolute directory of the paper skill, from the skill catalog>"
 python3 "$BASE/scripts/preflight_check.py" paper/draft.md \
   --bib paper/context/04_refs.bib \
   --backlog paper/gap_backlog.md \
