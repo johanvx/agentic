@@ -68,12 +68,12 @@ Add a body whenever the reason, impact, limitations, or trade-offs are not obvio
 
 Follow these habits in every commit body:
 
-- **General → Specific → Takeaway:** Open each paragraph with a full-scope topic sentence covering one idea, unpack details in short follow-up sentences or a list, and close with the consequence when helpful.
-- **Lists for parallel or sequential items:** Use bullet lists (`-`) for 3+ parallel items and numbered lists (`1.`, `2.`) for ordered steps. Never cram parallel or sequential items into one long inline semicolon-separated paragraph.
+- **General → Specific → Takeaway:** Open the commit body and each paragraph with a full-scope topic sentence before details (General → Specific), and close multi-part bodies or paragraphs with the consequence or takeaway whenever it adds real synthesis rather than restating the opener.
+- **Lists for items, paragraphs for explanations:** Use bullet lists (`-`) for 3+ parallel items and numbered lists (`1.`, `2.`) for ordered steps. Keep lists crisp rather than cramming paths, parenthetical qualifiers, and prose into semicolon chains or bold-prefixed bullet walls.
 - **No parenthetical overload:** Use at most one brief `(...)` per sentence for a short symbol or unit. Move multi-clause caveats, examples, or rationale into separate sentences or bullets.
 - **Given–New and reference boundaries:** Place familiar context before new information, and pair `this`/`these` with concrete shell nouns such as `this race` or `this lookup`. Never use bare `this`, vague `the same ...`, or unanchored `also` across paragraphs.
 - **Main-clause focus and precise connectors:** Put the core change or root cause in the main clause rather than burying it in `which` clauses or choppy stacks of short sentences. Match connectors to the actual relation: `because` for a verified root cause, `to ...` for design intent, and `although`/`whereas` for trade-offs.
-- **Certainty conservation and clean mechanics:** Keep subject claim strength aligned with body evidence, use consistent codebase terms, and cut filler such as "This commit", "basically", or "in order to". Wrap prose at 72 characters; leave code, paths, quoted errors, URLs, commit references, and trailers unwrapped.
+- **Certainty conservation, restraint, and clean mechanics:** Keep subject claim strength aligned with body evidence, use consistent codebase terms (distinguish software tests from scientific validation and avoid calling golden-output regression tests `snapshot tests`), and cut filler or inflated AI-slop phrasing. Wrap prose at 72 characters; leave code, paths, quoted errors, URLs, commit references, and trailers unwrapped.
 
 ### Trailers and delivery
 

@@ -24,8 +24,8 @@ Design every skill around minimal surface area and cross-host portability:
 
 Models mimic the style of the instructions they load, so a skill's own prose must model the clarity it expects:
 
-- **General → Specific → Takeaway**: Open each section or paragraph with a full-scope topic sentence, unpack rules in short sentences or lists, and skip throat-clearing.
-- **Lists over semicolon chains**: Use bullet lists (`-`) for 3+ parallel rules or conditions and numbered lists (`1.`, `2.`) for sequential steps. Never pack parallel or ordered rules into one long inline semicolon-separated paragraph.
+- **General → Specific → Takeaway**: Apply this flow across the document, each section, and each subsection by opening with a full-scope topic sentence, unpacking rules in short sentences or lists, and closing with the takeaway when a multi-part unit needs synthesis. Inside individual paragraphs, lead with scope or claim before details (General → Specific) and skip throat-clearing.
+- **Lists for items, paragraphs for explanations**: Use bullet lists (`-`) for 3+ parallel rules or conditions and numbered lists (`1.`, `2.`) for sequential steps. Keep item lists clean and explain nuanced rationale in plain paragraphs rather than packing rules, parenthetical caveats, and explanations into semicolon chains or bold-prefixed bullet walls.
 - **No parenthetical overload**: Allow at most one brief `(...)` per sentence for a short example, path, or flag, with no semicolons inside parentheses. Move multi-clause caveats or rationale into separate sentences or sub-bullets.
 - **Bounded hierarchy depth**: Keep both heading depth (`#` → `##` → `###`) and list nesting at most 3 levels deep, preferring 1–2 list levels in practice. Deep trees increase scanning cost for both humans and LLMs. If a fourth level feels necessary, split into a sibling section or a compact table.
 - **Explain non-obvious rules**: When a constraint, flag, or design trade-off is subtle or counterintuitive, add a brief sentence explaining *why* it matters or what breaks if skipped. Terse unexplained bans invite silent workarounds.

@@ -8,13 +8,17 @@
 
 ## Approach
 
-<Explain the core design or behavior change in General -> Specific -> Takeaway order.
-- Define any new concept, abstraction, invariant, or non-obvious mechanism on first mention and explain why it is safe/necessary.
-- Use a bullet list for 3+ parallel changes or a numbered list for sequential steps rather than semicolon-chained prose.>
+<Explain the core design or behavior change in General -> Specific -> Takeaway order across sections and subsections (General -> Specific inside individual paragraphs, closing with a takeaway when it adds synthesis).
+- Define any new concept, abstraction, invariant, or non-obvious mechanism on first mention and explain why it is safe or necessary.
+- Keep item lists crisp (one item per line) and explain causes or behavior changes in plain paragraphs below rather than semicolon chains or bold-prefixed bullet walls.>
 
-## Validation
+## Testing
 
-<Summary of checks actually run (coverage, pass/fail, bounds) plus root-cause notes only for anomalies or behavior changes. If none ran, say so.>
+<!-- Use `## Validation` only when reporting physics, numerical, or benchmark validation rather than software test suites.
+     For multi-part test reports, prefer flat `###` subsections such as `### New tests`, `### Updated tests`, and per-configuration results (concise summary + direct output or screenshots).
+     When reference outputs change (e.g., `results_true.dat`), list every affected test name grouped by cause and explain the reason in plain paragraphs below. -->
+
+<Summary of tests actually run (unit tests and regression/integration tests) and observed outcomes. If none ran, say so.>
 
 <!-- Add only if relevant:
 ## Limitations, compatibility, and untested scope

@@ -254,13 +254,16 @@ said, granted, alternatively).
 - **Middle, hierarchy depth, and paragraph coherence:** Group stages in twos
   to fours, keep headings parallel, avoid lone subsections, and cap both
   **heading depth** (`#` → `##` → `###`) and **list nesting** at 3 levels.
-  Keep paragraphs mostly 7–11 lines (none over 15), use bullet or numbered
-  lists instead of inline semicolon chains for 3+ parallel or ordered items,
-  and allow at most one brief `(...)` per sentence. Open every paragraph with
-  a **topic sentence** (`Topic + Controlling Idea`) covering the *entire*
-  paragraph rather than starting with macro background before pivoting. Check
-  macro flow with a **reverse outline** that reads each paragraph's topic
-  sentence alone.
+  Apply **General → Specific → Takeaway** across the document, each section,
+  and each subsection; within individual paragraphs, lead with a **topic
+  sentence** (`Topic + Controlling Idea`) covering the *entire* paragraph
+  before details (General → Specific), and add a closing takeaway only when it
+  adds real synthesis rather than repeating the opener. Keep paragraphs mostly
+  7–11 lines (none over 15), use bullet or numbered lists instead of inline
+  semicolon chains for 3+ parallel or ordered items, separate clean item lists
+  from plain explanatory paragraphs, and allow at most one brief `(...)` per
+  sentence. Check macro flow with a **reverse outline** that reads each
+  paragraph's topic sentence alone.
 - **IMRaD section boundaries and tense:**
   - *Methods:* reproducibility-first, no findings mixed in; when
     forward-referencing a later Results figure or table to explain a protocol,
