@@ -86,7 +86,11 @@ cut or moved.
    tests from scientific validation and avoiding `snapshot test` misnomers for
    golden-output regression tests), and cut throat-clearing, filler phrases,
    and decorative AI chrome in both English and Chinese while keeping every
-   substantive detail.
+   substantive detail. In Chinese drafts, replace corporate/LLM buzzwords
+   (`收口`, `兜底`, `闭环`, `链路`, `门控`, `治理`, `验证矩阵`, `抓手`,
+   `赋能`, `痛点`, `零XX` slogans, and vague `端到端`), flag mixed
+   Chinese/English headings in the same document, and split bold-prefixed
+   bullets that stack multiple parenthetical qualifiers.
 
 ### 3. Deliver actionable output
 

@@ -522,6 +522,7 @@ Schwartz, Gupta, Cohn, and the Agentic Researcher team.
 | Inconsistent notation | The same symbol for two things, or two symbols for one thing | Fix the notation table. |
 | Overclaim | A conclusion stronger than the result or the scope | Add the scope or weaken the claim. |
 | Lost voice | Generic, repetitive, or choppy prose that does not sound like the authors | Rewrite in the authors' voice. |
+| Chinese buzzwords | Corporate/LLM phrasing such as `收口`, `兜底`, `闭环`, `链路`, `门控`, `治理`, `抓手`, `赋能`, `验证矩阵`, or `零XX` slogans | Replace with plain domain terms and concrete verbs (see global `AGENTS.md`). |
 
 ### Severity
 
