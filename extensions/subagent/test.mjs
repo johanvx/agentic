@@ -1,11 +1,26 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import * as fs from "node:fs";
+import { createRequire, registerHooks } from "node:module";
 import * as os from "node:os";
 import * as path from "node:path";
 import test from "node:test";
-import subagentExtension from "./index.ts";
+import { pathToFileURL } from "node:url";
 import { getTmuxAttachCommand, isTmuxAvailable, listActiveTmuxRuns } from "./runner-tmux.ts";
+
+// Pi supplies this peer at runtime. Node's ESM resolver ignores NODE_PATH,
+// so standalone tests also look it up through the local Pi installation.
+const require = createRequire(import.meta.url);
+const tuiUrl = pathToFileURL(require.resolve("@earendil-works/pi-tui")).href;
+const { visibleWidth } = await import(tuiUrl);
+const hooks = registerHooks({
+	resolve(id, context, next) {
+		if (id === "@earendil-works/pi-tui") return { shortCircuit: true, url: tuiUrl };
+		return next(id, context);
+	},
+});
+const { default: subagentExtension } = await import("./index.ts");
+hooks.deregister();
 
 function createFakePi(dir) {
 	const binPath = path.join(dir, "fake-pi");
@@ -179,6 +194,37 @@ function createHost(cwd) {
 		},
 	};
 }
+
+test("tool rows fit terminal columns during streaming, expansion and resize", () => {
+	const tool = createHost(process.cwd()).tools.get("subagent");
+	const theme = {
+		fg: (_, text) => `\x1b[38;2;151;161;174m${text}\x1b[39m`,
+		bold: (text) => `\x1b[1m${text}\x1b[22m`,
+	};
+	const prompt = "a".repeat(49) + "👩‍💻" + "中文".repeat(60);
+	const response = "完成".repeat(46) + "\r\n\t👩‍💻 e\u0301\nline 3\n" + "扩展".repeat(60);
+	const task = { label: "检查", status: "running", elapsedMs: 100, usage: {}, finalResponse: response, logPath: "目录/".repeat(50) };
+	const single = { details: { mode: "single", results: [task] } };
+	const failed = { ...task, status: "failed", error: "错误".repeat(100) };
+	const parallel = { details: { mode: "parallel", results: [task, failed] } };
+	const rows = [
+		tool.renderResult(single, { expanded: false, isPartial: true }, theme),
+		tool.renderResult(parallel, { expanded: true, isPartial: false }, theme),
+		tool.renderResult({ content: [{ type: "text", text: response }] }, {}, theme),
+		tool.renderCall({ prompt }, theme),
+		tool.renderCall({ tasks: [{ prompt }, { prompt: "中文".repeat(60) }] }, theme),
+	];
+	for (const row of rows) {
+		for (const width of [164, 91, 40, 11, 3, 2, 1, 0, 240]) {
+			for (const line of row.render(width)) {
+				assert.ok(visibleWidth(line) <= width, `rendered ${visibleWidth(line)} columns in ${width}`);
+				assert.ok(line.isWellFormed(), "must not split surrogate pairs");
+				assert.doesNotMatch(line, /[\r\n\t]/);
+			}
+		}
+	}
+	assert.ok(rows[0].render(240)[1].includes("完成".repeat(46)));
+});
 
 function isPidAlive(pid) {
 	try {

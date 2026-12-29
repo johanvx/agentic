@@ -3,6 +3,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ExtensionAPI, ExtensionCommandContext, ExtensionToolContext, Theme } from "@earendil-works/pi-coding-agent";
+import { truncateToWidth } from "@earendil-works/pi-tui";
 import { discoverAgents, loadAgent, parseToolsCsv } from "./agents.ts";
 import { killAllProcessChildren, runInProcess } from "./runner-process.ts";
 import { getTmuxAttachCommand, killAllTmuxChildren, listActiveTmuxRuns, runInTmux } from "./runner-tmux.ts";
@@ -69,21 +70,15 @@ async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T,
 	return out;
 }
 
-function clipAnsi(line: string, width: number): string {
-	const clean = line.replace(/\r/g, "").replace(/\t/g, "  ");
-	let vis = 0, out = "";
-	for (let i = 0; i < clean.length; ) {
-		if (clean[i] === "\x1b" && clean[i + 1] === "[") {
-			const end = clean.indexOf("m", i + 2);
-			if (end !== -1) { out += clean.slice(i, end + 1); i = end + 1; continue; }
-		}
-		if (vis >= width) return `${out}\x1b[0m`;
-		out += clean[i++]; vis++;
-	}
-	return out;
+function renderLines(lines: string[]) {
+	const rows = lines.flatMap((line) => line.replace(/\r/g, "").replace(/\t/g, "  ").split("\n"));
+	return {
+		// Pi passes the inner width after padding. Re-clip on resize, in terminal columns.
+		render: (width: number) => rows.map((row) => truncateToWidth(row, width, "…")),
+		invalidate() {},
+	};
 }
 
-const renderLines = (lines: string[]) => ({ render: (w: number) => lines.flatMap((l) => l.split("\n")).map((l) => clipAnsi(l, Math.max(1, w))), invalidate() {} });
 const statusIcon = (s: TaskRunResult["status"], theme: Theme) =>
 	s === "completed" ? theme.fg("success", "✓") : s === "running" || s === "pending" ? theme.fg("warning", "⏳") : theme.fg("error", "✗");
 const makeStub = (label: string, backend: BackendKind, status: TaskRunResult["status"], error?: string): TaskRunResult =>
@@ -236,12 +231,12 @@ export default function subagentExtension(pi: ExtensionAPI): void {
 			const args = rawArgs as SubagentParams;
 			if (args.tasks?.length) {
 				const lines = [`${theme.fg("toolTitle", theme.bold("subagent "))}${theme.fg("accent", `parallel (${args.tasks.length} tasks)`)}`];
-				for (const t of args.tasks.slice(0, 3)) lines.push(`  ${theme.fg("accent", t.agent || "general")} ${theme.fg("dim", t.prompt.length > 50 ? `${t.prompt.slice(0, 50)}…` : t.prompt)}`);
+				for (const t of args.tasks.slice(0, 3)) lines.push(`  ${theme.fg("accent", t.agent || "general")} ${theme.fg("dim", truncateToWidth(t.prompt ?? "", 50, "…"))}`);
 				if (args.tasks.length > 3) lines.push(`  ${theme.fg("muted", `+${args.tasks.length - 3} more`)}`);
 				return renderLines(lines);
 			}
 			const backend = args.backend && args.backend !== "process" ? ` [${args.backend}]` : "";
-			const prompt = args.prompt ? (args.prompt.length > 60 ? `${args.prompt.slice(0, 60)}…` : args.prompt) : "";
+			const prompt = truncateToWidth(args.prompt ?? "", 60, "…");
 			return renderLines([`${theme.fg("toolTitle", theme.bold("subagent "))}${theme.fg("accent", args.agent || "general")}${theme.fg("muted", backend)} ${theme.fg("dim", prompt)}`]);
 		},
 
