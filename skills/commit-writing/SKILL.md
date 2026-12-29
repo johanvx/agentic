@@ -9,6 +9,8 @@ description: Draft or review Git commit messages (matching the repository's conv
 
 Read the [commit format and trailer guide](references/conventional-commit-cheatsheet.md) when choosing a subject convention, type, scope, or trailer, and the [guide to describing and separating changes](references/describing-and-separating.md) when writing a body or splitting work.
 
+`commit-writing` owns each atomic commit's local motivation, narrow invariants, and step-specific evidence for `git show`, `git blame`, and `git bisect`. Leave cross-commit architecture, global migration guides, and multi-configuration test or validation matrices to `pr-writing`.
+
 ## Determine the actual candidate changes
 
 Inspect the repository state before drafting from changes or an existing commit:
@@ -39,7 +41,7 @@ Watch for common signs that a diff needs splitting:
 When changes span multiple purposes, propose an ordered **split plan** instead of one message:
 
 - List each commit with its files or hunks and a draft subject.
-- Order commits so every step builds and passes tests on its own, keeping `git bisect` usable. Place preparatory refactors, moves, and API additions before the changes that use them, and note explicit dependencies.
+- Order commits so every step builds and passes tests on its own, keeping `git bisect` usable. Place preparatory refactors, moves, and API additions before the changes that use them, referencing earlier uncommitted steps by step number or topic rather than volatile branch SHAs.
 - Keep generated files with their source, and tests with the behavior they verify.
 - Avoid over-splitting into commits that cannot stand alone, and avoid leaving review-noise commits (`WIP`, `Fix typo`, `Address review comments`) in a cleaned-up series.
 - If the user wants one commit anyway, write an honest message that names every part rather than hiding any of them.
@@ -61,7 +63,7 @@ Add a body whenever the reason, impact, limitations, or trade-offs are not obvio
 - **Problem, impact, solution:** Explain what was wrong or missing and under what conditions, who or what is affected (including regression or backport relevance), and what the change does in plain English using **imperative mood**. Avoid "This commit/patch..." or "I changed...".
 - **New concepts and non-obvious mechanisms:** Whenever the diff introduces a new concept, abstraction, invariant, or "clever" trick, define it on first mention. Explain how it works, why it is safe or necessary over a naive approach, and what subtle invariant future maintainers must preserve.
 - **Refactors, trade-offs, and evidence:** For preparatory refactors, state the long-range goal and why this intermediate step is safe alone. Note non-obvious rejected alternatives and known limitations. Quantify claimed gains with measured numbers, workload, and baseline, and state any trade-off or regression.
-- **Errors and references:** For crash or failure fixes, include a trimmed error message or stack trace with timestamps, addresses, and noise removed. Refer to another commit by at least 12 characters of its hash and its subject, such as `commit 0123456789ab ("fix(cache): drop stale lookup entries")`.
+- **Errors and references:** For crash or failure fixes, include a trimmed error message or stack trace with timestamps, addresses, and noise removed. Refer to an already-merged historical commit by at least 12 characters of its hash and its subject, such as `commit 0123456789ab ("fix(cache): drop stale lookup entries")`.
 - **Self-containment:** Links add detail but never replace the explanation; never write "as discussed" or "v2". A body that keeps growing usually signals the commit should be split.
 
 ### Writing and structure

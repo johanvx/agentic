@@ -20,6 +20,8 @@ A commit message is a permanent record that outlives the chat, issue tracker, an
 
 Write so the message works completely on its own.
 
+Keep the scope matched to this single commit rather than repeating the pull request. `commit-writing` records the local motivation, narrow trade-offs, and invariants of one atomic delta, whereas `pr-writing` synthesizes the global `base..HEAD` design, user-facing migration notes, and full test or validation matrices.
+
 ## The subject: one standalone claim
 
 Treat the subject like the headline of a scientific slide or a standalone line in a version-control log: a specific statement of what changes, not a topic label.
@@ -44,7 +46,7 @@ Match the repository's prefix convention (`<subsystem>:`, `[<component>]`, plain
 ### Errors, traces, and references
 
 - **Error messages and stack traces:** When fixing a crash, assertion, or failure that users or maintainers will search for, include the key error line or a **trimmed** call trace—strip timestamps, hex addresses/offsets, register dumps, and unrelated frames while keeping the failing path.
-- **Commit references:** Refer to another commit by at least 12 characters of its hash **and** its subject, never wrapped across lines: `commit 0123456789ab ("fix(cache): drop stale lookup entries")`. If the commit fixes a regression introduced by a verified earlier commit, a `Fixes: 0123456789ab ("...")` trailer makes backporting and bisecting much easier.
+- **Commit references:** Refer to an already-merged historical commit by at least 12 characters of its hash **and** its subject, never wrapped across lines: `commit 0123456789ab ("fix(cache): drop stale lookup entries")`. If the commit fixes a regression introduced by a verified earlier commit, a `Fixes: 0123456789ab ("...")` trailer makes backporting and bisecting much easier.
 - **External links:** A `Link:` or issue reference adds context, but the commit message must still make complete sense if the link disappears. Never write "as discussed", "see PR", or "v2".
 
 ## Writing techniques
