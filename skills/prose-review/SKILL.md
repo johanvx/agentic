@@ -79,18 +79,41 @@ cut or moved.
    unfamiliar rule, workaround, or constraint, check that it explains *why*
    the rule is needed and where it breaks. Bare assertions invite future
    readers to remove or misapply the safeguard.
-6. **Certainty conservation, terminology, and restraint:** Confirm that
-   headings, summaries, and conclusions match the hedging level of the
-   supporting evidence. Never upgrade tentative findings into unqualified
-   claims. Check domain-accurate terminology (such as distinguishing software
-   tests from scientific validation and avoiding `snapshot test` misnomers for
-   golden-output regression tests), and cut throat-clearing, filler phrases,
-   and decorative AI chrome in both English and Chinese while keeping every
-   substantive detail. In Chinese drafts, replace corporate/LLM buzzwords
-   (`收口`, `兜底`, `闭环`, `链路`, `门控`, `治理`, `验证矩阵`, `抓手`,
-   `赋能`, `痛点`, `零XX` slogans, and vague `端到端`), flag mixed
-   Chinese/English headings in the same document, and split bold-prefixed
-   bullets that stack multiple parenthetical qualifiers.
+6. **Certainty conservation and comparative provenance:** Confirm that
+   headings, summaries, and conclusions match the hedging level and scope of
+   their supporting evidence. Never upgrade tentative findings into
+   unqualified claims, because downstream readers often act on headlines and
+   summaries without re-reading the caveats.
+   - Keep quantitative comparisons strictly like-for-like: never divide one
+     method's measured peak memory delta (such as peak ΔRSS) by another's
+     estimated post-release resident memory to claim a peak-memory reduction,
+     and state the scale precondition whenever a summary range omits small
+     cases.
+   - Separate historical baselines from intermediate prototypes: when
+     attributing refactor gains or limitations, distinguish the upstream main
+     baseline from intermediate prototype states so defects are not assigned
+     to the wrong codebase. Verify cited commit hashes, benchmark reference
+     baselines, and source line anchors directly against the exact reviewed
+     commit and raw logs rather than intermediate drafts.
+7. **Domain terminology, notation, and restraint:** Keep technical vocabulary
+   unambiguous and strip decorative prose while preserving every substantive
+   detail.
+   - Prevent domain-term collisions: flag established scientific or numerical
+     terms borrowed for unrelated software changes (for example, using Chinese
+     `收敛` for shrinking line counts or narrowing dependency scope, which
+     collides with numerical convergence), distinguish software tests from
+     scientific validation, and avoid `snapshot test` misnomers for
+     golden-output regression tests.
+   - Use standard mathematical notation: replace informal forms such as `O(0)`
+     for zero extra memory with `0` or `0 bytes` so zero overhead is not
+     confused with asymptotic notation.
+   - Remove filler and buzzwords in both English and Chinese: cut
+     throat-clearing and decorative AI chrome. In Chinese drafts, replace
+     corporate or LLM buzzwords (`收口`, `兜底`, `闭环`, `链路`, `门控`,
+     `治理`, `验证矩阵`, `抓手`, `赋能`, `痛点`, `零XX` slogans, and vague
+     `端到端`), flag mixed Chinese and English headings in the same document,
+     and split bold-prefixed bullets that stack multiple parenthetical
+     qualifiers.
 
 ### 3. Deliver actionable output
 
@@ -114,8 +137,9 @@ Structure the response so the author can accept or reject changes quickly:
   dead weight and clarifying syntax, not chopping every sentence to the same
   length. Preserve natural rhythm and the author's register.
 - **Respect Chinese and English mechanics separately.** In Chinese prose,
-  avoid long English-style stacked modifiers before nouns, keep punctuation
-  full-width in running text, and preserve exact English technical terms when
-  standard in the field.
+  avoid long English-style stacked modifiers before nouns and keep punctuation
+  full-width in running text. Preserve exact English technical terms, code
+  identifiers, API symbols, and literal log tokens without machine-translating
+  them, and keep compound operators such as `->` unbroken on one line.
 - **Leave non-prose artifacts alone.** Never rewrite code blocks, commands,
   file paths, data tables' verified values, or verbatim quotes for style.

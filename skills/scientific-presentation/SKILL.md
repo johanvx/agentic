@@ -97,6 +97,15 @@ and files don't already tell you.
     **grayscale frame + surgical low-saturation semantic emphasis (opt-in)**,
     plus an optional institutional accent color for the external bottom-left
     identity footer.
+  - **User-supplied template and sample precedence:** when the presenter
+    supplies an existing `.pptx` or `.potx` template alongside a reference
+    sample deck, treat that template and sample as the highest-priority visual
+    baseline. Inherit its color palette, borderless layout habits, table
+    font-size floor, and header/footer chrome over the default `sci-propos`
+    grayscale frame, and do not introduce an unapproved third semantic accent
+    color or extra gray note boxes, because mismatched chrome breaks visual
+    continuity with the team's house deck (see
+    [references/powerpoint-and-beamer.md](references/powerpoint-and-beamer.md)).
 - **Placeholders:** presenter, affiliation, date, optional top-right and/or
   independent bottom-left logo, photos, and data the presenter will supply.
   Never invent private details or fabricated numbers; keep reusable files free
@@ -236,7 +245,12 @@ Choose the visual or structural form that maximizes data-ink ratio:
 
 - **Text density & equations by tier:**
   - **`Peer`:** 1–2 concise bullet levels (3–5 items, 1–2 lines each), written
-    as compact traceable phrases rather than paper-style connecting prose.
+    as compact traceable phrases rather than paper-style connecting prose. For
+    internal group meetings, avoid stretching flat inventories of ten or more
+    filenames or checklist rows across consecutive main slides; group those
+    items by functional responsibility on the main path and move the full table
+    to Backup slides or Speaker Notes, because line-by-line inventories stall
+    live discussion and force undersized table fonts.
   - **`Broad`:** cap each content slide to **1 core visual + 1–2 short
     phrases** and avoid 2-level nested bullet lists. Iconic governing equations
     are allowed sparingly **as annotated visual anchors** (point directly to
@@ -269,6 +283,11 @@ Choose the visual or structural form that maximizes data-ink ratio:
     left-aligned `Symbol   Meaning` block** with wide spacing, rendering
     symbols in the **same serif math font** as the equation and meanings in
     the body sans font.
+  - In non-English technical decks (such as Simplified Chinese), keep code
+    identifiers, API names, and established domain terms in their original
+    English rather than machine-translating them. Keep compound code operators
+    such as `->` or `::` on one line instead of letting soft wrapping split an
+    operator across a line break.
 - **UI / system schematics decoupled from prose:** keep software or web UI
   mockups as crisp **black-line wireframes on white** (color only on data
   curves or essential status markers), and move explanatory text **outside the
@@ -302,6 +321,14 @@ Choose the visual or structural form that maximizes data-ink ratio:
   mock data is needed for a layout prototype, state so clearly in the
   conversation or speaker notes rather than plastering repeated badges across
   slides.
+- **Like-for-like comparisons and provenance:** verify that every ratio or
+  improvement claim compares identical metrics under matching scope. Never
+  divide one method's measured peak memory delta by another's estimated
+  resident structure to claim a peak-memory reduction, and state the scale
+  precondition whenever a summary range omits small cases. When attributing
+  refactor changes, separate the upstream main baseline from intermediate
+  prototypes, and verify cited commit hashes and source line anchors against
+  the exact reviewed snapshot and raw logs rather than intermediate drafts.
 - **1-to-1 case-to-figure verification (both tiers):** for every experimental
   or numerical benchmark, verify slide-by-slide that the described case,
   geometry/apparatus schematic (any cross-section must pair with a
@@ -403,24 +430,33 @@ Content, scope, and academic rigor:
    - **`Peer`:** progressive methods/corrections show every step without gaps,
      mechanism slides pair schematics with key equations, and methodology is
      structurally traceable (without turning slides into dense paper prose).
+     Internal group meetings aggregate large filename inventories by role on
+     the main path and move full per-item tables to Backup slides or Speaker
+     Notes.
    - **`Broad`:** main path is trimmed (full derivations and secondary
      benchmarks moved to Backup), slides stay within 1 visual + 1–2 short
      phrases (no 2-level nested lists), titles are 3-second questions or plain
      conclusions, iconic equations are annotated, and the opening bridges from
      audience knowledge.
 6. Acronyms are expanded at first body appearance (deferred cleanly from
-   titles); physical variables use italic symbols with upright text subscripts
-   (no plain-text `_`); citations are formatted cleanly and verified.
+   titles), physical variables use italic symbols with upright text subscripts
+   (no plain-text `_`), and citations are formatted cleanly and verified. In
+   mixed-language decks, code identifiers stay in original English and compound
+   operators stay unbroken on one line.
 7. Ending leaves the audience with clear quantitative takeaways and contact
    info (`closing-slide`); backup slides follow `#show: appendix` without
    inflating the main slide total.
 
 Visual discipline:
-8. Three-zone separation and color restraint hold: pure grayscale default (or
-   at most two strictly categorized semantic accents with ≤ 1 anchor per topic
-   sentence and 100% pure black bullet/table bodies), colorblind-safe chart
-   curves (no dark-red vs. dark-green), unbolded muted-gray bottom-right
-   navigation (`#5E616D`), and occasion-matched identity elements.
+8. When the presenter supplies a template and sample deck, that house visual
+   contract takes precedence: match its palette, borderless layout,
+   header/footer chrome, and table font-size floor without adding an unapproved
+   third semantic accent or extra gray note boxes. Otherwise, three-zone
+   separation and color restraint hold: pure grayscale default (or at most two
+   strictly categorized semantic accents with ≤ 1 anchor per topic sentence and
+   100% pure black bullet/table bodies), colorblind-safe chart curves (no
+   dark-red vs. dark-green), unbolded muted-gray bottom-right navigation
+   (`#5E616D`), and occasion-matched identity elements.
 9. Zero AI-chrome clutter: hard `≥ 16 pt` body/table floor (no `< 16 pt` gray
    notes or parenthetical clutter), no unrequested title rules, tinted bullet
    cards, dashed boxes, pill badges, `[Logo]` boxes, detached sample-data
@@ -439,7 +475,10 @@ Script and facts:
 12. Every slide has a speaker note (or cue-sheet entry), timing, and cue
     phrases fitting the time budget, in a restrained, hype-free register.
 13. All numbers, units, versions, references, and **certainty/hedging levels**
-    match the source across titles, summaries, and scripts; private details
+    match the source across titles, summaries, and scripts. Comparative ratios
+    pair identical metrics under matching scope, refactor attributions
+    distinguish upstream main baselines from intermediate prototypes, cited
+    source line anchors match the exact reviewed commit, and private details
     stay marked placeholders.
 
 ## Related skills

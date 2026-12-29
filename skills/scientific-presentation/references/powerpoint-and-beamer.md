@@ -51,9 +51,28 @@ underlines, and zero `[Logo]` placeholder boxes on the Slide Master:
   Slide Master (*View › Slide Master*, `x ≈ 792..912 pt`). If a separate
   lab/group logo belongs in the bottom-left, leave `Footer` blank and paste it
   in `x = 48..468 pt, y = 504..524 pt`.
-- If an external corporate template is mandatory, keep its master and apply
-  the writing, data-ink, and zero-chrome rules from [SKILL.md](../SKILL.md) §5
-  inside it.
+
+### User-supplied templates and reference decks (highest priority)
+
+When a presenter supplies an existing `.pptx` or `.potx` template together with
+a reference example deck, that house style takes precedence over the default
+`sci-propos` grayscale frame. Applying default grayscale or injecting extra
+decorative boxes onto a house deck creates visual friction between the master
+and slide content, so inspect the supplied template and sample before drafting
+any slides.
+
+- **Extract the visual contract from the sample deck:** check the reference
+  deck's active accent colors, whether it avoids filled text cards, its table
+  font-size floor, and its header and footer placement.
+- **Keep the color and container inventory closed:** reuse only the accent
+  colors established by the template and sample deck, avoiding any unapproved
+  third semantic color on headings or diagrams. Leave plain bullet lists in
+  open borderless columns instead of wrapping them in tinted rectangles or
+  small gray annotation boxes.
+- **Check mixed-language rendering in exported images:** during PNG visual
+  inspection, verify that tables do not collide with lower section headings,
+  multi-line figure captions share consistent alignment, and compound code
+  operators such as `->` stay unbroken on one line.
 
 ### Building decks and rebuilding templates in pure Python
 
