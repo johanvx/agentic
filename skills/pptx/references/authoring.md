@@ -6,6 +6,8 @@ Use this reference for new editable decks and ordinary updates to existing PPTX 
 
 A new `Presentation()` uses a default theme and size. Set `slide_width` and `slide_height` *before* adding slides if the requested aspect ratio differs. When starting from a deck, keep its master, dimensions, and theme unless the user requests a change. Inspect the actual `slide_layouts` and their names; indexes in a branded template need not match the defaults. Add slides with an appropriate layout and fill the existing title/content placeholders before drawing everything as independent text boxes.
 
+When the user supplies a template alongside a reference deck, inspect the reference deck's layout choices, typography scale, palette, and container style first. Match that visual system using the template's native layouts and placeholders instead of overlaying custom `add_textbox` annotations or filled cards. On any template-based slide, remove unused inherited placeholders via `ph._element.getparent().remove(ph._element)` after populating the slide. Removing an unreferenced shape node in memory leaves ZIP relationships intact and prevents empty placeholders that stay hidden in headless PDF exports from appearing as overlapping edit prompts in PowerPoint.
+
 Write a one-off script in the session scratch directory or under `tmp/` using the file-write tool. For example:
 
 ```python
@@ -47,6 +49,7 @@ Design slides so the user can edit every element cleanly in PowerPoint:
 
 Make targeted high-level edits rather than raw XML surgery:
 
+- **Patch in place for comment-driven or incremental revisions:** When revising a deck that contains PowerPoint comments or manual adjustments, extract all comments first (see [inspection.md](inspection.md)). Load the latest `.pptx`, patch only the affected slides and shapes, and save to a new versioned path (such as `deck_v2.pptx` to `deck_v3.pptx`) rather than re-running a generator script that could overwrite manual tweaks or regress untouched layouts. Rebuild from a script only after confirming no manual layout edits exist, and report whether addressed comments were kept or removed.
 - **Preserve run-level formatting:** Load a regular `.pptx` with `Presentation(input_path)`, edit the target slide and shape, and save to a new path. Assigning `shape.text` or `shape.text_frame.text` clears existing paragraphs and run-level styling, so inspect paragraphs and runs for small text substitutions.
 - **Check non-obvious containers:** Inspect groups, tables, charts, speaker notes, and master-derived elements before claiming a slide is fully updated.
 - **Respect `python-pptx` API limits:** `python-pptx` can append new slides, but it has no fidelity-preserving public API to duplicate, reorder, or combine arbitrary slides across decks. Do not copy slide XML or delete relationship parts by hand, because manual ZIP edits break links to layouts, notes, charts, and media.

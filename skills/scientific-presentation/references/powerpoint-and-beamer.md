@@ -70,9 +70,10 @@ any slides.
   open borderless columns instead of wrapping them in tinted rectangles or
   small gray annotation boxes.
 - **Check mixed-language rendering in exported images:** during PNG visual
-  inspection, verify that tables do not collide with lower section headings,
-  multi-line figure captions share consistent alignment, and compound code
-  operators such as `->` stay unbroken on one line.
+  inspection, verify that arrow or connector labels do not cross lines, tables
+  do not collide with lower section headings, multi-line figure captions share
+  consistent alignment, and compound code operators such as `->` stay unbroken
+  on one line.
 
 ### Building decks and rebuilding templates in pure Python
 
@@ -126,10 +127,18 @@ complete working script covering all of these steps.
   (`ph._element.getparent().remove(ph._element)`), keeping only populated
   placeholders (e.g., title), and assert `len(slide.placeholders)` in your
   build script.
-- **Patch in place after manual presenter edits:** once a presenter manually
-  tweaks a generated `.pptx`, load their latest saved file and patch only the
-  requested shapes/slides in place rather than regenerating from scratch and
-  wiping out their adjustments.
+- **Patch in place after manual presenter edits or review comments:** once a
+  presenter manually tweaks a `.pptx` or adds review comments, load their
+  latest saved file and patch only the affected shapes or slides into a new
+  versioned copy rather than regenerating from scratch and wiping out their
+  adjustments. When comments are present, extract both legacy parts and modern
+  threaded parts (`ppt/comments/modernComment_*.xml`) before editing.
+- **Configure fonts and sandbox profiles for headless LibreOffice:** on macOS
+  and Linux, point `FONTCONFIG_FILE` to a temporary `fonts.conf` referencing
+  installed Office or system CJK fonts so headless PDF/PNG line wrapping stays
+  close to Microsoft PowerPoint. When a sandbox blocks writes to the default
+  profile, pass an absolute profile URI via
+  `-env:UserInstallation=file:///path/to/lo_profile`.
 - **Prefer native editable OMML or high-DPI serif math:** author mathematical
   expressions as native PowerPoint OMML (`<a14:m><m:oMathPara>` using `Cambria
   Math`) where feasible; when rendering static serif math (Typst or `pdflatex`
