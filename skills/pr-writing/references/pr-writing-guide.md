@@ -1,87 +1,210 @@
-# Explain a change for reviewers
+# Reviewer-Focused PR Writing Guide
 
-These principles synthesize pull-request and code-review standards from:
-- Linux kernel documentation: [Submitting patches](https://docs.kernel.org/process/submitting-patches.html) (describing changes, separating changes, cover letters, `---` version changelogs) and [AI coding assistants](https://docs.kernel.org/process/coding-assistants.html);
-- Google's [Engineering Practices](https://google.github.io/eng-practices/review/developer/) (*Writing good CL descriptions* and *Small CLs*);
-- Apple open-source guidelines (Swift and WebKit: clean history, target-branch discipline, issue tracking, test expectations);
-- OpenMC's [Developer's Guide](https://docs.openmc.org/en/latest/devguide/index.html) (`develop` integration workflow and code review criteria: purpose, tests, memory/performance, style, documentation, dependencies, deprecation);
-- [microsoft/apm's PR-description guidance](https://github.com/microsoft/apm/tree/fef942a2b0125c540b97d4b16fbe3d564fceef86/.agents/skills/pr-description-skill), and technical writing practice (Michael Alley's *The Craft of Scientific Writing*; George Gopen and Judith Swan's "The Science of Scientific Writing", *American Scientist*, 1990).
+This guide distills pull-request and code-review norms from OpenMC's [Developer's Guide](https://docs.openmc.org/en/latest/devguide/index.html), Google's [Engineering Practices](https://google.github.io/eng-practices/review/developer/), Apple open-source workflows (Swift and WebKit), and technical writing principles from Michael Alley's *The Craft of Scientific Writing* and George Gopen and Judith Swan's "The Science of Scientific Writing" (*American Scientist*, 1990). Use it to draft or review PR descriptions, never to publish or modify a remote PR.
 
-This is guidance for writing a **draft**, not permission to submit anything.
+## Division of labor with `commit-writing`
 
-## Start with a problem, not a tour of the diff
+A healthy workflow separates commit-level history from PR-level synthesis so neither artifact duplicates or crowds out the other:
 
-Explain what prompted the work, under what circumstances it matters, and who or what is affected. A crash, a reproducible regression, wrong numerical output, an operational limitation, or a maintenance bottleneck can all motivate a change. Give a reviewer enough context to judge the need without opening an issue tracker first. For a refactoring PR, name the **long-range architectural goal** this step serves and explain why the intermediate state is clean and safe on its own. If the user hasn't supplied the cause, impact, architectural rationale, or rejected alternatives, ask about the gap instead of inventing plausible motives from the code; don't infer a dramatic failure from a mechanical diff.
+- **`commit-writing`** owns each atomic commit's local motivation, narrow invariants, and step-by-step design trade-offs for `git show`, `git blame`, and `git bisect`.
+- **`pr-writing`** owns the aggregate `base..HEAD` final-state narrative organized by logical theme, written for a reviewer inspecting the combined diff or reading selected commits with `git show`.
 
-Once the problem is clear, describe the intended behavior and approach in plain English. Whenever the diff introduces a **new concept, abstraction, data structure, or complex/"clever" mechanism** (e.g., bit-packing, sentinel states, ordering invariants, non-obvious coupling), **define it on first mention**, explain how it works and why it is safe/necessary instead of the obvious naive approach, and call out any subtle invariant reviewers or maintainers must preserve—never drop new terminology in passing as if readers already know it. State consequential technical details—including exact parameter names, default values, thresholds, and before/after behavior—when they let reviewers check whether the code matches the intent without asking follow-up questions. Avoid vague claims ("improve reliability", "align defaults") and file-by-file inventories that merely repeat the patch. A title can use imperative mood matching the repository's convention; the body should read clearly and naturally.
+Never turn a PR description into a chronological list of branch commits. Reviewers who want commit-level detail inspect Git directly, whereas branch-local SHAs break as soon as the branch is rebased, force-pushed, or squash-merged.
 
-## Lead with the point, then layer the detail
+## Adapt the title and scale to the PR
 
-Reviewers read in layers. Many see only the title in a list of open PRs; most read the first paragraph before deciding how much attention the PR needs; few read every section closely. Put the essentials where every reader sees them:
+Check the repository's recent merged PRs and `CONTRIBUTING.md` before choosing a title format. Match local practice rather than imposing one global prefix rule:
 
-- **Title:** specifically what the PR changes ("Drop stale cache entries after an update", not "Cache fixes" or "Phase 1").
-- **First paragraph:** the problem, its impact, and the change in two to four sentences—like a paper's abstract. A reviewer who stops here should know what they are approving.
-- **Later sections:** the design, validation evidence, risks/limitations, compatibility, and reviewing guide, for the reviewer who reads on.
+| Repository convention | Title pattern | Examples |
+| --- | --- | --- |
+| Plain imperative or descriptive (e.g., OpenMC, Google) | `<Action or capability summary>` | `Random ray adjoint mode`, `Fix fission bank normalization for empty batches` |
+| Conventional Commits (common on squash-merge repos) | `<type>[optional scope][!]: <imperative summary>` | `feat(cmfd): add 3D coarse-mesh acceleration` |
+| Subsystem or component prefix (e.g., Swift) | `[<component>] <summary>` or `<area>: <summary>` | `[mgxs] Flatten scattering matrix storage` |
 
-Within each part, apply crisp technical-writing habits:
+Keep titles specific enough to distinguish the PR in an open queue without vague labels such as `Cache fixes` or `Phase 1`. Omit redundant H1 headers that repeat the PR title inside the body.
 
-- **General → Specific → Takeaway, without parenthetical overload.** Apply this arc across the whole PR, each `##` section, and each `###` subsection: open with a full-scope topic sentence, unpack details below, and close with the consequence or takeaway. Within individual paragraphs, always lead with the topic sentence before details (General → Specific), and add a closing takeaway only when it adds real synthesis rather than restating the opener. Allow at most one brief `(...)` per sentence for a short symbol, unit, or acronym; never stack multiple parenthetical explanations inside one sentence, paragraph, or bullet. Use horizontal rules (`---`, with blank lines around them) between top-level sections in long PRs when they improve scannability, and skip headings altogether on tiny PRs.
-- **Lists for items, paragraphs for explanations.** Use a bullet list (`-`) for 3+ parallel items and a numbered list (`1.`, `2.`) for sequential steps, listing concrete items (such as test names or files) cleanly one per line. Place causal or behavioral explanations in plain paragraphs below rather than cramming paths, parenthetical qualifiers, and prose into bold-prefixed bullet walls or semicolon chains. Limit heading depth and list nesting to three levels, preferring 1–2 list levels.
-- **Known before new and shell nouns.** Start each sentence with familiar context and place new information at the end. Pair `this`/`these` with concrete shell nouns such as `this fallback` or `these bounds` instead of bare `this`, and never use vague `the same ...` or unanchored `also` across paragraphs or headings.
-- **Main-clause focus and precise connectors.** Place the core change or root cause in the main clause rather than burying it in `which` clauses or stacking choppy short sentences. Match connectors to the actual relation: `because` for verified root cause, `to ...` for engineering intent, `although`/`whereas` for trade-offs, and `helps reduce`/`contributes to` for partial attribution.
-- **Certainty conservation across layers.** Preserve the same hedging strength across Title, opening summary, Validation, and Limitations. Never escalate a hedged caveat, partial mitigation, or unmeasured expectation into an unqualified claim in the Title or first paragraph.
-- **Specific words, consistent terms, and no filler.** Write "Retries the upload up to three times on HTTP 503" rather than "improves robustness". Prefer concrete verbs (`drop`, `split`, `cache`, `reject`) over `handle` or `update`, keep the codebase's exact term throughout, and cut "This PR", "basically", and "in order to".
+Match body depth to the size and risk of the diff instead of filling a fixed template:
 
-## Right-size PRs, separate changes, and guide the reader
+| Scale | Typical diff | Recommended structure |
+| --- | --- | --- |
+| **Tiny** | Single-purpose bug fix, narrow cleanup, or doc fix | 1–2 concise paragraphs (problem, fix, impact) + `## Testing`; skip extra headings. |
+| **Small-to-Medium** | Focused feature, optimization, or multi-file bug fix | 2–4 sentence opening summary + `## Design and Changes` (compact, with usage snippet if user-facing) + `## Testing` + optional `## Validation and Performance` and `## Limitations`. |
+| **Large** | New solver, major subsystem, or cross-cutting architecture refactor | 2–4 sentence opening summary + `## Motivation` (including rejected architectural alternatives) + `## Design and Changes` (flat `###` subsections by logical theme) + `## Testing` + `## Validation and Performance` + `## Compatibility and Limitations` + optional `## Reviewing` (subsystem entry points). |
 
-Following Google's *Small CLs* guidance and Linux kernel patch discipline, err on the side of smaller, single-purpose PRs:
-- **Why small wins:** Small changes (roughly ~100 lines is an easy review; ~1,000 lines usually causes reviewer fatigue) get reviewed faster and more thoroughly, introduce fewer bugs, fail earlier if a design is wrong, and roll back cleanly.
-- **What to split:** Separate preparatory refactors, file moves (`git mv`), and formatting/style sweeps (e.g., `clang-format`, `ruff`) into earlier PRs so the behavioral PR diff stays clean. Keep bug fixes apart from features so each can be reverted or backported alone.
-- **Never shrink a PR by dropping tests:** A behavioral change ships with the tests that verify it.
-- **When a large PR is acceptable:** Large diffs are reasonable as a single PR when they are one mechanical change—such as whole-file deletions, pure renames/moves, or output of a trusted automated refactoring/formatting tool—**provided** they are not mixed with hand-written logic edits. State upfront that the diff is mechanical so reviewers know how to inspect it.
+## Cover the review dimensions that matter
 
-When one PR holds several dependent commits meant to be reviewed in order, the description serves as a **kernel cover letter**; when commits are parallel additions, iterative fixups, or squash-merged, skip per-commit enumeration and group changes by logical theme (separating primary changes from incidental maintenance fixes) so commit archaeology does not crowd out the design. When a commit walkthrough is warranted, format it for fast scanning rather than jamming SHAs, subjects, and prose into one dense bullet:
-- Open with short pointers on **where to start reading** (often the core logic, public interface, or a test demonstrating the new behavior) and any **mechanical/skippable commits** (pure moves, deletions, or formatter-only sweeps).
-- List the commits in order using a **two-line numbered layout**: put the plain-language intent (and any dependency or core-change marker) in **bold** on the first line, and place `` `<12-char-sha>` — <subject> `` on the indented second line as a reference index.
+Include only sections that carry real evidence for this diff, and never leave empty headings.
 
-For a large single-commit behavioral PR, still point reviewers to where to start reading.
+### Motivation, architecture, and scope boundaries
 
-## Address key review criteria without boilerplate
+Lead the opening paragraph with the problem, its observable or numerical impact, the net change, and any hard cross-PR merge dependency. When a PR bundles a prerequisite refactor or optimization alongside a feature, announce both parts in the opening paragraph so reviewers see the full scope immediately.
 
-Proactively answer the questions experienced maintainers check (as formalized in projects like OpenMC, Linux, and Swift), including **only** the points relevant to this diff:
+For internal refactors or multi-PR capabilities, name the long-range architectural goal and explain why this intermediate slice is clean and safe on its own. Whenever the diff introduces a new concept, data layout, abstraction, or invariant, define it on first mention and explain why it beats the obvious naive alternative. For major additions, proactively answer the two questions maintainers always ask: why this capability belongs in this repository, and how tightly it stays isolated from existing code paths.
 
-- **Testing vs. validation and reference-output updates:** Name the section `Testing` for software test suites—distinguishing unit tests from regression or integration tests—and reserve `Validation` for physics, numerical, or benchmark validation. Never mislabel golden-output regression tests as `snapshot tests` unless they actually use a snapshot framework. Prefer flat `###` subsections (such as new tests, updated tests, and per-configuration results) paired with concise one-line summaries or direct screenshots rather than verbose build recaps. Whenever a PR updates expected reference outputs (such as `results_true.dat`), list every affected test name cleanly grouped by commit or cause, then explain the exact mechanism and any numerical delta in plain paragraphs without generalizing a subset change to all files. Move bulky benchmark matrices to a trailing appendix with constant columns lifted into subheadings, separate **performed checks** from **reviewer steps**, state "Not run" and why if nothing ran, and never fabricate results.
-- **Performance and memory:** Quantify claimed speedups, memory reductions, or size changes with measured numbers, workload, and baseline. Note regressions, extra allocations, or complexity costs honestly, and present unmeasured expectations as expectations.
-- **Compatibility, APIs, and deprecation:** Highlight breaking changes, deprecations and their fallback lifecycle, CLI or file-format changes (XML, HDF5, JSON, statepoints), and any migration or release-note impact.
-- **Documentation & dependencies:** Note whether user/API documentation was updated for user-facing changes, and justify any new external software dependency.
-- **Rejected alternatives & shortcomings:** Explain non-obvious design trade-offs and known limitations so reviewers don't waste a round asking "why didn't you do X?" Don't add a trade-offs section just to fill space.
+### Interfaces, defaults, and compatibility
 
-## Target branch, commit hygiene, and attribution
+State exact parameter names, default values, CLI flags, and file-format changes (XML, HDF5, JSON, statepoints) rather than paraphrasing them vaguely. For user-facing capabilities, include one short usage snippet showing the minimal working configuration. Highlight breaking changes, deprecation timelines, migration steps, documentation updates, and justification for any new external dependency.
 
-- **Verify the target branch:** Do not assume `main`. Repositories like OpenMC target `develop` (keeping `master` for releases); projects like Swift target `main` for new work and `release/X.Y` for release-branch fixes.
-- **Flag noisy commit history:** Following Swift and kernel hygiene, note when a branch contains `WIP`, `fixup`, or `Address review comments` commits so the author can clean them up if the repo preserves per-commit history (never rewrite history unasked).
-- **Keep references grounded and self-contained:** Cross-reference verified issues/bugs (`Fixes #123`, bug URL) only when supplied or verified; include both short SHA (12+ chars) and subject when citing a commit. Never rely on a prior PR, chat, or bare link to explain the change. When an external URL is repeated or long, prefer shortcut reference links (`[display name]` with one consistent label and `[display name]: <url>` definitions grouped at the bottom, avoiding backticks inside the label for renderer compatibility).
-- **DCO & AI disclosure:** Never forge a human's `Signed-off-by` certification—only the human submitter can legally certify origin. Add AI-assistance attribution only when requested; if a repository mandates disclosure, surface that rule for the user to confirm.
-- **No artificial bloat:** Fixed line-count targets (like 150–220 lines), mandatory per-file tables, redundant PR-UI metadata (such as raw base-branch SHAs), and platform-specific Markdown gimmicks are not universal requirements. In Markdown tables, prefer splitting into clean rows with blank repeated cells over inline HTML `<br>`. Keep small PRs short; give complex PRs the space their risks and evidence warrant.
+### Testing, validation, and performance
 
-## Final-state snapshot, not a development diary
+Keep software verification separate from scientific or benchmark validation so reviewers can judge both coverage and physics accuracy:
 
-Follow Google's *Review the description before submitting* rule and the Linux kernel's `---` changelog convention:
-- Keep **every** PR title and body—on initial submission as well as post-review updates—an accurate description of the **final diff as it now stands**, not a diary of how the branch evolved or how verification runs were backfilled. Strip internal execution artifacts—such as ad-hoc test batch IDs (`A01`/`D04`), internal stage/phase labels, temporary rerun or process-pause notes, and "extra recheck" buckets—before publishing. This is doubly critical when a repository uses **squash-and-merge**, where the PR title and body become the permanent commit message.
-- When review rounds alter the approach, scope, or validation, update the main description to match, and record what changed since the previous review in a brief separate note or review reply.
+- **`Testing` (software suites):** Distinguish unit tests from regression or integration tests, and report what actually ran. Never call golden-output regression tests `snapshot tests` unless the suite genuinely uses a snapshot framework. Use flat `###` subsections (`### New tests`, `### Updated tests`, or per-configuration summaries) instead of verbose build logs.
+- **Reference-output updates:** Whenever a PR modifies expected reference files (such as `results_true.dat`), list every affected test name one per line grouped by root cause, then explain the exact mechanism and numerical delta in plain paragraphs below. Never generalize one test's numerical delta to all updated files.
+- **`Validation` (physics, numerical, or benchmark):** State the benchmark problem or analytical solution, quantitative comparison against the reference (including statistical uncertainties when stochastic), and what failure modes the check rules out. State clearly what remains unvalidated.
+- **`Performance` and memory:** Report measured timings, speedups, or memory footprints with exact problem size, hardware or thread/rank configuration, and baseline comparison. State regressions or extra memory costs candidly, and mark unmeasured expectations as expectations.
+- **Bulky artifacts:** Move large benchmark tables (dropping constant columns into subheadings) and long standalone reproduction scripts to a trailing `## Appendix` so they do not interrupt the main review flow. Separate performed checks from optional reviewer steps.
+
+### Limitations and reading entry points
+
+Place untested scope, known limitations, resource constraints, and planned follow-up work in a dedicated section before any `## Appendix`. Honest boundaries let reviewers judge whether an MVP slice is ready to merge now.
+
+For large diffs (roughly 500+ changed lines or multi-subsystem changes), add a short `## Reviewing` section that guides whole-diff reading without listing commits:
+
+- **Start here:** Name 2–3 core entry points (the central module, public interface, or primary integration test) in reading order.
+- **Mechanical or generated diffs:** Call out pure renames, formatting sweeps, generated schemas, or test fixture files that reviewers can skim last.
+
+## Prose craft, references, and snapshot discipline
+
+Apply disciplined engineering prose across every section:
+
+- **General → Specific → Takeaway:** Open the PR body, each `##` section, and each `###` subsection with a full-scope claim, unpack details below, and close with the consequence when synthesis adds value. Inside individual paragraphs, open with scope before details. Use horizontal rules (`---`) sparingly between major sections on long PRs when they aid scanning.
+- **Clean lists and bounded nesting:** Use bullet lists (`-`) for 3+ parallel items and numbered lists (`1.`, `2.`) for ordered steps, with one concrete item per line. Explain causes and behavior changes in plain paragraphs below rather than stacking bold-prefixed parenthetical bullet walls or inline semicolon chains. Keep heading depth and list nesting at most three levels deep (prefer 1–2 list levels).
+- **Concise sentences and precise cohesion:** Allow at most one brief `(...)` per sentence with no semicolons inside parentheses. Follow Given–New order, pair `this`/`these` with concrete shell nouns (`this fallback`, `these bounds`), and avoid bare `this`, vague `the same ...`, or unanchored `also` across paragraphs. Put core claims in the main clause and match connectors to the actual relation (`because` for verified cause, `to ...` for intent, `although`/`whereas` for trade-offs).
+- **Certainty conservation and concrete verbs:** Match claim strength across title, opening summary, validation, and limitations; never upgrade a hedged caveat into an unqualified headline. Replace filler (`This PR`, `basically`, `simply`, `in order to`) and vague verbs (`handle`, `improve`) with concrete verbs and codebase terms.
+- **Self-contained references and attribution:** Cross-reference only verified issues or design docs, and never let a bare link replace the explanation. Cite a 12-character SHA and subject only for an already-merged historical commit (such as a regression source). Prefer reference-style links for repeated or long URLs, avoid inline HTML `<br>` in Markdown tables, never forge `Signed-off-by` (DCO), and include AI-assistance disclosure only when requested or mandated by repository policy.
+- **Final-state snapshot:** Every draft—initial or post-review—describes the final `base..HEAD` diff as it now stands. Remove chronological diary phrasing such as `after fixing X` or `backfilled Y`, temporary rerun notes, and internal execution labels (batch IDs or stage/phase tags). Record post-review changes in a separate short note or review reply.
+
+## Common PR anti-patterns
+
+Avoid these recurring weaknesses seen in both handwritten and agent-drafted scientific PRs:
+
+- **Commit-list narration:** Enumerating branch commits with SHAs instead of synthesizing `base..HEAD` by theme.
+- **Buried scope or hidden bundles:** Starting with a long textbook background or hiding a bundled refactor/optimization deep inside the body instead of declaring it in the opening paragraph.
+- **Q&A heading sprawl:** Writing conversational FAQ headings (`What is...`, `Why did I...`) with inconsistent `#`/`##` levels.
+- **Missing software tests:** Reporting physics plots or checking a template checkbox without stating which automated unit or regression tests were added and executed.
+- **Mid-body script dumps:** Pasting 80+ line reproduction scripts or raw multi-case matrices in the middle of `Validation` instead of placing them in a trailing `Appendix`.
+
+## Original exemplars
+
+The two fictional exemplars below demonstrate target density, structure, and voice for small-to-medium and large scientific-computing PRs.
+
+### Exemplar 1: Small-to-medium feature with bundled data-layout optimization
+
+````markdown
+Title: Add linear temperature interpolation for multigroup absorption cross sections
+
+Add opt-in linear temperature interpolation for multigroup absorption cross sections and flatten per-material cross-section storage into contiguous arrays. Previously, the solver selected only the nearest temperature table, producing up to 35 pcm reactivity bias across fuel-temperature ramps while spending 28% of source updates chasing nested pointers. Existing inputs remain unchanged because nearest-table lookup stays the default.
+
+## Design and Changes
+
+Contiguous cross-section arrays replace nested per-material maps inside `MaterialTable` so temperature bracketing reads adjacent memory without indirect lookups:
+
+```python
+settings.temperature_interpolation = "linear"  # default: "nearest"
+```
+
+When a nuclide provides two or more temperature tables, `MaterialTable::eval_absorption()` locates the bounding pair once per cell temperature update and caches the interpolation weight. Nuclide tables with a single temperature set a `single_grid_` flag and return the stored value directly, preventing out-of-bounds reads when users enable linear mode globally.
+
+Storing flattened arrays adds 1.2 MiB per 64-group nuclide compared to the previous sparse map. This memory increase is acceptable because flattening removes per-group pointer indirection during inner-loop scattering and absorption updates.
+
+## Testing
+
+Ran the full local test suite (`ctest --output-on-failure`) in Debug and Release builds with all 142 tests passing.
+
+### New tests
+- `test_mgxs_linear_temp_interp` (unit): verifies exact linear weights, endpoint clamping, and single-temperature fallback.
+- `test_pincell_doppler_ramp` (regression): checks eigenvalue monotonicity across 600 K, 900 K, and 1200 K.
+
+No existing reference outputs changed because default behavior remains `nearest`.
+
+## Validation and Performance
+
+On an analytical 1-group homogeneous medium with $\Sigma_a(T)$ varying linearly between 600 K and 1200 K, the interpolated absorption rate at 900 K matches the exact value to machine precision ($< 10^{-14}$ relative error). On a 3D 64-group LWR pincell at 900 K (interpolated between 600 K and 1200 K tables) compared against a direct 900 K reference library, $k_\text{eff}$ agrees within $11 \pm 4$ pcm, down from $34 \pm 4$ pcm under nearest-table lookup.
+
+On a 64-group 3D assembly benchmark with 4.8M flat source regions on a dual-socket 64-core Xeon 8468, total wall-clock time drops by 18.8% from 184.2 s to 149.6 s. Source-update time accounts for most of that reduction, falling 2.7x from 52.1 s to 19.4 s.
+
+## Limitations
+
+- Temperatures outside the tabulated range clamp to the nearest boundary table and emit a single warning rather than extrapolating.
+- Cubic-spline interpolation and scattering-matrix temperature interpolation are deferred to follow-up work.
+````
+
+### Exemplar 2: Large new solver capability
+
+````markdown
+Title: Add 3D ray-traced CMFD acceleration solver
+
+Introduce an opt-in 3D Coarse-Mesh Finite Difference (CMFD) acceleration solver for multigroup eigenvalue sweeps. Unaccelerated power iteration on high-dominance-ratio cores requires 300–500 inactive batches to converge the fission source; CMFD couples a coarse-mesh diffusion solve to each transport outer iteration to reduce inactive batches while keeping all existing unaccelerated transport paths unchanged.
+
+## Motivation
+
+High-dominance-ratio LWR models converge slowly under pure power iteration because global fission-source modes decay weakly per transport sweep. Integrating CMFD directly into the existing transport loop avoids serializing cell fluxes and surface currents to an external diffusion code between iterations.
+
+An external PETSc dependency was rejected for this initial slice to keep the build lightweight and self-contained; the coarse system uses a dedicated Red-Black Gauss-Seidel solver sized for typical reactor coarse meshes ($< 10^5$ cells).
+
+## Design and Changes
+
+### Coarse-mesh balance and solver isolation
+
+All CMFD state and linear-algebra routines live under `src/cmfd/` and execute only when `settings.cmfd.enabled` is true. During each transport sweep, ray crossings accumulate net coarse-mesh surface currents into `CmfdMesh` via a single guarded hook in `TransportSweep::cross_surface()`.
+
+After each outer iteration, `CmfdSolver::compute_coupling()` forms the nonlinear correction factor $\hat{D}$ that preserves transport-consistent net currents across every coarse face. To prevent negative fluxes when a coarse cell contains optically thin void regions, $\hat{D}$ is damped using the standard Larsen-Morel limiter whenever $|\hat{D}| > \tilde{D}$; removing or relaxing this limiter can cause coarse-matrix divergence on voided reflector cells.
+
+### Configuration and compatibility
+
+Enable CMFD through a new optional settings block without modifying existing input schemas:
+
+```python
+settings.cmfd.enabled = True
+settings.cmfd.mesh_shape = (17, 17, 20)
+settings.cmfd.damping_factor = 0.7  # default: 1.0
+```
+
+Existing input decks that omit `settings.cmfd` execute the original unaccelerated code path with bit-identical results. User documentation has been added under `docs/usersguide/cmfd.rst`.
+
+## Testing
+
+Ran the unit and regression suites locally under GCC 13 with OpenMP enabled (`pytest tests/unit_tests tests/regression_tests/cmfd`).
+
+### New tests
+- `test_cmfd_current_conservation` (unit): verifies surface-current tallies match analytical divergence on a 2x2x2 cube.
+- `test_cmfd_dhat_limiter` (unit): checks $\hat{D}$ clamping under optically thin void cells.
+- `test_c5g7_2d_cmfd` (regression): verifies accelerated eigenvalue and pin-power tallies against reference tolerances.
+
+### Updated tests
+- `test_settings_xml_roundtrip`: extended to cover default and custom `cmfd` XML blocks. No existing reference outputs changed.
+
+## Validation and Performance
+
+On the 3D C5G7 benchmark (7 groups, 1.2M fine regions, 16 OpenMP threads on an AMD EPYC 9354), CMFD matches the unaccelerated transport eigenvalue within statistical uncertainty while reducing inactive batches from 250 to 40:
+
+| Configuration | $k_\text{eff}$ | Inactive batches | Total wall time | Peak RSS |
+| --- | --- | --- | --- | --- |
+| Unaccelerated baseline | $1.14308 \pm 0.00014$ | 250 | 412.5 s | 3.1 GiB |
+| CMFD enabled (damping 0.7) | $1.14315 \pm 0.00011$ | 40 | 128.4 s | 3.4 GiB |
+
+Pin-power maximum relative difference across all fuel pins is 0.14% (within $2\sigma$ statistical noise).
+
+## Limitations and Follow-up
+
+- Supports structured Cartesian coarse meshes only; unstructured and cylindrical coarse grids are deferred.
+- Parallelism is limited to OpenMP shared memory; MPI domain-decomposed coarse solves are planned for a subsequent PR.
+- CMFD coarse fluxes are not yet written to statepoint files, so restarting an accelerated run recomputes $\hat{D}$ from the first resumed batch.
+
+## Reviewing
+
+- **Start here:** Read `include/cmfd/cmfd_solver.h` for data ownership and public entry points, then `src/cmfd/cmfd_solver.cpp` for coupling-factor formation, and finally the sweep hook in `src/transport_sweep.cpp`.
+- **Mechanical files:** `schemas/settings.rng` and `docs/api/settings.rst` contain generated schema and API reference updates.
+````
 
 ## Revision checklist
 
-- Do the title and first paragraph alone tell a reviewer what changes, why, and any hard cross-PR merge dependency—at the same certainty level as Testing/Validation and Limitations?
-- Is every new concept, abstraction, invariant, or complex/"clever" mechanism introduced in the diff defined on first mention and explained clearly (how it works, why it is safe/necessary)?
-- Does the draft apply General → Specific → Takeaway across the PR, sections, and subsections (with General → Specific inside paragraphs, closing with a takeaway when it adds synthesis), separating clean item lists from plain explanatory paragraphs without semicolon chains or parenthetical overload?
-- Are software test suites titled `Testing` (distinguishing unit tests from regression/integration tests and avoiding `snapshot test` misnomers), and is every updated reference-output test named and explained accurately?
-- Do paragraphs open with full-scope topic sentences, follow Given–New with concrete shell nouns, and use accurate logical connectors (cause vs. design intent vs. trade-off) without cross-section vague references?
-- Is the target base branch verified (e.g., `main` vs `develop` vs `release/*`), and is the diff measured from `merge-base` to `HEAD`?
-- Is every claim (bug cause, speedup, test run, acceptance threshold, memory/compatibility impact, issue link) backed by the diff, measurements, or the user?
-- Does the description stand alone without the issue tracker, chat, or an earlier PR?
-- Is the PR focused on one logical goal (with tests included), or is a split proposed / primary vs. incidental work clearly separated?
-- For multi-commit or large PRs, is the change organized by logical theme—or by ordered commit walkthrough only when commit-by-commit review is actually needed?
-- Are bulky validation matrices placed in a trailing appendix with constant/irrelevant columns stripped, and are untested scope and known limitations placed in their own section before any appendix?
-- Does the draft read as a clean final-state snapshot with stale pre-review details, development-diary phrasing, diff-repeating per-file tables, empty headings, and unauthorized `Signed-off-by` / AI tags removed?
-- For a non-trivial or agent-assisted PR, did the author verify the draft's core claims, edge cases, and implicit trade-offs via the companion author check before publishing?
+- Do the title and opening 2–4 sentences match the repository's title style and declare the full net scope (including any bundled refactor), impact, and hard cross-PR dependencies at the same certainty level as the body?
+- Is the body organized by logical theme across `base..HEAD` rather than enumerating branch commits, with 12-character SHAs used only for already-merged historical commits?
+- Does the structure scale cleanly to PR size (Tiny / Small-to-Medium / Large) with no empty headings or redundant H1 title?
+- Is every new concept, data structure, invariant, parameter default, and non-obvious trade-off defined clearly on first mention?
+- Are software suites titled `Testing` (distinguishing unit from regression/integration tests, avoiding `snapshot test` misnomers, and listing every updated reference-output test by cause) while physics/benchmark checks sit under `Validation` and measured timings include workload, hardware/config, and baseline?
+- Are untested scope, compatibility impacts, and known limitations placed before any trailing `Appendix`, with bulky matrices and long reproduction scripts moved into the appendix?
+- Does the draft read as a crisp final-state snapshot with General → Specific → Takeaway flow, clean item lists separated from explanatory paragraphs, no parenthetical overload, no development-diary artifacts, and no unauthorized `Signed-off-by` or AI tags?
+- For non-trivial diffs, does the response include a brief companion **author check** outside the copyable body?

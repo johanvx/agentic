@@ -1,44 +1,54 @@
-<!-- Optional starting point when the repository has no PR/MR template.
-     Remove placeholders, comments, and any section that does not help reviewers.
-     Provide the PR title separately; do not paste it into the body by default. -->
+<!-- Fallback structure when the repository has no PR/MR template.
+     Remove comments, placeholders, and any section that does not add value.
+     For tiny PRs, drop headings other than `## Testing`.
+     Provide the PR title separately; do not repeat it as an H1 inside the body. -->
 
-## Problem
+<2–4 sentence opening summary: motivating problem and impact, core net change across base..HEAD (including any bundled refactor), user-facing effect, and any hard cross-PR merge dependency.>
 
-<What prompted this change? State the observable, numerical, or maintenance impact—and the long-range goal if this is a preparatory refactor.>
+<!-- Optional on small PRs when the opening summary already covers motivation:
+## Motivation
 
-## Approach
+<Why this change is needed, long-range architectural goal if preparatory, and any major rejected architectural alternatives.>
+-->
 
-<Explain the core design or behavior change in General -> Specific -> Takeaway order across sections and subsections (General -> Specific inside individual paragraphs, closing with a takeaway when it adds synthesis).
-- Define any new concept, abstraction, invariant, or non-obvious mechanism on first mention and explain why it is safe or necessary.
-- Keep item lists crisp (one item per line) and explain causes or behavior changes in plain paragraphs below rather than semicolon chains or bold-prefixed bullet walls.>
+## Design and Changes
+
+<!-- For large PRs, split into flat `###` subsections by logical theme rather than by file or commit order.
+     Define new concepts, data structures, and invariants on first mention; include a short usage snippet and exact defaults for user-facing changes. -->
+
+<Core design, behavior changes, and key trade-offs in General -> Specific -> Takeaway order. Separate clean item lists from explanatory paragraphs.>
 
 ## Testing
 
-<!-- Use `## Validation` only when reporting physics, numerical, or benchmark validation rather than software test suites.
-     For multi-part test reports, prefer flat `###` subsections such as `### New tests`, `### Updated tests`, and per-configuration results (concise summary + direct output or screenshots).
-     When reference outputs change (e.g., `results_true.dat`), list every affected test name grouped by cause and explain the reason in plain paragraphs below. -->
+<!-- Report automated software suites here (distinguishing unit tests from regression or integration tests).
+     If expected reference outputs changed (e.g., `results_true.dat`), list every affected test name grouped by cause and explain the mechanism and delta in plain paragraphs below. -->
 
-<Summary of tests actually run (unit tests and regression/integration tests) and observed outcomes. If none ran, say so.>
+<Tests actually run and observed outcomes. If none ran, state that explicitly.>
 
-<!-- Add only if relevant:
-## Limitations, compatibility, and untested scope
-<Untested/unrun scope, resource limits, known limitations, intentional follow-ups, rejected alternatives, breaking changes, migration notes, or new dependencies. Place before any appendix.>
+<!-- Add only the optional sections relevant to this diff:
+
+## Validation and Performance
+
+<Physics, numerical, or benchmark validation with quantitative reference comparisons, plus measured runtime or memory numbers with workload, hardware/config, and baseline.>
+
+## Compatibility and Limitations
+
+<Breaking changes, deprecations, API/CLI/file-format changes, migration notes, new dependencies, untested scope, known limitations, and planned follow-ups. Place before any Appendix.>
 
 ## How to test
-<Optional steps a reviewer can perform; keep separate from checks already run.>
+
+<Optional manual verification steps for reviewers, kept separate from checks already run.>
 
 ## Reviewing
-- **Start here:** <Core commit, entry point, or test to read first.>
-- **Skippable / mechanical:** <Omit if none; e.g., pure moves, deletions, or formatter-only commits.>
 
-1. **<Plain-language intent (note if core or depends on an earlier step)>**
-   `<12-char-sha>` — <commit subject>
-2. **<Next step intent (depends on 1)>**
-   `<12-char-sha>` — <commit subject>
+- **Start here:** <2–3 core subsystem files, public interfaces, or primary tests to read first.>
+- **Mechanical / generated diffs:** <Omit if none; e.g., pure renames, formatting sweeps, or generated schemas.>
 
-## Related issues
-<Verified issue/bug references only; do not invent links.>
+## Related Issues
+
+<Verified issue or bug references only; never invent links.>
 
 ## Appendix
-<Optional trailing tables for large multi-case test/benchmark matrices; drop constant and irrelevant columns.>
+
+<Bulky multi-case benchmark tables (with constant columns lifted into subheadings) or long standalone reproduction scripts.>
 -->
