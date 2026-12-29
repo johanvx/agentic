@@ -29,7 +29,7 @@
 
 ## Validation and Performance
 
-<Physics, numerical, or benchmark validation with quantitative reference comparisons, plus measured runtime or memory numbers with workload, hardware/config, and baseline.>
+<Physics, numerical, or benchmark validation with quantitative comparisons against an explicit target-base reference, plus measured runtime or memory numbers using like-for-like metrics, scale preconditions, workload, and hardware/config.>
 
 ## Compatibility and Limitations
 
