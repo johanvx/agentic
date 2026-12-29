@@ -13,7 +13,7 @@ Never turn a PR description into a chronological list of branch commits. Reviewe
 
 ## Adapt the title and scale to the PR
 
-Check the repository's recent merged PRs and `CONTRIBUTING.md` before choosing a title format. Match local practice rather than imposing one global prefix rule:
+Default to a plain imperative or descriptive PR title without a `type:` prefix. Check `CONTRIBUTING.md`, PR templates, CI title checks, and recent merged PR titles before adding Conventional Commit or component prefixes, and never infer PR title prefixes from `git log` commit subjects because many repositories use Conventional Commits for commits while keeping PR titles plain:
 
 | Repository convention | Title pattern | Examples |
 | --- | --- | --- |
