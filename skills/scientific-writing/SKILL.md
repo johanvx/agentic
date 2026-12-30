@@ -1,7 +1,7 @@
 ---
 name: scientific-writing
-description: Plan, organize, synthesize, draft, and prepare scientific and engineering documents across six levels of writing decisions, combining Michael Alley's prose craft, Edward R. Tufte's high data-ink visual design, AI-assisted research workflows, and LaTeX, Word, or Typst (sci-propos-writing 0.2.0) builds. Use for research papers, laboratory reports, memos, design reports, formal letters, emails, instructions, proposals, outlines, and multi-session research records. Hand off diagnostic critique, proofreading, or auditing of existing prose (including scientific manuscripts) to prose-review, complete reactor-physics manuscript lifecycles to paper, and talks or posters to scientific-presentation or scientific-poster.
-compatibility: Plain text and Markdown need no extra tools. Document builds use LaTeX, Word templates (report-en.dotx, report-en-letter.dotx, report-zh.dotx) with python-docx via uv, Typst 0.15 with sci-propos-writing 0.2.0 for drafting and preview, poppler (pdftoppm) and LibreOffice for page inspection, and Python via uv for analysis or prose-metric scripts.
+description: Plan, organize, synthesize, draft, and prepare scientific and engineering documents across six levels of writing decisions, combining Michael Alley's prose craft, Edward R. Tufte's high data-ink visual design, AI-assisted research workflows, and LaTeX, Word, or Typst (sci-propos-writing 0.3.0) builds. Use for research papers, laboratory reports, memos, design reports, formal letters, emails, instructions, proposals, outlines, and multi-session research records. Hand off diagnostic critique, proofreading, or auditing of existing prose (including scientific manuscripts) to prose-review, complete reactor-physics manuscript lifecycles to paper, and talks or posters to scientific-presentation or scientific-poster.
+compatibility: Plain text and Markdown need no extra tools. Document builds use LaTeX, Word templates (report-en.dotx, report-en-letter.dotx, report-zh.dotx) with python-docx via uv, Typst 0.15 or later with sci-propos-writing 0.3.0 for drafting and preview, poppler (pdftoppm) and LibreOffice for page inspection, and Python via uv for analysis or prose-metric scripts.
 ---
 
 # Scientific Writing
@@ -62,7 +62,7 @@ Coordinate choices across six interdependent levels rather than applying mechani
 
 Audit every drafted or tightened passage across all seven dimensions before accepting it, because stylistic compression can silently distort scientific meaning:
 
-1. **Quantities and exponents:** preserve exact values, precision, signs, and powers of ten.
+1. **Quantities and exponents:** preserve exact values, precision, signs, and powers of ten. Matching rounded values establish agreement only at the reported precision.
 2. **Measurement units and denominators:** keep every quantity paired with its explicit unit and denominator.
 3. **Entities and acronyms:** preserve exact physical referents and define acronyms on first use.
 4. **Assumptions and variable definitions:** retain experimental or simulation conditions without substituting unstated metrics, timeframes, or scopes.
@@ -70,7 +70,7 @@ Audit every drafted or tightened passage across all seven dimensions before acce
 6. **Citation attribution:** keep every claim bounded to what the cited source actually supports.
 7. **Epistemic boundaries:** separate simulation from empirical measurement, association from causation, and attainability (`can reach`) from verified compliance (`is` or `satisfies`).
 
-Explicitly distinguish six missing-information statuses whenever evidence is absent:
+Use these six distinctions (`L01`) when the evidence supports them, and keep the source wording when no narrower label fits (for example, `"GPU acceleration was not evaluated"` leaves both the method and the effect unknown):
 
 - **Unreported:** absent from the supplied notes or excerpt (never assume the underlying work was skipped).
 - **Unavailable:** inaccessible due to restrictions, missing archives, or external barriers.
@@ -106,8 +106,8 @@ Load only the references relevant to the active task so context stays focused:
 - **Six-level drafting decisions, Alley's craft targets, and convention reconciliations:** [references/writing-decisions.md](references/writing-decisions.md)
 - **Document-type structures (papers, lab reports, memos, design reports, letters, emails, instructions, proposals):** [references/document-types.md](references/document-types.md)
 - **Grammar, punctuation, usage, citations, and Tufte zero-chrome typography:** [references/form-and-format.md](references/form-and-format.md)
-- **LaTeX, Word, and Typst (`sci-propos-writing` 0.2.0) builds and submission porting:** [references/building-documents.md](references/building-documents.md)
+- **LaTeX, Word, and Typst builds and submission porting:** [references/building-documents.md](references/building-documents.md)
 - **Multi-session AI-assisted research workflows, verification checks, and claim ledgers:** [references/ai-research-workflow.md](references/ai-research-workflow.md) and templates under `assets/research-project/`
 - **Worked examples (bounded revisions, semantic fidelity, epistemic status, synthesis, and research records):** [references/worked-examples.md](references/worked-examples.md)
-- **Principle traceability and provenance (`P01`–`P24`, `C.1`–`C.3`, inherited conventions):** [references/traceability.md](references/traceability.md)
+- **Principle traceability and provenance (`P01`–`P24`, `C.1`–`C.3`, `L01`, inherited conventions):** [references/traceability.md](references/traceability.md)
 - **Bibliographic sources for Alley, Tufte, Whitesides, Nature Portfolio, and AI-research case studies:** [references/sources.md](references/sources.md)

@@ -1,6 +1,6 @@
 # Building Documents (LaTeX, Word, Typst, and Submission Porting)
 
-Read this reference when compiling documents in LaTeX, Microsoft Word, or Typst (`sci-propos-writing` 0.2.0), or when porting an approved Typst or Markdown draft into a venue's submission format. Verify tool availability before running build commands, and report honestly whenever a compiler, template, or visual renderer is unavailable.
+Read this reference when compiling documents in LaTeX, Microsoft Word, or Typst (`sci-propos-writing` 0.3.0), or when porting an approved Typst or Markdown draft into a venue's submission format. Verify tool availability before running build commands, and report honestly whenever a compiler, template, or visual renderer is unavailable.
 
 ## General Format Policy
 
@@ -17,7 +17,7 @@ Use the project's or venue's class file, bibliography style, and build command (
 
 ## Microsoft Word (`.docx`)
 
-When revising an existing `.docx`, work on a copy and preserve its native styles rather than rebuilding from scratch. For a journal, use the venue's Word template. For new reports, the `sci-propos` repository provides three pure-Python generated Word templates using Office-native fonts (`Cambria` + `SimSun` for body, `Calibri` + `DengXian` for headings, `Consolas` for code) and pure-black defaults:
+When revising an existing `.docx`, work on a copy and preserve its native styles rather than rebuilding from scratch. For a journal, use the venue's Word template. For new reports, the `sci-propos` repository provides three pure-Python generated Word templates using Office-native fonts (`Cambria` + `SimSun` for body, `Calibri` + `DengXian` for headings, `Consolas` for code) and near-black body text (`#141414`):
 
 | Template | Paper | Language |
 |---|---|---|
@@ -25,31 +25,32 @@ When revising an existing `.docx`, work on a copy and preserve its native styles
 | `word/report-en-letter.dotx` | US Letter (1 in margins) | English (`en`) |
 | `word/report-zh.dotx` | A4 (2.5 cm margins) | Simplified Chinese (`zh-Hans`, 2-char first-line indent, CJK spacing) |
 
-Start from the matching `.dotx` or build via `python-docx` (`uv run --no-project --with python-docx ...`) on a copy of it, applying its native styles:
+`python-docx` 1.2.0 rejects `.dotx` files passed directly to `Document()` because their `[Content_Types].xml` declares `wordprocessingml.template.main+xml`, and simply renaming `.dotx` to `.docx` leaves that content type unchanged. Choose the route matching your template:
+
+- **Customized or venue `.dotx` template (retains all custom styles and numbering):** either create a new document from the `.dotx` in Word and save it as `.docx`, or work headlessly on a copy by rewriting `wordprocessingml.template.main+xml` to `wordprocessingml.document.main+xml` in `[Content_Types].xml` before opening the `.docx` copy with `python-docx`.
+- **Stock `sci-propos` templates:** the v0.3.0 generator writes either a native `.docx` (for direct `python-docx` editing) or a `.dotx` depending on the output suffix. From the `sci-propos` checkout, run one command into a fresh path (adding `--accent 00561F` for an optional single-color institutional variant):
+
+```sh
+uv run --no-project --with python-docx python word/source/make_template.py tmp/report-en.docx
+uv run --no-project --with python-docx python word/source/make_template.py --paper us-letter tmp/report-en-letter.docx
+uv run --no-project --with python-docx python word/source/make_template.py --lang zh-Hans tmp/report-zh.docx
+```
+
+Open the `.docx` with `Document(path)`, replace the sample content, and save the draft separately. Reopen the saved `.docx` to verify page size, styles, heading numbering (`word/numbering.xml`), and table headers before rendering. If a Chinese preview renders missing glyphs as empty squares, inspect the fonts visible to the renderer and retry with an available CJK fallback in a temporary profile, preserving document styles and disclosing any font substitutions.
 
 - **Core text and metadata:** `Normal` (10.5 pt, justified), `Body Flush`, `Title` (19 pt), `Subtitle` (12.5 pt), `Document Meta` (9.5 pt), `Byline`, `Summary Heading`.
 - **Headings:** `Heading 1`–`Heading 3` (14 / 12 / 10.5 pt) bind to OOXML automatic multi-level numbering (`1`, `1.1`, `1.1.1`) and populate Word's automatic Table of Contents—do **not** type heading numbers manually. Use `Unnumbered Heading` for References or Acknowledgments.
-- **Equations and tables:** `Equation` provides centered and right-aligned tab stops (`Tab`, equation, `Tab`, `(1)`). `Three-Line Table` applies booktabs rules with repeating header rows across page breaks. Keep `Caption` (with `Caption Label`) below figures and above tables.
+- **Equations and tables:** `Equation` provides centered and right-aligned tab stops (`Tab`, equation, `Tab`, `(1)`). `Three-Line Table` applies booktabs rules. For new tables, mark the header row (`<w:tblHeader/>`) to repeat across page breaks as in the sample table. Keep `Caption` (with `Caption Label`) below figures and above tables.
 - **Other styles and headers:** `Bibliography`, `Code`, `List Bullet`, `List Number`. Headers and footers use `different first page` so the running title and centered page number start on page 2.
-
-To rebuild templates or generate an optional single-accent institutional variant from a `sci-propos` checkout:
-
-```sh
-cd word/source
-uv run --with python-docx python make_template.py ../report-en.dotx
-uv run --with python-docx python make_template.py --paper us-letter ../report-en-letter.dotx
-uv run --with python-docx python make_template.py --lang zh-Hans ../report-zh.dotx
-uv run --with python-docx python make_template.py --accent 00561F ../report-en-accent.dotx
-```
 
 Hand off tracked changes, comment-heavy reviews, or complex `.docx` XML work to the `docx` skill when available.
 
-## Typst Drafting (`sci-propos-writing` 0.2.0)
+## Typst Drafting (`sci-propos-writing` 0.3.0)
 
 Use Typst for fast drafting, mathematical typesetting, vector graphics, and visual preview. Do **not** submit a Typst manuscript unless the venue explicitly accepts Typst sources; port the approved draft to LaTeX or Word before submission.
 
 ```typst
-#import "@preview/sci-propos-writing:0.2.0": *
+#import "@preview/sci-propos-writing:0.3.0": *
 
 #show: report.with(
   lang: "en",
@@ -65,12 +66,14 @@ Use Typst for fast drafting, mathematical typesetting, vector graphics, and visu
 )
 
 = Introduction
-...
+State the objective and scope here.
+
 #show: appendix
 = Raw Data
-...
-#bibliography("refs.bib", style: "ieee")
+Describe the supporting data here.
 ```
+
+For a cited report, supply a bibliography file, cite its keys in the text, and add `#bibliography("refs.bib", style: "ieee")` where the references belong, confirming that every citation resolves.
 
 ### Document functions and options
 
@@ -80,10 +83,14 @@ Use Typst for fast drafting, mathematical typesetting, vector graphics, and visu
   - `memo`: high-density engineering brief (`to`, `from`, `cc`, `date`, `subject`, `doc-id`, `logo`, `note`, `numbered: false` by default).
   - `letter`: modern flush-left English block style and standard Simplified Chinese formal letter layout (`sender`, `recipient`, `date`, `subject`, `salutation`, `closing`, `signature`, `signature-image`, `enclosures`, `cc`, `logo`).
   - `#show: appendix`: starts each top-level heading on a new page as `Appendix A: Title` (localized automatically when `lang: "zh-Hans"`) and numbers figures, tables, and equations as `A-1` and `(A-1)`.
-- **Common options:** `lang` (`"en"` default, or `"zh-Hans"`), `style` (`"serif"` default, or `"sans"`), `heading-style` (`"sans"` default, or `"serif"`), `paper` (`"a4"` with 2.5 cm margins, or `"us-letter"` with 1 in margins), `size` (`10.5pt`), `justify` (`true` by default, with English hyphenation), `numbered` (`true` for `report`/`paper`, `false` for `memo`/`letter`), `accent` (`none` pure black by default, or one institutional `color` such as `rgb("#00561F")`), and font overrides (`font`, `heading-font`, `cjk-font`, `code-font`, `math-font`).
-- **Helpers from `sci-propos-core:0.2.0`:** `cols` (multi-column grids and small multiples), `hl` (explicit emphasis), `callout` (understated emphasis block), `source` (quiet attribution below figures or tables), `annotate` (direct callouts on figures), `fit-logo`, `qr-code`, `inst`, `citet`, `citep`, `small`, `tiny`, `large`, `compact`, `vfill`, `hfill`. Native code blocks and three-line tables (with tabular numerals) work directly without wrappers.
-- **Starter and compilation:** `typst init @preview/sci-propos-writing:0.2.0 my-report` creates a starter skeleton; compile directly with `typst compile main.typ` (cross-platform font fallbacks require no font-detection flags). See `examples/solver-benchmark/report.typ` and `writing/tests/smoke/` in a local `sci-propos` checkout for end-to-end examples.
-- **Local package installation:** `sci-propos-writing:0.2.0` is not on Typst Universe yet. If missing, locate a local `sci-propos` checkout and ask the user before running `./scripts/install-local.sh` (which symlinks `core/`, `presentation/`, `writing/`, and `poster/` into Typst's local `preview/sci-propos-<name>/0.2.0/` folder on macOS/Linux, or copy/symlink into `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.2.0\` on Windows). If no checkout is found, ask for it or build from the rules in this skill and state so explicitly.
+- **Common options:** `lang` (`"en"` default, or `"zh-Hans"`), `style` (`"serif"` default, or `"sans"`), `heading-style` (`"sans"` default, or `"serif"`), `paper` (`"a4"` with 2.5 cm margins, or `"us-letter"` with 1 in margins), `size` (`10.5pt`), `justify` (`true` by default, with English hyphenation), `numbered` (defaults to `true` for `report` and `paper` and `false` for `memo`, omitted for `letter`), `accent` (`none` for the default neutral palette, or one institutional `color` such as `rgb("#00561F")`), and font overrides (`font`, `heading-font`, `cjk-font`, `code-font`, `math-font`).
+- **Helpers from `sci-propos-core:0.3.0`:** `cols` (multi-column grids and small multiples), `hl` (explicit emphasis), `callout` (understated emphasis block), `source` (quiet attribution below figures or tables), `annotate` (direct callouts on figures), `fit-logo`, `qr-code`, `inst`, `citet`, `citep`, `small`, `tiny`, `large`, `compact`, `vfill`, `hfill`. Native code blocks and three-line tables (with tabular numerals) work directly without wrappers.
+
+### Verify the build
+
+For a new project, run `typst init @preview/sci-propos-writing:0.3.0 my-report`, then compile with `typst compile main.typ` inside `my-report`. Inspect font warnings and rendered text, especially for CJK content, and disclose any font substitutions. See `examples/solver-benchmark/report.typ` and `writing/tests/smoke/` in a local `sci-propos` checkout for end-to-end examples.
+
+Preserve an existing project's version pin. For a missing package or a manifest version mismatch, check the resolved `writing/typst.toml` and `core/typst.toml` against the actual `#import` statements (a versioned symlink for an older release can fail if it points to a newer checkout). Use a matching checkout or a project-local package path (`--package-local-path`). Because `scripts/install-local.sh` replaces user-level package entries for all four `sci-propos` packages, obtain user approval before running it.
 
 ## Other Formats
 

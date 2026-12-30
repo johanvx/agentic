@@ -4,12 +4,13 @@ Read this reference when verifying the evidentiary basis behind a drafting rule,
 
 ## Scope and Provenance Categories
 
-This skill integrates four distinct provenance layers kept explicitly separate so normative guidance is never confused with illustrative examples or local adaptations:
+This skill integrates five distinct provenance layers kept explicitly separate so normative guidance is never confused with illustrative examples, paper extensions, or local integration additions:
 
 1. **Course guidance (`P01`–`P24`):** explicit instructional guidance from an academic STEM writing curriculum covering lexical register, clause hierarchy, cohesion and coherence, paragraph control, multi-source synthesis, and IMRaD architecture.
 2. **Cross-source synthesis (`C.1`):** operational reconciliations uniting overlapping or tension-bearing course guidelines across section voice, IMRaD boundaries, and multi-level coordination.
-3. **Author extensions (`C.2`–`C.3`, plus epistemic-status taxonomy):** operational audit protocols (the seven-dimensional semantic-fidelity gate, missing-information epistemic distinctions, published-article fallibility awareness) and self-contained demonstrative teaching examples.
-4. **Inherited repository conventions:** established technical-writing, visual-display, document-build, and AI-assisted research practices (Alley, Tufte, Whitesides, Tao, Cohn, Nature Portfolio, and `sci-propos-writing` 0.2.0).
+3. **Author extensions (`C.2`–`C.3`):** the seven-dimensional semantic-fidelity gate, published-article fallibility awareness, analytical corollaries, and demonstrative teaching examples from the source synthesis.
+4. **Local integration guidance (`L01`):** operational distinctions added during repository integration to separate what is known about missing, incomplete, or unverified research records.
+5. **Inherited repository conventions:** established technical-writing, visual-display, document-build, and AI-assisted research practices (Alley, Tufte, Whitesides, Tao, Cohn, Nature Portfolio, and `sci-propos-writing`).
 
 ## Source-Role Interpretation
 
@@ -55,15 +56,21 @@ Every principle respects the evidentiary limits of the material behind it:
 | ID | Summary | Provenance category | Scope and limits | Local implementation |
 |---|---|---|---|---|
 | `C.1` | Six-level decision framework; reconciliation of Methods voice across guidelines and published practice; reconciliation of Results, Discussion, and Conclusion tensions | Cross-source synthesis | Operational guidance for scientific manuscripts; target-journal rules retain final authority | `SKILL.md` Step 3; `writing-decisions.md` W1.3, W6.2–W6.5, Reconciliations |
-| `C.2` | Seven-dimensional semantic-fidelity gate; missing-information epistemic status taxonomy (`unreported`, `unavailable`, `unmeasured`, `uncomputed`, `unverified`, `excluded`); published-fallibility awareness; explicit unit/denominator visual pairing; avoiding under-statement of verified facts | Author extension (operational protocol) | Requires author verification against primary data, logs, and full cited references | `SKILL.md` Step 4; `writing-decisions.md` W1.4, W6.3, Reconciliations |
-| `C.3` | Self-contained demonstrative examples: bounded environmental-monitoring revision, satellite-laser-ranging semantic comparison, and detector-array/spectrometer non-intervention counterexamples | Author extension (demonstrative examples) | Conceptual illustrations only; not empirical reader tests or universal answer keys | `worked-examples.md` §§1–3, §5 |
+| `C.2` | Seven-dimensional semantic-fidelity gate; published-fallibility awareness; explicit unit/denominator visual pairing; avoiding under-statement of verified facts | Author extension (operational protocol) | Requires author verification against primary data, logs, and full cited references | `SKILL.md` Step 4; `writing-decisions.md` W1.4, W6.3, Reconciliations |
+| `C.3` | Self-contained demonstrative examples: bounded environmental-monitoring revision, satellite-laser-ranging semantic comparison, and detector-array/spectrometer non-intervention counterexamples | Author extension (demonstrative examples) | Conceptual illustrations only; not empirical reader tests or universal answer keys | `worked-examples.md` Examples 1–3 |
+
+## Local Integration Guidance (`L01`)
+
+**`L01`** was added during repository integration to apply `P07` and `C.2` consistently to incomplete research records. Its six labels (`unreported`, `unavailable`, `unmeasured`, `uncomputed`, `unverified`, and `excluded`) are not prescribed by the original course handouts or synthesis appendix. Retain the wording of the source record whenever a narrower label would imply more than the evidence supports.
+
+Implemented in `SKILL.md` Step 4, `writing-decisions.md` W1.4, and the locally constructed scenario in `worked-examples.md` Example 5.
 
 ## Inherited Repository Conventions (Outside `P01`–`P24` and `C.1`–`C.3`)
 
 Retained engineering-writing, visual-display, document-build, and multi-session workflow capabilities come from prior repository conventions and remain explicitly distinguished from course principles (full bibliographic citations live in [sources.md](sources.md)):
 
 - **Prose craft, sentence metrics, and document types:** M. Alley (*The Craft of Scientific Writing*, 4th ed., 2018, and Alley, Hobrom, and Sijwali, 2026), G. M. Whitesides (*Advanced Materials*, 2004), T. Tao, H. Cohn, and MIT/Argonne engineering writing practices—implemented in `writing-decisions.md` (Sentence-Craft Targets and Openers), `document-types.md`, and `form-and-format.md`.
-- **Visual display and zero-chrome typography:** E. R. Tufte (*The Visual Display of Quantitative Information* and *Beautiful Evidence*) and `sci-propos-writing` 0.2.0 LaTeX, Word (`report-en.dotx`, `report-en-letter.dotx`, `report-zh.dotx`), and Typst build conventions—implemented in `writing-decisions.md` W6.3, `form-and-format.md`, and `building-documents.md`.
+- **Visual display and zero-chrome typography:** E. R. Tufte (*The Visual Display of Quantitative Information* and *Beautiful Evidence*) and repository conventions for LaTeX, the three `sci-propos` Word templates (`report-en.dotx`, `report-en-letter.dotx`, `report-zh.dotx`), and Typst (`sci-propos-writing`)—implemented in `writing-decisions.md` W6.3, `form-and-format.md`, and `building-documents.md`.
 - **AI-assisted research workflows and project records:** Nature Portfolio AI disclosure policy and multi-session research-record case studies (Gupta, Schwartz, Zimmer et al., Tao, Cohn, Webb, Koukoulopoulos)—implemented in `SKILL.md` Steps 1 and 6, `ai-research-workflow.md`, `worked-examples.md` Examples 6–8, and `assets/research-project/`.
 
 ## Limits of the Evidence

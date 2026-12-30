@@ -22,7 +22,7 @@ Language conventions (`en` and `zh-Hans` are built into `sci-propos`, whereas la
 
 ## Formal Letters
 
-Use formal letters for journal cover letters, formal requests, and recommendations. State the purpose in the first sentence, fit one page when possible, keep sentences under 20 words on average and paragraphs under 7 lines, and close with the requested action. Build letters with `letter` in `sci-propos-writing:0.2.0` ([building-documents.md](building-documents.md)), which supports both `en` and `zh-Hans`:
+Use formal letters for journal cover letters, formal requests, and recommendations. State the purpose in the first sentence, fit one page when possible, keep sentences under 20 words on average and paragraphs under 7 lines, and close with the requested action. Build letters with `letter` in `sci-propos-writing` ([building-documents.md](building-documents.md)), which supports both `en` and `zh-Hans`:
 
 - **English (`en`), modern flush-left block style:** sender block top left (optional logo top right), date flush left, recipient address, optional bold subject line, formal salutation (`Dear Editor:` or `Dear Dr. Lastname:`), justified unindented paragraphs, flush-left complimentary close (`Sincerely,`), signature, and optional `Enclosure:` or `cc:` lines.
 - **Simplified Chinese (`zh-Hans`):** optional logo top left, centered bold subject line when provided, flush-left salutation, two-character first-line paragraph indent, standard two-line formal closing (closing lead-in on its own paragraph, followed by the flush-left salutation line), lower-right signature, date, and sender block, and attachments/copies at the bottom.
