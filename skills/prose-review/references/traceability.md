@@ -9,7 +9,7 @@ This skill separates five provenance layers so normative principles, illustrativ
 1. **Course guidance (`P01`–`P24`):** explicit instructional guidance from an academic STEM writing curriculum adapted here into diagnostic review rules.
 2. **Cross-source synthesis (`C.1`):** reconciliations across Methods voice, IMRaD section boundaries, and journal exceptions that guard against mechanical over-flagging.
 3. **Author extensions (`C.2`–`C.3`):** the seven-dimensional semantic-fidelity audit protocol, published-fallibility awareness, analytical corollaries, and demonstrative review examples from the source synthesis.
-4. **Local integration guidance (`L01`):** operational distinctions added during repository integration to separate what is known about missing, incomplete, or unverified research records.
+4. **Local integration guidance (`L01`–`L02`):** operational rules added during repository integration to govern missing-information status (`L01`) and source-bound academic translation or rhetorical adaptation (`L02`).
 5. **Inherited repository conventions:** established English and Simplified Chinese technical-prose, benchmark-provenance, and engineering-terminology review practices.
 
 ## Source-Role Interpretation
@@ -59,11 +59,17 @@ Every diagnostic rule respects the evidentiary weight of its source role:
 | `C.2` | Seven-dimensional semantic-fidelity audit protocol; published-fallibility awareness; unit/denominator pairing and avoiding under-statement of verified facts | Author extension (operational audit protocol) | Requires author confirmation against primary data, logs, and full references when excerpts omit definitions | `SKILL.md` Step 4; `review-decisions.md` R1.4, R6.1; `worked-examples.md` Example 2 |
 | `C.3` | Self-contained demonstrative audit examples: environmental-monitoring exercise and satellite-laser-ranging magnitude comparison | Author extension (demonstrative examples) | Conceptual illustrations only; never an answer key or empirical reader study | `worked-examples.md` Examples 1–2 |
 
-## Local Integration Guidance (`L01`)
+## Local Integration Guidance (`L01`–`L02`)
 
-**`L01`** was added during repository integration to apply `P07` and `C.2` consistently to incomplete research records. Its six labels (`unreported`, `unavailable`, `unmeasured`, `uncomputed`, `unverified`, and `excluded`) are not prescribed by the original course handouts or synthesis appendix. Retain the wording of the source record whenever a narrower label would imply more than the evidence supports.
+**`L01` (Missing-information epistemic distinctions):** added during repository integration to apply `P07` and `C.2` consistently to incomplete research records. Its six labels (`unreported`, `unavailable`, `unmeasured`, `uncomputed`, `unverified`, and `excluded`) are not prescribed by the original course handouts or synthesis appendix. Retain the wording of the source record whenever a narrower label would imply more than the evidence supports. Implemented in `SKILL.md` Step 4, `review-decisions.md` R1.4, and the locally constructed scenarios in `worked-examples.md` Examples 3–4 (Example 4 illustrates justified non-intervention under `P04`, `P08`, `P13`, `P15`, and `C.1`).
 
-Implemented in `SKILL.md` Step 4, `review-decisions.md` R1.4, and the locally constructed scenarios in `worked-examples.md` Examples 3–4 (Example 4 illustrates justified non-intervention under `P04`, `P08`, `P13`, `P15`, and `C.1`).
+**`L02` (Source-bound academic translation and rhetorical adaptation):** added during repository integration to handle explicit Chinese-to-English translation and journal adaptation requests without relaxing the seven-dimensional semantic-fidelity gate (`C.2`) or violating `P24`. It separates three evidential layers:
+
+- **External descriptive evidence:** corpus and discourse scholarship on stance markers in English-medium and Chinese-medium abstracts by Hu and Cao (2011, *Journal of Pragmatics*), rhetorical moves and thematic organization by Lorés (2004, *English for Specific Purposes*), metadiscursive shell nouns in abstracts by Jiang and Hyland (2017, *English for Specific Purposes*), cross-language abstract translation moves by Li (2020, *Lingua*), thematic progression by Daneš (1974), and context-sensitive intercultural rhetoric by Connor (2004, 2011). These descriptive studies motivate inspecting stance, move structure, and cohesion rather than prescribing mechanical rewrites.
+- **Local operational synthesis:** the two-contract split between faithful translation and authorized journal adaptation, the distinction between register normalization and substantive editorial changes, explicit disclosure of authorized departures, anaphoric-bridge repair options, cross-domain term disambiguation, and one-use unused acronym checks.
+- **Illustrative motivation:** a user-supplied Chinese conceptual abstract and model English adaptation that exposed the tension between move-level restructuring and proposition-level parity. That single exemplar motivates the operational contract and is not treated as empirical proof of a general language rule.
+
+Implemented in `SKILL.md` Language Policy and `review-decisions.md` R1.1, R3.2, R3.3, and Source-Bound Chinese-to-English Translation and Adaptation.
 
 ## Inherited Operational Conventions (Outside `P01`–`P24` and `C.1`–`C.3`)
 

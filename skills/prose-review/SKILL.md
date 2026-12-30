@@ -12,7 +12,7 @@ This skill diagnoses, proofreads, and—when requested—revises existing scient
 Separate documentation language from operational language so both international English manuscripts and Chinese technical prose receive accurate reviews:
 
 - **Skill documentation:** all instructions, references, and worked examples in this skill are written in English.
-- **Draft language preservation:** keep the draft in its original language (English, Simplified Chinese, or another requested language) during review and revision unless the user asks for translation. Never translate Chinese technical prose into English gratuitously.
+- **Draft language preservation:** keep the draft in its original language (English, Simplified Chinese, or another requested language) during review and revision unless the user asks for translation. Never translate Chinese technical prose into English gratuitously. When the user requests Chinese-to-English academic translation or journal adaptation, apply the two-contract rules (`L02`) in [references/review-decisions.md](references/review-decisions.md) without weakening the seven-dimensional semantic-fidelity gate.
 - **Explanation language:** deliver review findings and explanations in the user's language (defaulting to English when unspecified). When citing source material from another language inside a review or revised text, label translated excerpts explicitly as `[translated]` and retain an English source label or identifier.
 
 Route adjacent tasks to dedicated skills so workflows stay non-overlapping and full manuscript pipelines do not activate unnecessarily:
@@ -93,6 +93,6 @@ Organize review-mode responses so the author can accept or reject each recommend
 
 Load bundled references only when needed for the active review:
 
-- **Six-level diagnostic decisions, technical benchmarks, engineering terminology, Chinese prose review, and non-intervention criteria:** [references/review-decisions.md](references/review-decisions.md)
+- **Six-level diagnostic decisions, technical benchmarks, engineering terminology, Chinese prose review, ZH-to-EN translation contracts (`L02`), and non-intervention criteria:** [references/review-decisions.md](references/review-decisions.md)
 - **Worked review, semantic-audit, epistemic-status, and non-intervention examples:** [references/worked-examples.md](references/worked-examples.md)
-- **Principle traceability and provenance (`P01`–`P24`, `C.1`–`C.3`, `L01`, inherited diagnostics):** [references/traceability.md](references/traceability.md)
+- **Principle traceability and provenance (`P01`–`P24`, `C.1`–`C.3`, `L01`–`L02`, inherited diagnostics):** [references/traceability.md](references/traceability.md)
