@@ -38,7 +38,7 @@ with `/reload` after editing a skill. Git installations can be refreshed with
 
 | Extension | What it does | Load |
 | --- | --- | --- |
-| [prose](extensions/prose/README.md) | Enforce lightweight English/Chinese prose discipline (structure, lists, parenthetical/hierarchy caps, certainty conservation) across all models via one named system-prompt section. Loads with the package, starts `on`. | `/prose off` or `pi -e ./extensions/prose` |
+| [prose](extensions/prose/README.md) | Provide context-sensitive English/Chinese prose defaults (structure, cohesion, lists, hierarchy, epistemic restraint) across all models via one named system-prompt section, overridable by domain skills and justified venue conventions. Loads with the package, starts `on`. | `/prose off` or `pi -e ./extensions/prose` |
 | [tandem](extensions/tandem/README.md) | Enforce `tandem` skill phases (`explore`, `header`, `code`, `off`) with tool gates, slice limits, and a diff-first widget. Loads with the package, starts `off`. | `/tandem explore` or `pi -e ./extensions/tandem` |
 | [swarm](extensions/swarm/README.md) | Read-only multi-role review (`@physics`/`@cpp`/`@bdfl`) and code recon (`@map`/`@flow`/`@data`) swarms with shared board, `@mention` routing, bounded debate, and consensus synthesis. Loads with the package. | `/swarm review` or `/swarm recon <topic>` |
 | [save-response](extensions/save-response/README.md) | Copy the last assistant response to the clipboard, or save it to a file. Defaults to clipboard. | `pi -e ./extensions/save-response` |
@@ -68,14 +68,14 @@ name and the `SKILL.md` frontmatter `name` must match.
 | [commit-writing](skills/commit-writing/SKILL.md) | Draft or review Git commit messages (matching repository conventions or defaulting to Conventional Commits); commit only on explicit request. |
 | [docx](skills/docx/SKILL.md) | Read, create, or edit Word documents. |
 | [file-system](skills/file-system/SKILL.md) | Apply the four-zone file system to projects, records, names, and backups. |
-| [paper](skills/paper/SKILL.md) | Run six gated stages for an ANE/PNE reactor physics manuscript, from literature matrix to DOCX and `elsarticle` build. |
+| [paper](skills/paper/SKILL.md) | Run the complete six-stage lifecycle for an ANE/PNE reactor-physics manuscript repository, from literature matrix and solver-log ground truth to fresh-context audit and DOCX or `elsarticle` builds. |
 | [pdf](skills/pdf/SKILL.md) | Inspect, create, or modify PDFs, forms, and scans. |
 | [pptx](skills/pptx/SKILL.md) | Read, author, or edit PowerPoint decks. |
 | [pr-writing](skills/pr-writing/SKILL.md) | Draft PR/MR descriptions without publishing a PR. |
-| [prose-review](skills/prose-review/SKILL.md) | Diagnose and revise English or Chinese prose for structure, cohesion, and certainty conservation using `Before -> After` diffs. |
+| [prose-review](skills/prose-review/SKILL.md) | Diagnose, critique, proofread, and—when requested—revise existing scientific manuscripts and English or Chinese technical prose with four-tier findings, seven-dimensional semantic-fidelity checks, and justified non-intervention. |
 | [scientific-poster](skills/scientific-poster/SKILL.md) | Plan, build, and review minimalist Swiss-grid posters (Tufte visual discipline, traditional or conclusion-headed) in Typst or PowerPoint. |
 | [scientific-presentation](skills/scientific-presentation/SKILL.md) | Plan, build, and review minimalist, message-driven talks (Tufte visual discipline + Alley structure, `Peer`/`Broad` tiers) in Typst, PowerPoint, or Beamer. |
-| [scientific-writing](skills/scientific-writing/SKILL.md) | Draft, revise, and proofread scientific and engineering documents combining Alley's clear writing with Tufte's zero-chrome typography. A journal manuscript goes through the `paper` skill. |
+| [scientific-writing](skills/scientific-writing/SKILL.md) | Plan, organize, synthesize, draft, and prepare scientific and engineering documents across six decision levels, combining Alley's craft, Tufte's zero-chrome visual design, AI-assisted research workflows, and LaTeX, Word, or Typst builds. |
 | [skill-development](skills/skill-development/SKILL.md) | Create, review, or improve Agent Skills for Antigravity CLI and Pi. |
 | [tandem](skills/tandem/SKILL.md) | Run understanding-first pairing workflows with explicit roles, phase gates, and diff-first reviews. |
 | [tmux](skills/tmux/SKILL.md) | Work with tmux panes, including authenticated SSH shells. |
