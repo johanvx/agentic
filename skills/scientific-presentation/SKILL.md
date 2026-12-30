@@ -510,9 +510,9 @@ Script and facts:
 ## Related skills
 
 - `scientific-poster` adapts the same figures and findings into a Swiss-grid
-  poster (`sci-propos-poster:0.2.0`).
+  poster (`sci-propos-poster:0.3.0`).
 - `scientific-writing` handles the accompanying paper, technical report, memo,
-  and cover letter (`sci-propos-writing:0.2.0`).
+  and cover letter (`sci-propos-writing:0.3.0`).
 
 ## Sources
 
