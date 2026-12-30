@@ -14,7 +14,7 @@ Separate documentation language from deliverable language so the workflow suppor
 
 - **Default manuscript language:** draft scientific manuscripts in English unless the user explicitly specifies another language.
 - **Requested deliverable language:** honor the user's requested language for reports, memos, letters, emails, or bilingual abstracts. Built-in `sci-propos` templates cover English (`en`) and Simplified Chinese (`zh-Hans`), whereas general prose and structural rules apply to any language.
-- **Foreign-language source notes:** when incorporating notes or references from another language into an English draft, translate only the needed evidence, label it explicitly as `[translated]`, and retain an English source label or identifier.
+- **Foreign-language source notes:** when incorporating notes or references from another language into an English draft, translate only the needed evidence, label it explicitly as `[translated]`, and retain an English source label or identifier. When drafting original English prose from Chinese notes or outlines, apply the cross-language restructuring guidance (`L02`) in [references/writing-decisions.md](references/writing-decisions.md); route source-bound translation or bilingual parity audits to `prose-review`.
 
 Route adjacent tasks to dedicated skills so responsibilities stay unambiguous and full pipelines do not activate unnecessarily:
 
@@ -109,5 +109,5 @@ Load only the references relevant to the active task so context stays focused:
 - **LaTeX, Word, and Typst builds and submission porting:** [references/building-documents.md](references/building-documents.md)
 - **Multi-session AI-assisted research workflows, verification checks, and claim ledgers:** [references/ai-research-workflow.md](references/ai-research-workflow.md) and templates under `assets/research-project/`
 - **Worked examples (bounded revisions, semantic fidelity, epistemic status, synthesis, and research records):** [references/worked-examples.md](references/worked-examples.md)
-- **Principle traceability and provenance (`P01`–`P24`, `C.1`–`C.3`, `L01`, inherited conventions):** [references/traceability.md](references/traceability.md)
+- **Principle traceability and provenance (`P01`–`P24`, `C.1`–`C.3`, `L01`–`L02`, inherited conventions):** [references/traceability.md](references/traceability.md)
 - **Bibliographic sources for Alley, Tufte, Whitesides, Nature Portfolio, and AI-research case studies:** [references/sources.md](references/sources.md)

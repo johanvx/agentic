@@ -9,7 +9,7 @@ This skill integrates five distinct provenance layers kept explicitly separate s
 1. **Course guidance (`P01`–`P24`):** explicit instructional guidance from an academic STEM writing curriculum covering lexical register, clause hierarchy, cohesion and coherence, paragraph control, multi-source synthesis, and IMRaD architecture.
 2. **Cross-source synthesis (`C.1`):** operational reconciliations uniting overlapping or tension-bearing course guidelines across section voice, IMRaD boundaries, and multi-level coordination.
 3. **Author extensions (`C.2`–`C.3`):** the seven-dimensional semantic-fidelity gate, published-article fallibility awareness, analytical corollaries, and demonstrative teaching examples from the source synthesis.
-4. **Local integration guidance (`L01`):** operational distinctions added during repository integration to separate what is known about missing, incomplete, or unverified research records.
+4. **Local integration guidance (`L01`–`L02`):** operational rules added during repository integration to govern missing-information status (`L01`) and genre-sensitive abstract drafting or cross-language restructuring (`L02`).
 5. **Inherited repository conventions:** established technical-writing, visual-display, document-build, and AI-assisted research practices (Alley, Tufte, Whitesides, Tao, Cohn, Nature Portfolio, and `sci-propos-writing`).
 
 ## Source-Role Interpretation
@@ -59,11 +59,17 @@ Every principle respects the evidentiary limits of the material behind it:
 | `C.2` | Seven-dimensional semantic-fidelity gate; published-fallibility awareness; explicit unit/denominator visual pairing; avoiding under-statement of verified facts | Author extension (operational protocol) | Requires author verification against primary data, logs, and full cited references | `SKILL.md` Step 4; `writing-decisions.md` W1.4, W6.3, Reconciliations |
 | `C.3` | Self-contained demonstrative examples: bounded environmental-monitoring revision, satellite-laser-ranging semantic comparison, and detector-array/spectrometer non-intervention counterexamples | Author extension (demonstrative examples) | Conceptual illustrations only; not empirical reader tests or universal answer keys | `worked-examples.md` Examples 1–3 |
 
-## Local Integration Guidance (`L01`)
+## Local Integration Guidance (`L01`–`L02`)
 
-**`L01`** was added during repository integration to apply `P07` and `C.2` consistently to incomplete research records. Its six labels (`unreported`, `unavailable`, `unmeasured`, `uncomputed`, `unverified`, and `excluded`) are not prescribed by the original course handouts or synthesis appendix. Retain the wording of the source record whenever a narrower label would imply more than the evidence supports.
+**`L01` (Missing-information epistemic distinctions):** added during repository integration to apply `P07` and `C.2` consistently to incomplete research records. Its six labels (`unreported`, `unavailable`, `unmeasured`, `uncomputed`, `unverified`, and `excluded`) are not prescribed by the original course handouts or synthesis appendix. Retain the wording of the source record whenever a narrower label would imply more than the evidence supports. Implemented in `SKILL.md` Step 4, `writing-decisions.md` W1.4, and the locally constructed scenario in `worked-examples.md` Example 5.
 
-Implemented in `SKILL.md` Step 4, `writing-decisions.md` W1.4, and the locally constructed scenario in `worked-examples.md` Example 5.
+**`L02` (Genre-sensitive abstract drafting and cross-language restructuring):** added during repository integration to extend `W3.1` and `W6.1` for conceptual, theoretical, and mixed abstracts and for drafting original English prose from Chinese notes or storyboards without violating `P24` or duplicating `prose-review`'s source-bound parity contract. It separates three evidential layers:
+
+- **External descriptive evidence:** corpus and discourse scholarship on stance markers in English-medium and Chinese-medium abstracts by Hu and Cao (2011, *Journal of Pragmatics*), rhetorical moves and thematic organization by Lorés (2004, *English for Specific Purposes*), metadiscursive shell nouns in abstracts by Jiang and Hyland (2017, *English for Specific Purposes*), cross-language abstract translation moves by Li (2020, *Lingua*), thematic progression by Daneš (1974), and context-sensitive intercultural rhetoric by Connor (2004, 2011). These descriptive studies inform genre awareness and information-flow options rather than prescribing mechanical formulas.
+- **Local operational synthesis:** article-type branching in `W6.1` (empirical, conceptual or theoretical, and mixed abstracts), theme-and-move spine options in `W3.1`, and observable triggers for redistributing multi-move Chinese source notes into English prose.
+- **Illustrative motivation:** a user-supplied Chinese conceptual abstract and model English adaptation demonstrating multi-move sentence splitting, shell-noun bridging, and calibrated conceptual-paper modality. That single exemplar motivates the operational guidance and is not treated as empirical proof of a universal language rule.
+
+Implemented in `SKILL.md` Language Policy and `writing-decisions.md` W3.1, W6.1, and Drafting English Prose from Chinese Source Notes.
 
 ## Inherited Repository Conventions (Outside `P01`–`P24` and `C.1`–`C.3`)
 
