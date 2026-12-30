@@ -23,17 +23,18 @@ Office-native fonts and enforce the three-zone layout:
   logo can be placed on the Slide Master.
 
 Double-clicking either `.potx` opens to **one clean blank Title slide** backed
-by **8 essential layouts** — zero tutorial slides to delete, zero title
+by **9 essential layouts** — zero tutorial slides to delete, zero default title
 underlines, and zero `[Logo]` placeholder boxes on the Slide Master:
 
 1. **`Title`** — centered title, optional subtitle, author / institution / date
 2. **`Title Split`** — left-aligned title and metadata with a right picture slot
 3. **`Section`** — clean section number and large section title
 4. **`Content`** — single crisp title over a full content canvas (text, chart, table, or image)
-5. **`Content with Subtitle`** — title, concise takeaway line, and content canvas
+5. **`Content with Subtitle`** — title, bold assertion lead (`17 pt` `#141414`), and content canvas
 6. **`Two Columns`** — balanced side-by-side columns for comparisons or figure + takeaways
-7. **`Title Only`** — title over a completely open canvas for multi-panel figures or tables
-8. **`Blank`** — empty white canvas
+7. **`Two Columns Divided`** — borderless side-by-side columns separated by a centered `0.75 pt` `#C4CBCF` vertical hairline
+8. **`Title Only`** — title over a completely open canvas for multi-panel figures or tables
+9. **`Blank`** — empty white canvas
 
 ### Using them in PowerPoint
 
@@ -72,8 +73,10 @@ any slides.
 - **Check mixed-language rendering in exported images:** during PNG visual
   inspection, verify that arrow or connector labels do not cross lines, tables
   do not collide with lower section headings, multi-line figure captions share
-  consistent alignment, and compound code operators such as `->` stay unbroken
-  on one line.
+  consistent alignment, compound code operators such as `->` stay unbroken on
+  one line, inline code identifiers stay neutral dark-ink monospace (not tinted
+  with accent color), and CJK closing punctuation (`。`, `，`, `；`, `、`, `)`)
+  never wraps onto a new line alone after an inline monospace run.
 
 ### Building decks and rebuilding templates in pure Python
 
@@ -88,14 +91,17 @@ cd powerpoint/source
 uv run --with python-pptx python make_template.py ../presentation-sans.potx
 uv run --with python-pptx python make_template.py --style serif ../presentation-serif.potx
 
-# Institutional color variant (tints theme accent1/hlink + bottom-left Footer; titles stay #141414):
-uv run --with python-pptx python make_template.py --accent 00561F ../presentation-custom.potx
+# Two-color semantic & Simplified Chinese variant (tints theme accent1/accent4 + bottom-left Footer; titles stay #141414):
+uv run --with python-pptx python make_template.py --lang zh-Hans --accent 1E5631 --warn 8C1D18 ../presentation-custom.potx
 
-# Optional: adjust top-right title clearance for wider logos (default 120 pt; 0 for full width):
-uv run --with python-pptx python make_template.py --logo-reserve 140 ../presentation-wide-logo.potx
+# Optional: adjust top-right title clearance (default 120 pt; 0 for full width) or add title hairline:
+uv run --with python-pptx python make_template.py --logo-reserve 140 --title-rule ../presentation-wide-logo.potx
 
-# Validate XML, 8 layouts, clean master, pure-ink titles, and non-overlapping footer/nav geometry:
+# Validate XML, 9 layouts, clean master, pure-ink titles, >= 16 pt body levels, and non-overlapping footer/nav geometry:
 python3 validate.py ../presentation-sans.potx ../presentation-serif.potx
+
+# Audit any built .pptx deck (empty placeholders, <16 pt non-footer text, unapproved colors, unresolved tokens, overlaps):
+python3 validate.py --audit-deck --allowed-colors 1E5631,8C1D18 path/to/deck.pptx
 ```
 
 **Build a `.pptx` deck programmatically from a `.potx`:**
@@ -106,12 +112,13 @@ python3 validate.py ../presentation-sans.potx ../presentation-serif.potx
    `python-pptx` opens it cleanly.
 2. Populate slide 1 (the starter `Title` slide) and add subsequent slides by
    matching `layout.name` (`"Section"`, `"Content"`, `"Content with Subtitle"`,
-   `"Two Columns"`, `"Title Only"`, `"Blank"`).
+   `"Two Columns"`, `"Two Columns Divided"`, `"Title Only"`, `"Blank"`).
 3. Style native tables as booktabs three-line tables (top/bottom `1.5 pt` in
    `#141414`, header bottom `0.6 pt` in `#47484C`, no vertical borders,
    left-aligned labels, right-aligned numbers).
-4. Validate with `python3 powerpoint/source/validate.py deck.pptx`, then export
-   via `soffice --headless --convert-to pdf` and visually inspect rendered PNGs.
+4. Validate and audit with `python3 powerpoint/source/validate.py --audit-deck deck.pptx`,
+   then export via `soffice --headless --convert-to pdf` and visually inspect
+   rendered PNGs.
 
 See `examples/solver-benchmark/build_talk_pptx.py` in `sci-propos` for a
 complete working script covering all of these steps.

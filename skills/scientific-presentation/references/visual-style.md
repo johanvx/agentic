@@ -16,13 +16,15 @@ inflation:
        `#47484C` level-2 prose back to bold `#141414`, using luminance and
        weight contrast without color.
      - *Grayscale frame + surgical semantic emphasis (opt-in):* cap slide
-       typography and tables to **at most 2 semantic accent colors** aligned
-       with any institutional master (e.g., SYSU green `#00561F` for
-       solutions/methods/deliverables/headers and deep crimson `#740003` for
-       pain points/challenges/risks/boundaries). Enforce strict category
-       consistency (same category = same color), at most **1 color anchor** in
-       a topic sentence, and **100% pure black inside bullet bodies and table
-       cells**.
+       typography and tables to **at most 2 low-saturation semantic accent
+       colors** (matching any supplied house master; e.g., deep forest
+       `#1E5631` or slate blue `#1D4E89` for solutions/methods/deliverables/
+       positive gains, and muted crimson `#8C1D18` for pain points/challenges/
+       risks/unmeasured boundaries/high-severity defects). Keep **slide titles
+       pure ink `#141414`**, enforce strict category consistency (same category
+       = same color), at most **1 color anchor** in a topic/lead sentence,
+       **neutral dark-ink monospace** for inline code identifiers, and **100%
+       pure black inside bullet bodies and table cells**.
 2. **Navigation zone (bottom-right):**
    - Section title + `n / N` (e.g., `02 Method    4 / 18`) in **unbolded muted
      gray** (`#5E616D`, `11–12.5 pt`: Typst default `12.5 pt`, PowerPoint
@@ -67,7 +69,7 @@ white. Never use `subtle` or `rule` for readable body text.
 
 ## Fonts
 
-- **Typst (`sci-propos-core:0.2.0` zero-config stacks):**
+- **Typst (`sci-propos-core:0.3.0` zero-config stacks):**
   - Sans (slide default): `Inter`, `Noto Sans`, `Helvetica Neue`, `Arial` + CJK `Noto Sans SC`, `Noto Sans CJK SC`, `PingFang SC`, `Microsoft YaHei`.
   - Serif (optional `style: "serif"`): `Libertinus Serif` + CJK `Noto Serif SC`, `Noto Serif CJK SC`, `Songti SC`, `SimSun`.
   - Code: `Noto Sans Mono`, `DejaVu Sans Mono`. Math: `New Computer Modern Math`.
@@ -81,38 +83,47 @@ white. Never use `subtle` or `rule` for readable body text.
 
 ## Sizes
 
-Standard 16:9 canvas. Enforce a **hard `≥ 16 pt` floor** on all body text,
-bullets, and table cells; cut redundant `< 16 pt` gray margin notes and
-parenthetical glosses rather than shrinking text, or split the slide instead.
+Standard 16:9 canvas. Note the **`0.877×` physical canvas ratio** between Typst
+(`841.89 × 473.56 pt`) and PowerPoint (`960 × 540 pt`): `14 pt` in Typst
+projects at the exact same screen height (`2.96%` of slide height) as `16 pt`
+in PowerPoint. Enforce this **hard projected readability floor (`≥ 14 pt` in
+Typst / `≥ 16 pt` in PowerPoint)** on all body text, bullets, and table cells;
+cut tiny gray margin notes and redundant parenthetical glosses rather than
+shrinking text, or split the slide instead.
 
-| Element | Typst (841.89 × 473.56 pt) | PowerPoint (960 × 540 pt) |
+| Element | Typst (`841.89 × 473.56 pt`, `peer` / `broad`) | PowerPoint (`960 × 540 pt`) |
 |---|---|---|
-| Title slide: title | 1.75 em (~33.25 pt), bold | 36 pt (`Title`), 34 pt (`Title Split`), bold (`#141414`) |
-| Title slide: optional subtitle | 1.05 em (~20 pt), `secondary` | 20 pt, `secondary` |
-| Title slide: author / metadata | 0.95 em (~18 pt) | 17 pt |
-| Section divider: number / title | Outline highlight (1.25 em) | 16 pt (`muted`) / 34 pt, bold (`#141414`) |
-| Slide title | 25 pt, bold (`ink` by default) | 26 pt, bold (`#141414`) |
-| Optional lead / content subtitle | 17 pt, regular, `secondary` | 17 pt, regular, `secondary` |
-| Level-1 bullets / body text | 19 pt (`base-size`), `ink` | 18 pt, `ink` |
-| Level-2 body prose | 16–18 pt, regular, `secondary` | 16 pt, regular, `secondary` |
-| Code blocks | 14 pt (`surface` fill) | 14–16 pt (`Consolas`) |
-| Bottom-right nav (`section + n / N`) | 12.5 pt, regular, `muted` | 12 pt, regular, `muted` |
+| Title slide: title | 1.75 em (~29.75 / 33.25 pt), bold (`ink`) | 36 pt (`Title`), 34 pt (`Title Split`), bold (`#141414`) |
+| Title slide: optional subtitle | 1.05 em (~17.85 / 20 pt), `secondary` | 20 pt, `secondary` |
+| Title slide: author / metadata | 0.95 em (~16.15 / 18 pt) | 17 pt |
+| Section divider: number / title | Outline highlight (1.25 em; `01` + hairline in `peer`) | 16 pt (`muted`) / 34 pt, bold (`#141414`) |
+| Slide title | 23 pt (`peer`) / 25 pt (`broad`), bold (`ink`) | 26 pt, bold (`#141414`) |
+| Optional lead / assertion subtitle | 16 pt semibold `ink` (`peer`) / 17 pt regular `secondary` (`broad`) | 17 pt, bold, `#141414` |
+| Level-1 bullets / body text | 17 pt (`peer`) / 19 pt (`broad`), `ink` | 18 pt, `ink` |
+| Level-2 body prose | 15–17 pt, regular, `secondary` | 16 pt, regular, `secondary` (all levels `≥ 16 pt`) |
+| Code blocks | 13.5 pt (`peer`) / 14 pt (`broad`, `surface` fill) | 14–16 pt (`Consolas`) |
+| Bottom-right nav (`section + n / N`) | 12.5 pt, regular, `muted` (appendix: `Appendix  A1`) | 12 pt, regular, `muted` |
 | Bottom-left identity footer | 12.5 pt, regular (`muted` / accent / ≤ 16 pt logo) | 12 pt, regular (`muted` / `--accent` / master logo) |
-| `#source` / footnote entries | 12.5–13 pt, `muted` | 12–13 pt, `muted` |
+| Footnote entries | 11.5–13 pt, `muted` | 12–13 pt, `muted` (footnotes only; avoid tiny gray margin notes) |
 
 ## Geometry
 
 - **Typst (16:9):** side margins `42 pt`, top margin `66 pt` (`84 pt` when
-  `section-label: "top"`), bottom margin `32 pt`. Title sits cleanly in the
-  header band with **no underline by default** (`title-rule: false`); when a
+  `section-label: "top"`), bottom margin `32 pt`. `profile: "peer"` (default)
+  anchors bodies to `content-align: top` with `header-ascent: 18 pt` so
+  multi-block slides keep a steady top baseline; `profile: "broad"` uses
+  `content-align: horizon`. Title sits cleanly in the header band in pure ink
+  (`#141414`) with **no underline by default** (`title-rule: false`); when a
   top-right `logo` is active, the title automatically reserves `96 pt` on the
   right. Concise titles stay on one line (scaling gently down to 80% before
   wrapping cleanly to two lines).
 - **PowerPoint (16:9, 960 × 540 pt):** side margins `48 pt` (`w = 864 pt`),
   content title bar at `x = 48, y = 26, w = 744, h = 42` (reserving `120 pt`
   on the right via `--logo-reserve 120` for a top-right master logo), content
-  canvas at `y = 86 pt` (`y = 126 pt` on `Content with Subtitle`), two-column
-  gutter `28 pt`. Bottom bar (`y = 506, h = 18`) is symmetrically split:
+  canvas top-anchored at `y = 86 pt` (`y = 126 pt` on `Content with Subtitle`),
+  two-column gutter `28 pt` (with centered `0.75 pt` `#C4CBCF` vertical
+  hairline at `x = 480 pt` on `Two Columns Divided`). Bottom bar
+  (`y = 506, h = 18`) is symmetrically split:
   - Bottom-left identity (`Footer`): `x = 48..468 pt` (`w = 420 pt`);
   - Center gutter: `24 pt` (`468..492 pt`);
   - Bottom-right navigation (`Slide Number`): `x = 492..912 pt` (`w = 420 pt`,
@@ -140,29 +151,38 @@ parenthetical glosses rather than shrinking text, or split the slide instead.
 
 ## Layout and anti-chrome rules
 
-- **Columns & small multiples:** use `cols` (2 columns for figure + text or
-  before/after; 2–3 equal columns for Tufte small multiples). Keep columns
-  aligned cleanly (`left + horizon` or `center + horizon`).
+- **Columns, dividers & small multiples:** use `cols` (2 columns for figure +
+  text or before/after; 2–3 equal columns for Tufte small multiples). For
+  borderless `Peer` comparisons and decision splits, set `divider: true` (or
+  PowerPoint `Two Columns Divided`) to draw a centered `0.5–0.75 pt` `#C4CBCF`
+  vertical hairline instead of wrapping columns in tinted cards. Use `hrule()`
+  for clean horizontal separation between stacked thematic blocks.
 - **One PDF page per slide/step:** extra pages indicate vertical overflow.
 - **Tables:** three-line booktabs style (`1.5 pt` outer rules in `ink`,
-  `0.55 pt` midrule in `secondary`), no vertical rules, bold header row,
-  tabular numerals (`number-width: "tabular"`), left-aligned text columns and
-  right-aligned numeric columns.
-- **Code blocks:** native `#raw` blocks automatically use `#f5f6f7` fill,
-  subtle `2 pt` corners, syntax highlighting, and no line wrapping.
-- **Callouts (restraint):** `callout(title:)[...]` uses a quiet `#f5f6f7` fill
-  and a thin `1.5 pt` left rule for one pivotal equation, theorem, or result —
-  never stack multiple tinted cards, dashed boxes, or pill badges across a
-  slide.
+  `0.55 pt` midrule in `secondary`) by default, or opt-in borderless neutral
+  `tinted` style (`#f5f6f7` header + subtle alternating rows) for wide 4–5
+  column `Peer` tables; zero vertical rules, bold header row, tabular numerals
+  (`number-width: "tabular"`), left-aligned text columns and right-aligned
+  numeric columns.
+- **Code blocks & inline code:** native `#raw` blocks automatically use
+  `#f5f6f7` fill, subtle `2 pt` corners, syntax highlighting, and no line
+  wrapping. Keep inline code identifiers in neutral dark-ink monospace (never
+  tinted with semantic accent color), with member/scope operators (`->`, `::`)
+  unbroken.
+- **Callouts (restraint):** `callout(title:, role:)[...]` uses a quiet `#f5f6f7`
+  fill and a thin `1.5 pt` left rule for one pivotal equation, theorem, or
+  boundary warning — never stack multiple tinted cards, dashed boxes, or pill
+  badges across a slide.
 - **Figures, UI wireframes & symbol legends:** direct-label curves and bars on
   the figure itself; use `annotate` for ≤ 4 clean pointer labels on diagrams or
   photographs. Render software/web UI schematics as **black-line wireframes on
   white** (minimal data/status color only) with explanatory text placed
   **outside the frame** (callout lines or left-wireframe / right-bullets
-  split). Render variable definitions beside equations as a clean two-column
-  left-aligned `Symbol   Meaning` block (no header, bullets, or colons), using
-  the **same serif math font** as the equation and body sans for meanings.
-  Attach provenance directly underneath with `#source[...]`.
+  split). Render variable definitions beside equations with `symbol-legend`
+  (headerless, bulletless, colonless `Symbol   Meaning` grid using the same
+  serif math font as the equation and body sans for meanings). Avoid tiny gray
+  annotation strips under figures or tables; keep essential provenance at
+  readable body size or in Speaker Notes.
 - **Companion handouts & guides:** keep exported PDF/DOCX scripts, cue sheets,
   and student reference guides restrained and monochrome (minimal accent color,
   bold reserved for headings and labels, zero tiny explanatory notes, and
