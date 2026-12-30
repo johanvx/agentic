@@ -1,112 +1,51 @@
-# Form (Grammar, Punctuation, Usage, Citations) and Format
+# Form (Grammar, Punctuation, Usage, Citations) and Zero-Chrome Format
 
-Read this reference when proofreading, answering grammar/punctuation/usage questions, or checking document formatting conventions in English (`en`) and Simplified Chinese (`zh-Hans`). Notes for other languages (such as French or Traditional Chinese) apply to general prose only and are outside `sci-propos`'s built-in locales.
-
-Use these names when flagging an error, so the author can look the rule up.
+Read this reference when resolving grammar, punctuation, scientific usage, citation style, or visual layout conventions. Use exact rule names when explaining mechanical choices so authors can verify edits quickly. English (`en`) and Simplified Chinese (`zh-Hans`) are built into `sci-propos`; general conventions apply to other languages outside built-in locales.
 
 ## Grammar
 
-- A **sentence** has a subject and a finite verb and makes a complete
-  thought. A **fragment** lacks one of them.
-- A **run-on** joins two independent clauses wrongly: a **comma splice**
-  ("…, it is used …") or no punctuation at all. Four fixes: a period; a
-  semicolon; a comma and a coordinating conjunction (and, but, or, nor, for,
-  so, yet); or a subordinate clause ("Because …, …"), the most
-  sophisticated. Adverbs such as *however* and *therefore* can't join
-  clauses with a comma.
-- **Misplaced or dangling modifiers**, often participial phrases at the
-  start: "Using a wind tunnel, the number was measured" (the number didn't
-  use it).
-- **Parallelism:** items in a series, and in correlative pairs (both …
-  and, not only … but also, either … or), share one grammatical form.
-- Severity: errors that unsettle every reader (run-ons, fragments,
-  dangling modifiers) come first; "rules" that only some readers enforce
-  (split infinitives, a final preposition) last.
+Fix high-severity structural faults before minor stylistic preferences because structural defects disrupt specialist comprehension immediately.
+
+- **Sentence versus fragment:** every sentence requires a subject and a finite verb expressing a complete thought. Integrate standalone participial or noun fragments into full clauses.
+- **Run-ons and comma splices:** never join two independent clauses with a bare comma (`..., it is used...`) or a conjunctive adverb (`however`, `therefore`) plus a comma. Repair with a period, a semicolon, a comma plus a coordinating conjunction (`and`, `but`, `or`, `nor`, `for`, `so`, `yet`), or subordination (`because`, `although`, `whereas`).
+- **Misplaced or dangling modifiers:** ensure opening `-ing` or `-ed` participial phrases describe the grammatical subject of the main clause (`Using a wind tunnel, we measured the drag`, not `Using a wind tunnel, the drag was measured`).
+- **Parallelism:** keep items in series, headings, bullet lists, and correlative pairs (`both ... and`, `not only ... but also`, `either ... or`) in matching grammatical forms.
+- **Subject–verb agreement:** match the finite verb to the true head noun rather than a nearer prepositional noun, and treat `data` as plural (`the data show`, `these data were`) in formal STEM prose.
+- **Severity order:** repair run-ons, fragments, and dangling modifiers first; treat contested usage preferences (split infinitives, clause-final prepositions) last.
 
 ## Punctuation
 
-- **Period:** the strongest stop; challenge strings of short, stilted
-  sentences.
-- **Comma:** after introductory phrases and clauses; around parenthetical
-  elements (both commas); before contrasting elements; the serial comma in
-  series of three or more (US technical style; British and French usage
-  often omit it: follow the document's style).
-- **Colon:** the text before it must stand alone as a sentence; it
-  introduces a list, a definition, an equation.
-- **Semicolon:** joins closely linked independent clauses; separates items
-  of a list that contain commas.
-- **Dash:** stronger than a comma, sets off a phrase, often at the end;
-  overuse breaks the flow.
-- **Hyphen:** compound modifiers before a noun ("low-cost sensor", but
-  "the sensor is low cost").
-- **Quotation marks:** US style puts periods and commas inside; Simplified
-  Chinese uses “ ”. (Outside `sci-propos` locales: French uses « » with
-  spaces inside; Traditional Chinese uses 「 」.)
-- **Punctuation spacing:** Simplified Chinese uses full-width punctuation
-  (，。：；？！) with no surrounding spaces. (Outside `sci-propos` locales:
-  French uses a narrow no-break space before `: ; ? !`.)
+- **Period:** the strongest stop; challenge monotonous strings of choppy simple sentences when logical links call for coordination or subordination.
+- **Comma:** place a comma after introductory phrases and clauses, on both sides of non-restrictive parentheticals, and before contrasting elements. Keep serial-comma usage consistent with venue style, noting that US technical style includes it whereas British and French conventions often omit it.
+- **Colon:** precede a colon with a complete independent clause when introducing a list, definition, or displayed equation.
+- **Semicolon:** join closely linked independent clauses or separate list items containing internal commas. Avoid packing 3+ parallel items into an inline semicolon chain when a bullet list is clearer.
+- **Parentheses:** allow at most one brief parenthetical per sentence and avoid semicolons inside parentheses.
+- **Dash:** stronger than a comma for setting off an aside; overuse breaks narrative flow.
+- **Hyphen:** hyphenate compound modifiers before a noun (`low-cost sensor`, `high-precision ranging`), and leave them unhyphenated in predicate position (`the sensor is low cost`).
+- **Quotation marks and spacing by language:** US English places periods and commas inside closing quotation marks (scientific prose permits logical punctuation when literal tokens matter). Simplified Chinese uses curved double quotation marks and full-width punctuation marks with no surrounding spaces. Outside built-in `sci-propos` locales, French uses guillemets with inner spaces and a narrow no-break space before colons, semicolons, question marks, and exclamation marks, while Traditional Chinese uses corner brackets.
 
-## Usage
+## Scientific Usage and Numbers
 
-- **Confused pairs:** affect/effect, amount/number, compose/comprise
-  (the whole comprises the parts), continual/continuous, farther/further,
-  fewer/less (fewer for countable things), its/it's, lead/led,
-  principal/principle, that/which (restrictive *that*; *which* after a
-  comma).
-- **Misused words:** *hopefully* doesn't mean "it is hoped"; *plethora*
-  means too many; *simplistic* means too simple.
-- **Nonsense expressions:** center around → center on; irregardless →
-  regardless; is comprised of → comprises or is composed of; peaked my
-  interest → piqued.
-- **Tense:** past for what was done ("we measured"), present for what
-  remains true ("the correlation overpredicts").
-- **Numbers:** numerals with units ("5 mm"), for values of 10 and more, and
-  in series of values; words for small counts in running text ("three
-  runs"); never start a sentence with a numeral. *Data* is plural.
-- **Agreement and possessives:** the verb agrees with the subject, not the
-  nearest noun.
+- **Confused pairs:** keep distinct `affect` (verb) vs. `effect` (noun), `amount` (mass) vs. `number` (countable), `compose` vs. `comprise` (the whole comprises the parts), `continual` (repeated) vs. `continuous` (unbroken), `farther` (physical distance) vs. `further` (degree), `fewer` (countable) vs. `less` (mass), `its` (possessive) vs. `it's` (`it is`), `lead` vs. `led`, `principal` vs. `principle`, and restrictive `that` vs. non-restrictive `which` after a comma.
+- **Misused words and wordy expressions:** avoid `hopefully` for *"it is hoped"*, `plethora` for *"many"* (it means excess), and `simplistic` for *"simple"*. Replace `center around` -> `center on`, `irregardless` -> `regardless`, `is comprised of` -> `comprises` or `is composed of`, `peaked my interest` -> `piqued`, `in order to` -> `to`, and `due to the fact that` -> `because`. Cut unsupported intensifiers (`obviously`, `clearly`, `amazingly`).
+- **Tense discipline:** use past tense for executed procedures and empirical measurements (`we measured`, `sensors recorded`) and present tense for mathematical definitions, stable mechanisms, and enduring relationships (`the correlation overpredicts`, `Table 1 lists`).
+- **Numbers and units:** pair numerals with explicit units (`5 mm`, `2 mm s⁻¹`), use numerals for values of 10 or more and in quantitative series or comparisons, spell out small non-unit counts in running text (`three trials`), and never start a sentence with a bare numeral.
+- **Pronouns and demonstratives:** keep `it` anchored to an unambiguous antecedent, pair `this`/`these` with an accurate shell noun when summarizing complex spans, and avoid vague cross-paragraph `the same`.
+- **Abbreviations:** form plurals and decades without apostrophes (`CDs`, `1970s`).
 
-## Citing sources
+## Citing Sources
 
-- Cite others' ideas, measurements, computations, wording and images, and
-  any controversial assertion. Common knowledge (widely known constants,
-  dates) needs none; a specific measurement does.
-- **Paraphrase** more than you quote. Quote only when the wording is
-  unusual and nothing is more precise, when the speaker's authority
-  matters, or when the exact words matter (law). Long quotations (three
-  lines or more) are indented blocks without quotation marks.
-- Alley's default style is **author–year in brackets**: "[Perry and
-  Siebers, 1986]", or "Perry and Siebers [1986]" when the names are part of
-  the sentence; three or more authors as "first author and others";
-  references alphabetical at the end. Use the course's or journal's style
-  instead when it has one (IEEE numbered is common in engineering; GB/T
-  7714 in Chinese).
+- **What to cite:** attribute external ideas, measurements, computations, wording, images, and non-trivial assertions. Widely known disciplinary constants need no citation, whereas specific benchmark values do.
+- **Paraphrase over quotation:** paraphrase technical findings accurately in your own words while preserving exact scope and claim strength. Quote verbatim only when exact phrasing carries evidentiary, authoritative, or legal weight. Format quotations of three or more lines as indented blocks without quotation marks.
+- **Venue citation style:** follow the target course or journal style (for example, IEEE numbered, Vancouver, or GB/T 7714 for Chinese venues). Alley's default style uses bracketed author–year citations such as `[Perry and Siebers, 1986]` (or `Perry and Siebers [1986]` inside a sentence), cites three or more authors as `first author and others`, and orders references alphabetically. Never guess or fabricate bibliographic metadata.
 
-## Format
+## Visual Display and Zero-Chrome Formatting (Tufte and `sci-propos`)
 
-- **Type & palette:** pure-black ink (`#141414`) on white paper (`#ffffff`)
-  with low-chroma neutral grays (`#47484c` captions, `#5e616d` page numbers and
-  footnotes); an optional single institutional accent color is restricted to
-  metadata and links — keep body, bold, and italic text in ink. Use 10.5 pt
-  serif body text (`Libertinus Serif` / `Noto Serif SC` in Typst; `Cambria` /
-  `SimSun` in Word) paired with bold sans-serif titles and headings (`Inter` /
-  `Noto Sans` / `Noto Sans SC` in Typst; `Calibri` / `DengXian` in Word). Sans
-  body text is fine for emails and on request. No all capitals; use italics for
-  English terms and foreign words, and semibold weight (never synthetic
-  italics) in Chinese.
-- **Headings & numbering:** numeric multi-level numbering (`1`, `1.1`, `1.1.1`)
-  by default in reports and papers (off in memos and letters). In English,
-  either title case or sentence case is acceptable if kept consistent across
-  the document; in Chinese, sentence style. Keep headings in crisp ink with no
-  decorative underline rules.
-- **Paragraphs & alignment:** **justified by default** in both English (with
-  hyphenation) and Simplified Chinese. English uses block paragraphs with space
-  between; Simplified Chinese uses a two-character first-line indent.
-- **Illustrations & tables:** place after the paragraph that first mentions
-  them; figure captions below, table titles above; "Figure 1" / "图 1", and
-  "A-1" in appendices. Format tables as three-line booktabs tables with tabular
-  numerals and repeating header rows. Use direct labeling and small multiples
-  (`cols`) over redundant legends or multi-page figure dumps.
-- **Zero-chrome discipline:** avoid decorative title rules, colored side-stripe
-  boxes, dashed borders, pill tags, and long instructional placeholders.
-- **Abbreviations:** plurals and decades without apostrophes (CDs, 1970s).
+Apply high data-ink, zero-chrome visual discipline across tables, figures, equations, and page typography:
+
+- **Type and palette:** default to pure-black ink (`#141414`) on white paper (`#ffffff`) with low-chroma neutral grays (`#47484c` captions, `#5e616d` page numbers and footnotes). Restrict an optional single institutional accent color to metadata and links, keeping body, bold, and italic text in black ink. Use 10.5 pt serif body text (`Libertinus Serif` or `Noto Serif SC` in Typst, `Cambria` or `SimSun` in Word) paired with bold sans-serif titles and headings (`Inter`, `Noto Sans`, or `Noto Sans SC` in Typst, `Calibri` or `DengXian` in Word). Sans-serif body text is acceptable for emails and on request. Avoid all-caps prose; use italics for English terms and foreign words, and semibold weight (never synthetic italics) in Chinese.
+- **Headings and numbering:** use numeric multi-level numbering (`1`, `1.1`, `1.1.1`) by default in reports and papers (disabled in memos and letters), capping heading depth at three levels. In English, keep either title case or sentence case consistent across the document; in Chinese, use sentence style. Keep headings in crisp ink with no decorative underline rules.
+- **Paragraphs and alignment:** justify body text by default in both English (with hyphenation) and Simplified Chinese. English uses unindented block paragraphs separated by vertical space; Simplified Chinese uses a two-character first-line indent.
+- **Illustrations and tables:** place each figure or table after the paragraph that first cites it, stating what readers should notice. Place figure captions below figures and table titles above tables (`Figure 1` in English, corresponding localized figure/table labels in Chinese, and `A-1` in appendices). Format tables as three-line booktabs tables with tabular numerals and repeating header rows. Prefer direct curve/point labels and small multiples (`cols` in Typst) over detached legends or multi-page figure dumps.
+- **Equations:** integrate equations grammatically into surrounding sentences with standard punctuation and define every symbol immediately after first appearance.
+- **Zero-chrome restraint:** never add decorative title underlines, colored side-stripe cards, dashed boxes, pill badges, accent-colored body text, or lengthy instructional placeholder blocks.

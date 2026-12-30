@@ -1,148 +1,72 @@
 # Document Types
 
-Read this reference when drafting or structuring a specific document type: emails, formal letters, memo/design reports, laboratory reports, research papers, instructions, or proposals.
+Read this reference when drafting or structuring a specific scientific or engineering document: emails, formal letters, memo or design reports, laboratory reports, research papers, instructions, or proposals. Scientific manuscripts default to English, whereas user-requested deliverable languages (including Simplified Chinese `zh-Hans` built-in locales or other languages) are honored throughout.
 
 ## Emails
 
-First ask whether email is the right medium. Then:
+First confirm that email is the right medium. Deliver emails as plain text ready to paste (Subject line, then body) fitting one screen where practical:
 
-- **Subject line:** the topic and its perspective, from the reader's side
-  ("Request: two days of wind-tunnel time in March for the cylinder
-  tests"), not a one-word label.
-- **Beginning:** the purpose in the first paragraph, ideally the first
-  sentence ("Please consider me for …", "Could you …").
-- **Middle:** one paragraph per supporting point; facts the reader needs.
-- **Ending:** the next step: what you want the reader to do, or what you
-  will do ("With your approval, I will book the tunnel on Monday.").
-- **Length and form:** fits one screen; sentences averaging under 20
-  words; paragraphs under 7 lines; single spacing, a blank line between
-  paragraphs, no indents. Copy (cc) anyone named or directly affected.
-- **Tone:** balance *I* and *you*; respect titles (Dr., Professor); never
-  "Hey"; watch exclamation marks.
+- **Subject line:** state the topic and reader action clearly (for example, `Request: two days of wind-tunnel time in March for cylinder tests`), not a one-word label.
+- **Opening:** state the core request or update in the first paragraph, ideally the first sentence.
+- **Middle:** use one short paragraph per supporting point containing only the facts the reader needs.
+- **Ending:** state the concrete next step and timeline (what you ask the reader to do or what you will do next).
+- **Length and tone:** keep sentences under 20 words on average, paragraphs under 7 lines, single spacing with blank lines between paragraphs, and no indents. Balance *I* and *you*, respect titles (`Dr.`, `Professor`), avoid casual greetings such as `Hey`, copy (`cc`) anyone named or directly affected, and reserve exclamation marks for rare informal notes.
 
-Conventions by language (`en` and `zh-Hans` are built into `sci-propos`; other
-languages such as French or Traditional Chinese follow general conventions only
-and are outside `sci-propos`'s built-in locales):
+Language conventions (`en` and `zh-Hans` are built into `sci-propos`, whereas languages such as French or Traditional Chinese follow general conventions outside built-in locales):
 
-| | Salutation | Closing | Notes |
+| Deliverable language | Salutation convention | Closing convention | Formatting notes |
 |---|---|---|---|
-| English | "Dear Dr. Lee:" (formal), "Dear Dr. Lee," (routine) | "Sincerely," / "Best regards," | Colon after a formal salutation |
-| Simplified Chinese | 尊敬的王教授：/ 王老师：+ 您好！ | 此致 / 敬礼！, or 祝好！; then name and date | Full-width punctuation；正文首行可不缩进 in email |
-| Other (e.g., French / Traditional Chinese; non-built-in) | French: « Madame, » / « Bonjour Madame Martin, »; Trad. Chinese: 王教授您好： | French: « Cordialement, »; Trad. Chinese: 敬祝 / 研安 | Not built into `sci-propos` locales |
+| **English (`en`)** | Formal colon (`Dear Dr. Lee:`); routine comma (`Dear Dr. Lee,`) | `Sincerely,` or `Best regards,` | Flush-left unindented paragraphs with blank lines between them |
+| **Simplified Chinese (`zh-Hans`)** | Honorific title plus surname and full-width colon, followed by a brief greeting line | Standard formal closing split across lines (or brief warm closing), followed by name and date | Full-width Chinese punctuation without surrounding spaces; no first-line indent required in email body |
+| **Other languages (outside `sci-propos` locales)** | Match target-language formal honorifics and punctuation (for example, French formal salutation with comma) | Match target-language formal closing conventions | Apply general clarity and brevity rules while following local orthographic norms |
 
-Deliver an email as plain text in the reply: Subject line, then the body.
+## Formal Letters
 
-## Letters
+Use formal letters for journal cover letters, formal requests, and recommendations. State the purpose in the first sentence, fit one page when possible, keep sentences under 20 words on average and paragraphs under 7 lines, and close with the requested action. Build letters with `letter` in `sci-propos-writing:0.2.0` ([building-documents.md](building-documents.md)), which supports both `en` and `zh-Hans`:
 
-Formal letters (journal cover letters, recommendations, formal requests). Get
-to the point in the first sentence; one page if possible; sentences under 20
-words on average; paragraphs under 7 lines; the last paragraph says what you
-want the reader to do. Build them with `letter` in `sci-propos-writing:0.2.0`
-([building-documents.md](building-documents.md)), which supports `en` and
-`zh-Hans`:
+- **English (`en`), modern flush-left block style:** sender block top left (optional logo top right), date flush left, recipient address, optional bold subject line, formal salutation (`Dear Editor:` or `Dear Dr. Lastname:`), justified unindented paragraphs, flush-left complimentary close (`Sincerely,`), signature, and optional `Enclosure:` or `cc:` lines.
+- **Simplified Chinese (`zh-Hans`):** optional logo top left, centered bold subject line when provided, flush-left salutation, two-character first-line paragraph indent, standard two-line formal closing (closing lead-in on its own paragraph, followed by the flush-left salutation line), lower-right signature, date, and sender block, and attachments/copies at the bottom.
 
-- **English (`en`), modern flush-left block style** (standard for journal cover
-  letters and formal correspondence): sender block top left (optional logo top
-  right), date flush left, recipient address, optional bold subject line,
-  salutation ("Dear Editor:" / "Dear Dr. …:"), justified unindented paragraphs,
-  flush-left closing ("Sincerely,") and signature, optional "Enclosure:" and
-  "cc:".
-- **Simplified Chinese (`zh-Hans`):** optional logo top left; centered bold
-  subject line when provided; 称呼顶格；正文首行缩进两字；结尾「此致」另起一段、
-  「敬礼！」顶格另起一行；署名、日期及发件人信息在右下；附件与抄送在最后。
+## Memo Reports and Design Reports
 
-## Memo reports and design reports
+Choose a high-density brief for rapid engineering decisions and a structured design report for multi-stage projects.
 
-For rapid technical decisions, follow a **high-density engineering brief**
-(`memo`, Tufte-inspired): a compact metadata header (`To`, `From`, `cc`,
-`Date`, `Subject`, optional `doc-id` and `logo` over a thin rule), followed
-immediately by the conclusion, key table or small-multiple figure, and concise
-rationale.
+- **Memo brief (`memo`, Tufte-inspired):** place a compact metadata header (`To`, `From`, `cc`, `Date`, `Subject`, optional `doc-id` and `logo` over a thin rule) at the top, followed immediately by the conclusion, key table or small-multiple figure, and concise rationale.
+- **Formal design report (Alley's model moves):**
+  1. **Introduction:** state the problem and why it matters (with a sourced number), identify the client and assignment, define the customer precisely, and provide a document map.
+  2. **Customer needs:** explain how needs were gathered (interviews, site visits, project brief), distinguish primary from secondary needs, and write one paragraph per primary need opening with a sentence naming it.
+  3. **Metrics and specifications:** build a table linking each need to a metric, target value, target source, and verification test with pass criteria.
+  4. **Conclusion:** restate key needs and define the next project phase.
+  5. **Appendices and references:** place schedules and management plans in appendices and use numbered references.
 
-For formal design reports, Alley's model design report shows the moves:
+Design reports at later phases follow the engineering design sequence: customer needs, concept generation, concept selection (with step-by-step reasoning and a selection matrix), prototypes and tests, and final design.
 
-1. **Introduction:** the problem and why it matters (with a sourced
-   number); the client and the assignment; the customer defined precisely;
-   a map of the report.
-2. **Customer needs:** where they came from (interviews, site visits, the
-   project description); primary and secondary needs; one paragraph per
-   primary need, opening with a sentence that names it.
-3. **Metrics and specifications:** a table linking each need to a metric,
-   a target value, the source of the target, and the test with its pass
-   criterion.
-4. **Conclusion:** the needs restated, then the next phase.
-5. **Appendices** (schedule, management plan) and numbered references.
+## Laboratory Reports
 
-Design reports at later stages follow the design process: customer needs,
-concept generation, concept selection (show the reasoning step by step,
-with a selection matrix), prototypes and tests, final design.
+Follow course or institutional instructions whenever they specify a different order. Standard sequence:
 
-## Laboratory reports
+1. **Title and abstract:** write an informative synopsis (roughly 200 words) stating setup, method, quantitative findings, and meaning.
+2. **Introduction:** state the experiment, explicit objectives checked later in Conclusions, motivation, and theoretical background.
+3. **Procedures:** document what was executed clearly enough for independent repetition; for standard protocols note only what could change results, whereas for new procedures explain each step and why it mattered.
+4. **Results and discussion:** summarize data with task-matched graphs or compact tables, analyze physical or numerical implications, quantify error sources and magnitudes, and state how uncertainties affect conclusions. Combine Results and Discussion when one finding is required to interpret the next.
+5. **Conclusions:** evaluate every stated objective directly and explain unmet criteria honestly.
+6. **Appendices:** house full calibration data, logs, or derivations, referencing each appendix in the main text.
 
-Follow the instructor's order if it differs. Usually:
+## Research Papers
 
-1. **Title and summary (abstract):** an informative synopsis, about 200
-   words, with numbers: set-up, method, findings, their meaning.
-2. **Introduction:** the experiment, its objectives (the conclusions check
-   them), why it matters, the background (often the theory).
-3. **Procedures:** a first-person narrative of what was done, enough to
-   repeat it. For standard procedures, only what could change the result;
-   for new ones, more detail and the reason for each step.
-4. **Results and discussion:** the heart of the report. Analyse; give
-   implications; discuss errors (sources, size, effect on the conclusions);
-   graphs for numbers. Combine results and discussion when one result is
-   needed to understand the next.
-5. **Conclusions:** each objective, and whether it was met; if not, why.
-6. **Appendices:** full data and calibrations, each introduced.
+Combine Whitesides' outline-of-data method with six-level writing decisions ([writing-decisions.md](writing-decisions.md)) and venue-first compliance:
 
-## Research papers
+- **Outline from evidence first:** assemble figures with takeaway captions, tables, equations, and full-phrase headings before drafting prose. Start figure-outlining near 80% data readiness (do not wait for 100%) so gaps surface early, and match claim generality to verified evidence. Iterate a 2–3 page outline with co-authors or advisors using full-phrase entries (never 1–2 word topical placeholders or *"results will be discussed"*), readiness tags (`[Done]`, `[Running]`, `[Planned]`), and explicit statements of what pending runs test and what changes if they fail.
+- **Order by importance, not chronology:** organize sections and findings by scientific significance rather than lab timeline.
+- **Introduction (Cohn's test):** explain what the paper addresses and what it relates to, why readers should care, what gap remains across synthesized prior work, what techniques the paper uses, and what it contributes. Let concrete context make the case rather than bragging.
+- **Rapid prototype and careful notation (Tao and Gupta):** write a focused prototype draft and revise deliberately; factor complex arguments into clear sections or lemmas; define every symbol before first use; keep a notation table in Methods or an appendix; prefer standard notation unless a new symbol earns its place.
+- **Results and Discussion:** keep measurements separate from interpretation unless the venue combines both sections; use information-rich subheadings (crisp topical headings or concise finding sentences depending on field convention).
+- **Abstract and Conclusion:** write the informative, quantitative Abstract last (past tense for completed work, present tense for enduring findings). Ensure Conclusions synthesize implications and limitations at a higher level without adding new data or citations.
+- **Venue precedence:** target-journal instructions for section order, word limits, citation style, and AI disclosure override generic defaults.
 
-Whitesides' process, which Alley recommends:
+For a multi-session project backed by code and data, use the `paper` skill for a complete ANE/PNE reactor-physics manuscript pipeline, or load [ai-research-workflow.md](ai-research-workflow.md) and `assets/research-project/` for a general research record with a claim ledger and verification gates.
 
-- **Write from outlines** of data: figures with captions, tables,
-  equations, section headings, little text. Start figure-outlining around
-  80 % data (never wait for 100 %) so gaps surface early, and match claim
-  generality to the evidence you actually have. Iterate a 2–3 page outline
-  with co-authors or an advisor before drafting prose: use full-phrase
-  entries and 1-sentence figure/table takeaways (never 1–2 word topical
-  headings or "results will be discussed"), tag sections with readiness
-  status (`[Done]` / `[Running]` / `[Planned]`), and state what pending
-  runs are expected to show and what changes if they fail.
-- **Order by importance**, not chronology.
-- **Introduction:** the first sentence states the objective and why it
-  matters; then the background (who did what), the gap, the approach, and
-  the expected conclusion.
-- **Results and discussion**, usually combined, organized by topic, with
-  **specific, information-rich subheadings** — either crisp topical headings
-  ("Spatial Convergence and Runtime") or concise finding sentences ("Self-exchange
-  rate decreases with solvent polarity") depending on field convention.
-- **Conclusions** interpret at a higher level; they don't just summarize.
-- **Write the abstract last.** Past tense for what was done, present tense
-  for what remains true.
-- Mind the journal: its format, word limits, reference style and AI policy
-  override these defaults.
+## Instructions and Proposals
 
-Tao adds: write a rapid prototype first, then revise. Use the introduction to sell
-the key points accurately. Factor the paper into lemmas or sections, and choose
-notation with care. Write in your own voice, with your past self as the audience.
-Aim for a local maximum in the ratio of results to effort, and proofread before
-submission.
-
-Cohn's test for the introduction: explain what the paper is about and what it
-relates to. Say why the reader should care and what techniques the paper uses.
-Do not brag. Let the context make the case.
-
-Define every symbol before first use. Keep a notation table in the methods or
-appendix. Use standard notation unless a new symbol earns its place. Gupta's
-experience: bad notation can spoil a good result.
-
-For a project that runs over several sessions and rests on code or data, use the
-`paper` skill for a journal manuscript, and [SKILL.md](../SKILL.md) §9 for a smaller record. Both add a
-claim ledger and verification gates to the outline-of-data method.
-
-## Instructions and proposals
-
-Instructions rely on numbered steps, one action per step, with the result
-the user should see. A proposal is an argument for how to solve a problem:
-the problem and its importance, the approach and why it will work, the
-plan, the team, the cost.
+- **Instructions:** use numbered steps with one clear action per step and state the observable result readers should verify after critical actions.
+- **Proposals:** build a structured argument moving through the problem and its importance, proposed approach and technical justification, execution plan with milestones, team qualifications, and resource or cost requirements.

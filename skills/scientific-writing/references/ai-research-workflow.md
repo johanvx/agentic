@@ -466,8 +466,7 @@ the paper.
 
 - Keep one claim ledger for both languages. The English and Chinese abstracts must
   report the same numbers, scope, and uncertainty.
-- Define a term once per language. On first use, write the Chinese term with the
-  English term, for example "调度器（scheduler）". Then use one term per language.
+- Define a term once per language. On first use in a Chinese manuscript, pair the Chinese term with its English equivalent in parentheses (for example, the Chinese term for scheduler followed by `scheduler` in full-width parentheses), then use one canonical term per language.
 - Translate the claim, not the confidence. A hedge that states a real limit stays
   in both languages.
 - Check the journal's structure. Chinese journals often require a Chinese abstract,
@@ -490,7 +489,7 @@ the model's memory. "More prose" is not a fix for a missing result.
 1. **Evidence:** every number, figure, and claim traces to `claims.csv` and a check.
 2. **Structure:** title, abstract, introduction, results, discussion, conclusion.
 3. **Paragraphs:** one point per paragraph, claim first, evidence after.
-4. **Sentences:** use `SKILL.md` §5 (core claim in main clause, accurate logical connectors, Given–New cohesion).
+4. **Sentences:** use [writing-decisions.md](writing-decisions.md) Levels 1–3 (core claim in main clause, warranted logical connectors, Given–New cohesion).
 5. **Form:** grammar, punctuation, usage, references, format.
 6. **Policy:** AI-use statement, data statement, funding, conflicts, journal rules.
 
@@ -522,7 +521,7 @@ Schwartz, Gupta, Cohn, and the Agentic Researcher team.
 | Inconsistent notation | The same symbol for two things, or two symbols for one thing | Fix the notation table. |
 | Overclaim | A conclusion stronger than the result or the scope | Add the scope or weaken the claim. |
 | Lost voice | Generic, repetitive, or choppy prose that does not sound like the authors | Rewrite in the authors' voice. |
-| Chinese buzzwords | Corporate/LLM phrasing such as `收口`, `兜底`, `闭环`, `链路`, `门控`, `治理`, `抓手`, `赋能`, `验证矩阵`, or `零XX` slogans | Replace with plain domain terms and concrete verbs (see global `AGENTS.md`). |
+| Chinese buzzwords | Corporate or LLM phrasing in Chinese drafts (wrap-up, catch-all fallback, closed-loop, generic chain/pipeline, gating, governance, leverage/enablement, test-matrix, or "zero-X" marketing slogans) | Replace with plain domain terms and concrete engineering verbs. |
 
 ### Severity
 
@@ -538,10 +537,11 @@ useful than "Section 2 was impressive." AI review does not replace this.
 
 ### Return the review
 
-For a LaTeX, Typst, or Markdown file, return comments at the lines concerned. For
-a .docx, return Word comments anchored to the words concerned. For pasted text,
-return a severity-ordered list. Add a short summary of patterns. Do not rewrite
-the draft silently. See `SKILL.md` §7 for the file-format rules.
+For independent manuscript critique, severity-ranked diagnosis, or before/after
+semantic-fidelity audits, hand off to `prose-review`. When returning an
+in-format review of a project file (LaTeX, Typst, Markdown, or `.docx`), keep
+the draft text otherwise unchanged, attach line comments or Word comments, and
+summarize main patterns without silent rewriting.
 
 ## 11. Next steps and further ideas
 
@@ -780,4 +780,5 @@ Checked 2026-11-16. The links are the primary sources used for this reference.
   Engineering Documents and Prompts to Address Those Weaknesses," extended abstract,
   2026 ASEE St. Lawrence Regional Conference, Ithaca, NY, 25 April 2026, summarized at
   <https://www.craftscicom.org/chatgpt_style_summaries.html>. The sentence-length,
-  word-length, and subject-opener figures in `SKILL.md` §4 come from this study.
+  word-length, and subject-opener figures in [writing-decisions.md](writing-decisions.md)
+  come from this study.

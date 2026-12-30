@@ -1,372 +1,117 @@
-# Worked examples
-
-These examples follow one hypothetical project: locality-aware scheduling for tail
-latency in disaggregated storage. The numbers are illustrative, not results from a
-real study. Use the pattern, not the values.
-
-The examples assume the `scientific-writing` skill and the templates in
-`assets/research-project/`. Use Example 1 to start, Example 2 to synthesize,
-Example 3 to review, Example 4 to plan, Example 5 to check bilingual
-consistency, and Example 6 to port a Typst draft to a submission format.
-
-The paths use LaTeX names such as `draft.tex` and `report.tex`. The same workflow
-works with Word files such as `draft.docx`. For Word, return Word comments and use
-the page or paragraph as the locator.
+# Worked Examples for Scientific Writing
 
-## 1. Start the project record
+Read this reference on demand when you need concrete, self-contained illustrations of bounded drafting, semantic fidelity, missing-information epistemic status, multi-source synthesis, justified non-intervention, or multi-session research records. All numbers and project scenarios below are illustrative pedagogical examples, not empirical results from a real study.
 
-Existing materials: a simulator, production traces, a draft introduction, and
-three related papers.
-
-### `RESEARCH.md` excerpt
-
-```markdown
-## Question
+## 1. Bounded Revision of a Cohesion-and-Coherence Draft
 
-Does network-locality-aware task placement reduce p99 request latency in a
-disaggregated storage cluster without reducing throughput?
+**Origin:** Adapted environmental-monitoring exercise (`C.3`).
+**Principles:** `P01`, `P05`, `P07`, `P08`, `P14`, `P17`, `C.2`.
 
-## Hypotheses
-
-- H1: Locality-aware placement reduces cross-rack traffic and lowers p99 latency
-  at the same throughput.
-- H2: The gain comes from locality, not from a change in batch size or
-  replication factor.
+**Input notes and faulty draft:** A two-paragraph student draft reports temperature-sensor readings taken every 30 minutes from June to August 2025 across 20 urban neighbourhoods in one city (10 with more trees, 10 with fewer trees). Mean daytime air temperature was `30.2°C` in neighbourhoods with more trees versus `32.5°C` in those with fewer trees; the nighttime difference was `0.2°C` (direction unstated). The original draft stacked choppy sentences, used vague quantifiers (`a lot of trees`), added an off-topic sentence about wildlife habitats, spliced a clause with `Yet`, and claimed trees `"effectively reduce"` urban temperatures immediately after admitting paved surface area was uncontrolled.
 
-## Scope
+**Drafting decisions applied:**
 
-- In scope: 8 to 64 nodes, three traces, simulation and a 10-run cluster test.
-- Out of scope: wide-area networks, heterogeneous hardware, write-heavy workloads.
-- Target venue: a systems conference.
-- Language: English.
-
-## Success criteria
-
-- C01: The baseline reproduces the published p99 within 10 percent.
-- C02: p99 falls by at least 15 percent at equal throughput, with a 95 percent
-  confidence interval that excludes zero.
-- C03: An ablation shows that the gain comes from locality, not from a changed
-  batch size.
-
-## Non-negotiables
-
-- Do not tune the placement threshold to match the target.
-- Do not drop the three runs that hit GC pauses.
-- Do not change the p99 definition, batch size, or replication factor.
-- Report the ablation even if it is weak or negative.
-```
-
-### `TASKS.md` task card
-
-```markdown
-## Task T03
-
-- **Question:** Does locality-aware placement reduce p99 at equal throughput?
-- **Depends on:** T02, baseline reproduction.
-- **Allowed paths:** `src/scheduler/`, `analysis/plot_tail.py`.
-- **Fixed items:** batch size, replication factor, trace, p99 definition.
-- **One variable:** the placement policy.
-- **Run budget:** one small trace, then 10 cluster runs.
-- **Acceptance check:** C02.
-- **Output path:** `runs/R07/`.
-- **Stop condition:** baseline regression above 2 percent, or throughput loss
-  above 2 percent.
-- **Status:** proposed.
-```
-
-### `CHECKS.md` check
-
-```markdown
-### C02
-
-- **What it tests:** p99 latency at equal throughput.
-- **Reference:** baseline run R05 and the pre-registered trace analysis.
-- **Procedure:** `uv run python analysis/tail.py runs/R05 runs/R07`.
-- **Metric:** p99 request latency in milliseconds.
-- **Threshold:** at least 15 percent lower than R05.
-- **Rationale:** the trace analysis predicts an 18 to 25 percent reduction if
-  cross-rack traffic is the main cause.
-- **Pass condition:** the 95 percent confidence interval excludes zero and
-  throughput is within 2 percent of R05.
-- **Failure action:** stop, report the result, and do not tune the threshold.
-```
-
-### Prompt
-
-> Read `RESEARCH.md`, `TASKS.md`, `CHECKS.md`, and `src/scheduler/`. Do not change
-> the batch size, replication factor, trace, or p99 definition. Implement only the
-> locality-aware placement policy in `src/scheduler/`. Run the small trace first,
-> then the 10-run experiment. Record the command, commit, seed, input hash, and
-> logs in `runs/R07/`. If p99 improves but throughput drops more than 2 percent,
-> stop and report. Update `STATE.md`, `evidence/claims.csv`, and `TASKS.md`.
-
-### What to check
-
-- The agent did not change a fixed item.
-- The baseline R05 reproduces the published value before T03 starts.
-- The p99 definition and the confidence interval are written in the draft.
-- The three GC runs are still in the analysis, or the sensitivity analysis is
-  reported.
-
-## 2. Synthesize results into a paper outline
-
-### Source matrix
-
-| Source | Question | Method | Finding | Limitation | Relation to this work |
-|---|---|---|---|---|---|
-| Prior study A | Does locality matter? | Simulation | Cross-rack traffic raises tail latency | One workload | We test three workloads and a cluster. |
-| Prior study B | Does placement help? | Heuristic | Gains at median latency | No tail analysis | We target p99 and report the tail. |
-| Prior study C | What causes tail latency? | Trace analysis | Queuing and network both matter | No scheduler | We isolate the network component with an ablation. |
+1. **Preserve unstated variables:** retain `"more trees"` and `"fewer trees"` rather than inventing canopy cover or tree-density metrics, and keep `"June to August 2025"` rather than assuming Northern Hemisphere `"summer"`.
+2. **Preserve physical referents and causal boundaries:** attach heat absorption and release to `paved surfaces` (not to `"coverage"`), and classify uncontrolled paved area as a *potential confounder* rather than proven causation.
+3. **Protect paragraph unity and logical links:** state the `2.3°C` daytime difference (`32.5°C - 30.2°C`) directly, leave the unreported nighttime direction unguessed, remove the off-topic wildlife-habitat sentence, and verify every connector (`whereas` for contrast, `Although` for concession).
 
-Replace the placeholders with verified references before drafting.
-
-### Result matrix
-
-| Run | Condition | Metric | Baseline | Delta | Uncertainty | Figure | Claim |
-|---|---|---|---|---|---|---|---|
-| R05 | Baseline | p99 48 ms | — | — | 95% CI [46, 51] | Fig. 2 | C01 |
-| R07 | Locality-aware | p99 39 ms | 48 ms | -18.8% | 95% CI [36, 42] | Fig. 2 | C02 |
-| R08 | Ablation: batch size only | p99 46 ms | 48 ms | -4.2% | 95% CI [45, 49] | Fig. 3 | C03 weak |
-
-### One-page research brief
+> *Bounded demonstrative draft:* From June to August 2025, temperature sensors recorded air temperatures every 30 minutes across 20 urban neighbourhoods in one city: ten neighbourhoods with more trees and ten with fewer trees. Mean daytime air temperature was 30.2°C in neighbourhoods with more trees compared with 32.5°C in those with fewer trees (a difference of 2.3°C), whereas the nighttime temperature difference was 0.2°C. Although shading and water-vapour release from leaves offer plausible mechanisms for a larger daytime difference, these observations cannot isolate the contribution of urban trees to temperature reduction. Paved surfaces absorb and release heat, and the amount of paved surface varied across neighbourhoods without being controlled, making paved area a potential confounder. In addition, the single-city, three-month observation period limits generalization to other cities or seasons. Multi-city, multi-season studies that control for the amount of paved surface are needed before drawing causal conclusions about how effectively tree planting reduces urban temperatures.
 
-- **Question:** Does locality-aware placement reduce p99 without reducing
-  throughput?
-- **Gap:** prior work shows a median-latency gain, but not whether the tail moves.
-- **Approach:** a locality-aware policy, a baseline reproduction, and an ablation.
-- **Results:** p99 falls from 48 ms to 39 ms at equal throughput. The batch-size
-  ablation alone lowers p99 by 4.2 percent, but the interval includes the
-  baseline. The main gain is consistent with the locality mechanism. The ablation
-  does not prove it.
-- **Scope:** 8 to 64 nodes, three traces, read-heavy workloads.
-- **Limitations:** the cluster test uses one hardware configuration. The ablation
-  is weak and does not prove that locality is the only cause.
-- **Next test:** a cache-aware placement A/B to see whether the gain survives when
-  the cache hit rate is already high.
+**What must not be inferred:** Do not infer that nighttime temperatures were cooler in neighbourhoods with more trees (direction is unreported) or that paved surface area was never measured (only that it was not controlled in the reported comparison).
 
-### Outline
+## 2. Explicit Links and Seven-Dimensional Semantic Boundaries
 
-1. Introduction: tail latency in disaggregated storage, the gap, the contribution.
-2. Related work: placement, tail latency, and the two prior studies.
-3. Design: the locality-aware policy and its assumptions.
-4. Evaluation:
-   - 4.1 Baseline reproduction.
-   - 4.2 p99 at equal throughput.
-   - 4.3 Ablation: batch size only.
-   - 4.4 Sensitivity to cluster size.
-5. Discussion: why the ablation is weak, and what it does not prove.
-6. Conclusion: the result and the next test.
-
-### Prompt
-
-> Using only `evidence/claims.csv` rows with status `supported`, write a one-page
-> research brief. Cover the question, gap, approach, three to five results with
-> numbers and uncertainty, scope, limitations, and the next decisive test. Do not
-> add a claim that is not in the ledger. Keep the weak ablation as a limitation,
-> not as a positive result.
-
-### What to check
-
-- The 18.8 percent and the confidence interval match the result matrix.
-- The abstract, results, and conclusion all say "at equal throughput."
-- The weak ablation is reported as weak, not as confirmation.
-- The prior-work placeholders are replaced with verified references.
-
-## 3. Review an AI-assisted draft
-
-### Draft excerpt
-
-The example uses a LaTeX draft. For a `.docx`, the same findings become Word
-comments anchored to the sentence, with a page or paragraph reference.
-
-> Locality-aware placement reduced p99 latency by 35 percent (Fig. 2). This
-> confirms that network locality is the dominant cause of tail latency
-> [Example et al., 2025]. We removed the three runs with GC pauses because they
-> were outliers.
-
-The citation is intentionally unverifiable for this exercise. The numbers are
-illustrative.
+**Origin:** Adapted satellite-laser-ranging case illustration (`C.2`, `C.3`).
+**Principles:** `P06`, `P07`, `P12`, `C.2`.
 
-### Review output
+**Input excerpt:** An orbital-mission draft describes planned satellites in `"high Earth orbits of 1 × 10⁵ km"`, notes that `"the International Laser Ranging Service (ILRS)"` provides the `"highest precision [4]"` tracking to calibrate orbits, and reports a simulation where 3D position accuracy `"can reach 1.69 m"` and velocity accuracy `~0.12 mm s⁻¹`, compared with earlier mission targets of `5 m` and `2 mm s⁻¹`.
 
-**Blocking**
+**Decision and audit:**
 
-1. **Wrong number, line 1.** The draft says 35 percent. `claims.csv` C02 and Fig. 2
-   report 18.8 percent (48 ms to 39 ms). Use the recorded value and add the 95
-   percent confidence interval.
-2. **Unverifiable citation, line 2.** `Example et al., 2025` cannot be opened or
-   matched to a source. Remove it or replace it with a verified reference that
-   supports the claim.
-3. **Removed runs, lines 3-4.** The three GC runs were not excluded in
-   `RESEARCH.md` or `CHECKS.md`. Restore them or report a pre-specified sensitivity
-   analysis. Do not present the removal as a cleaning step.
+- **Helpful structural edit:** opening the simulation paragraph with a purpose clause (`To assess whether SLR can meet the mission's orbit-determination targets...`) bridges an abrupt paragraph break back to earlier mission requirements.
+- **Semantic risks to reject:**
+  - Changing `"high Earth orbits of 1 × 10⁵ km"` to `"geocentric orbits with radii of approximately 1 × 10⁵ km"` introduces an unverified orbital parameter (radius vs. altitude).
+  - Dropping the first-mention expansion of `ILRS` or weakening `"highest precision [4]"` to `"highly precise"` loses an acronym definition and alters citation strength.
+  - Changing `"can reach 1.69 m"` to `"was 1.69 m"` and asserting `"These values satisfy the stated orbit-determination requirements"` alters attainability modality and assumes matching error definitions, evaluation epochs, and tolerance directions not confirmed in the excerpt.
 
-**Major**
+> *Bounded demonstrative wording:* Under these simulation assumptions, the reported 3D position accuracy (1.69 m) and velocity accuracy (~0.12 mm s⁻¹) are numerically below the 5 m and 2 mm s⁻¹ mission targets; formal compliance depends on matching error definitions, evaluation epochs, and tolerance criteria.
 
-4. **Overclaim, line 2.** "Dominant cause" is stronger than the experiment. The
-   result supports "locality-aware placement reduced p99 under these conditions."
-   The ablation is weak, so the mechanism is not isolated.
-5. **Missing uncertainty, line 1.** Add the 95 percent confidence interval and the
-   number of runs.
+## 3. Limits of Explicitness and Justified Non-Intervention
 
-**Minor**
+**Origin:** Constructed counterexamples (`C.3`).
+**Principles:** `P08`, `P12`, `P13`.
 
-6. **Style, line 1.** "reduced p99 latency by 18.8 percent" is clearer than a
-   standalone percentage. Keep the units.
+Explicit connectors degrade accuracy when they invent causation or clutter sequential procedures:
 
-### Prompt
+- **Forced causal link (avoid):** *"Because the detector array operated at 100 Hz, its dark-count rate remained stable across three trials."* Frequency dependence was not tested, so `Because` fabricates causation.
+- **Calibrated wording:** *"The detector array operated at 100 Hz and maintained a stable dark-count rate across three trials."*
+- **Over-signposted Methods prose (avoid):** *"First, we calibrated the spectrometer. Next, because calibration was complete, we recorded baseline spectra. Therefore, these baseline spectra were subsequently subtracted from the sample readings."*
+- **Calibrated wording (retain clean sequence):** *"After calibrating the spectrometer, we recorded baseline spectra and subtracted them from the sample readings."*
 
-> Review this draft as a hostile but fair referee. Report blocking, major, and minor
-> findings in that order. Check every number, citation, figure, and claim against
-> `evidence/claims.csv` and `CHECKS.md`. Look for parameter tuning, dropped
-> uncertainty, removed runs, zombie sections, inconsistent notation, and claims
-> that exceed the scope. Do not rewrite the draft silently. Give the line, page, or
-> comment anchor and the fix.
+## 4. Multi-Source Synthesis Around a Shared Question
 
-### Word variant
+**Origin:** Constructed synthesis example (`P18`).
+**Principles:** `P17`, `P18`, `P06`.
 
-For `draft.docx`, open a copy and anchor a Word comment to each sentence. Put the
-same finding and fix in the comment. Keep the text otherwise unchanged. Give the
-page and paragraph in the reply. Do not convert the file to LaTeX.
+Instead of writing three one-citation summary paragraphs covering Study A, Study B, and a vendor guide separately, group sources by mechanism, scope, and evidence type:
 
-### What to check
+> *Synthesized paragraph (illustrative):* Scalability bottlenecks in 3D discrete-ordinates sweeps shift with problem decomposition and hardware architecture. Distributed-memory benchmarks show that inter-node halo exchange dominates runtime beyond 512 cores (Patel, 2023), whereas shared-memory node studies identify cache-line contention during angular sweeps as the primary limit on multi-socket CPUs (Chen, 2024). Practitioner profiling guides similarly highlight memory-bandwidth saturation on accelerators, although those vendor documents report single-kernel microbenchmarks rather than full multi-group reactor problems (Vendor Guide, 2025). Together, these findings indicate that reducing communication alone cannot improve end-to-end sweep efficiency unless on-node memory access is addressed concurrently.
 
-- Every blocking finding has a source or a ledger row.
-- The review does not silently change the text.
-- The author decides whether to restore the runs or report the sensitivity.
+**Why this works:** One controlling idea governs the paragraph, peer-reviewed empirical studies remain distinguished from vendor microbenchmarks, and no link is fabricated across incompatible problem scales.
 
-## 4. Plan the next step and review an idea
+## 5. Preserving Missing-Information Epistemic Status
 
-### Next-step table
+**Origin:** Constructed epistemic-status example (`C.2`).
+**Principles:** `P05`, `P07`, `C.2`.
 
-| Question | Evidence needed | Cheapest decisive test | Cost | Risk | Decision |
-|---|---|---|---|---|---|
-| Does cache-aware placement add to locality-aware placement? | p99 at equal throughput with and without cache awareness | Simulator A/B on three traces | One day | The gain may vanish at high cache hit rates | Run the simulator test now |
-| Does the gain hold at 64 nodes? | p99 and throughput at 64 nodes | Scale the cluster test | One week, 64 nodes | Resource contention | Wait for the simulator result |
-| Does the gain hold for write-heavy workloads? | p99 for a write trace | One trace, 10 runs | Two days | The design may not apply | Park until the read result is stable |
+**Supplied research notes (illustrative):**
 
-### Idea review
+- Wall-clock runtime of the updated solver decreased from `142 s` to `98 s` on a 32-core CPU node (median of 5 runs).
+- Memory bandwidth counters: explicitly recorded as *not measured* because hardware performance counters were disabled on the cluster.
+- Multi-node MPI scaling: explicitly recorded as *not computed* in this study.
+- Run-to-run dispersion (IQR/SD) across the 5 timing runs: *not present in the supplied summary table* (no statement on whether it was calculated).
+- Power-draw logs: *unavailable* due to restricted facility telemetry access.
+- Case B4 (unconverged debug run): *excluded* under the pre-registered convergence criterion.
 
-- **Claim:** Combining cache-aware and locality-aware placement reduces p99 by
-  another 10 percent.
-- **Mechanism:** fewer remote cache misses and fewer cross-rack transfers.
-- **Novelty:** prior work studies locality or cache placement, not both under tail
-  latency.
-- **Prior art:** three placeholders to verify before the test.
-- **Evidence:** none yet. The current result covers locality only.
-- **Falsification:** no p99 gain when the cache hit rate is already above 90
-  percent.
-- **Feasibility:** the simulator supports cache state. The cluster test needs one
-  week.
-- **Interest:** an application to disaggregated storage and the open problem of
-  tail latency.
-- **Risk:** the two mechanisms may overlap, so the combined gain may be small.
-- **Verdict:** run the simulator A/B first. Park the cluster test until the
-  simulator result is stable.
+**Faulty draft (avoid):** *"Hardware counters, MPI scaling, and timing variance were not measured or computed in this study, and power draw was zero."*
 
-### Red-team prompt
+**Bounded draft:** *"On the 32-core CPU node, median wall-clock runtime across five runs decreased from 142 s to 98 s after excluding Case B4 under the pre-registered convergence criterion. Memory-bandwidth counters were not measured because hardware performance counters were disabled, and multi-node MPI scaling was not computed in this study. Facility power-draw telemetry was unavailable, and run-to-run timing dispersion is unreported in the supplied summary (`[placeholder: confirm whether 5-run dispersion was computed]`)."*
 
-> Argue against this idea. Give the strongest prior work that already covers it.
-> State the most likely failure mode and the experiment that would falsify it.
-> Then give the smallest result that would still be interesting if the main
-> hypothesis fails.
-
-### What to check
-
-- The next step has a decisive test and a stop condition.
-- The idea review separates the claim, the mechanism, and the evidence.
-- The verdict is a decision, not a list of options.
-
-## 5. Check an English and Chinese abstract pair
-
-### English
-
-> Locality-aware placement reduced p99 latency from 48 ms to 39 ms at equal
-> throughput (10 runs, 95% CI [36, 42]).
-
-### Chinese
-
-> 局部性感知调度（locality-aware placement）在吞吐量不变的前提下，把 p99 延迟从
-> 48 ms 降到 39 ms（10 次运行，95% 置信区间 [36, 42] ms）。
-
-### Term table
-
-| English | Chinese | First use | Later use |
-|---|---|---|---|
-| locality-aware placement | 局部性感知调度 | 局部性感知调度（locality-aware placement） | 局部性感知调度 |
-| p99 latency | p99 延迟 | p99 延迟 | p99 延迟 |
-| throughput | 吞吐量 | 吞吐量 | 吞吐量 |
-
-### Prompt
-
-> Compare the English and Chinese abstracts with `evidence/claims.csv` C02. Report
-> any mismatch in number, unit, confidence interval, scope, or term. Check that the
-> Chinese abstract uses full-width punctuation and defines the English term on
-> first use. Do not change the numbers.
-
-### What to check
-
-- 48 ms, 39 ms, 10 runs, and [36, 42] appear in both.
-- Both say "at equal throughput."
-- The Chinese text does not say "显著" unless a test supports it.
-- The term is defined once and then used consistently.
-
-## 6. Draft in Typst, submit in LaTeX or Word
-
-A Typst draft `draft.typ` is approved. The venue requires LaTeX. The author provides
-`journal.cls`, `journal.bst`, and a submission checklist.
-
-### Freeze the content
-
-- the approved draft version or file hash;
-- the `claims.csv` rows for the paper;
-- the figure files and captions;
-- the equations, symbols, and labels;
-- the citations and author order.
-
-### `SUBMISSION.md` excerpt
-
-```markdown
-- Venue: [journal]
-- Submission format: LaTeX
-- Template: journal.cls, journal.bst
-- Draft source: draft.typ, commit abc1234
-- Build command: latexmk -pdf main.tex
-- Limits: 12 pages, 8 figures, 50 references
-- Anonymization: yes
-- Required statements: data, code, AI use, funding, conflicts
-```
-
-### Prompt
-
-> Prepare `draft.typ` for submission. Ask me for the journal class, bibliography
-> style, and checklist if they are not in `SUBMISSION.md`. Do not invent a
-> template. Freeze the claims, numbers, equations, captions, citations, and author
-> order. Port the approved draft into `submission/main.tex`. Do not trust a lossy
-> conversion. Build with the recorded command, render every page, and compare the
-> final PDF with the approved draft. Report differences in equations, figures,
-> tables, references, page limits, and anonymization. Update `SUBMISSION.md`. Do
-> not submit.
-
-### What to check
-
-- The final PDF has the same numbers, equations, figures, captions, and references
-  as the approved draft.
-- The page, figure, and reference limits hold.
-- The anonymization and required statements are present.
-- The Typst preview is not the submission. The venue template is.
-
-For Word, ask for the venue's `.dotx` or Word template. Use the `docx` skill for
-comments, tracked changes, and complex layouts. Do not rebuild the document from
-scratch.
-
-## The pattern to reuse
-
-1. Write the question and the non-negotiables first.
-2. Turn the work into one task card and one pre-registered check.
-3. Record the run and the claim before drafting.
-4. Synthesize the claims, not the chronology.
-5. Draft from supported claims only.
-6. Review for evidence, scope, and AI-specific failures.
-7. Close with the next decisive test, not a generic to-do list.
-8. For a bilingual paper, keep one claim ledger and one set of numbers.
+**What must not be inferred:** Unreported timing dispersion must never be described as unmeasured or uncomputed merely because the supplied summary omitted it, and unavailable telemetry must never be reported as zero.
+
+## 6. Multi-Session Project Record (`assets/research-project/`)
+
+**Origin:** Inherited hypothetical systems scenario on locality-aware scheduling for tail latency in disaggregated storage (illustrative numbers only).
+**Principles:** Inherited AI-assisted research workflow (`ai-research-workflow.md`).
+
+For a multi-session report outside the `paper` pipeline, anchor drafting in `RESEARCH.md`, `TASKS.md`, `CHECKS.md`, and `evidence/claims.csv` before writing prose:
+
+- **`RESEARCH.md` core entries:** state one falsifiable question (*"Does locality-aware task placement reduce p99 latency without reducing throughput?"*), explicit scope (`8–64 nodes`, read-heavy traces, excluding WAN and write-heavy workloads), quantitative success criteria (`C01` baseline within 10%, `C02` p99 reduced >= 15% with 95% CI excluding zero, and `C03` ablation isolating locality from batch size), and non-negotiables (no silent threshold tuning, no dropping GC-pause runs, report weak or negative ablations honestly).
+- **`TASKS.md` and `CHECKS.md`:** bind one task card (`T03`, one variable: placement policy) to one pre-registered check (`C02`, procedure, threshold, rationale, and stop condition of > 2% throughput loss).
+- **Source and result matrices before outlining:** summarize each prior study by question, method, finding, limitation, and relation to the current work; tabulate runs by claim rather than chronology:
+
+| Run | Condition | Metric | Baseline | Delta | Uncertainty | Figure | Claim | Status |
+|---|---|---|---|---|---|---|---|---|
+| `R05` | Baseline | `p99 48 ms` | — | — | `95% CI [46, 51] ms` | Fig. 2 | `C01` | `supported` |
+| `R07` | Locality-aware | `p99 39 ms` | `48 ms` | `-18.8%` | `95% CI [36, 42] ms` | Fig. 2 | `C02` | `supported` |
+| `R08` | Ablation: batch size only | `p99 46 ms` | `48 ms` | `-4.2%` | `95% CI [45, 49] ms` | Fig. 3 | `C03` | `supported` (weak, CI overlaps baseline) |
+
+Only `supported` claims enter Results and Conclusions. Keep the weak ablation (`R08`) as an explicit limitation rather than claiming locality is proven to be the sole mechanism.
+
+## 7. Next-Step Decision Table and Bilingual Abstract Parity
+
+**Origin:** Inherited workflow patterns (`ai-research-workflow.md`).
+
+- **Next-step selection:** rank candidate follow-up experiments by question, required evidence, cheapest decisive test, cost, failure risk, and concrete decision (`pursue now`, `wait`, or `park`). Pair every new idea with a falsification criterion and a red-team prompt before running compute.
+- **Bilingual abstract parity (when a deliverable includes English and another language such as Chinese):** maintain one shared claim ledger (`evidence/claims.csv`) and a small bilingual term table specifying first-use parenthetical anchoring and later single-language usage. Verify that both abstracts report identical numbers (`48 ms` -> `39 ms`), run counts (`10 runs`), uncertainty bounds (`95% CI [36, 42] ms`), scope (`at equal throughput`), and hedging strength (never introducing *"statistically significant"* in one language unless verified in both).
+
+## 8. Porting an Approved Typst Draft to Venue Submission Format
+
+**Origin:** Inherited build workflow (`building-documents.md`).
+
+When an approved Typst draft (`draft.typ`) must be submitted in LaTeX or Word:
+
+1. Record the venue class or `.dotx` template, bibliography style, page/figure/reference limits, anonymization rule, and required statements (data, code, AI use, funding, conflicts) in `SUBMISSION.md`.
+2. Freeze the approved draft revision, `evidence/claims.csv` rows, figures, captions, equations, labels, citations, and author order.
+3. Rebuild the structure cleanly in `submission/main.tex` (or the venue's `.docx` template) without relying on a lossy converter.
+4. Compile, render every page to PNG, compare the final PDF against the approved draft, and report any discrepancies or unverified visual checks before stopping (never submit on the author's behalf).
