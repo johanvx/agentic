@@ -110,6 +110,15 @@ test("session_shutdown clears status and non-UI mode stays safe", async () => {
 	assert.deepEqual(hUI.statuses.at(-1), ["prose", undefined]);
 });
 
+test("PROSE_SECTION frames defaults as context-sensitive and defers to domain skills", () => {
+	assert.match(PROSE_SECTION, /context-sensitive defaults/i);
+	assert.match(PROSE_SECTION, /overrides? these defaults when justified/i);
+	assert.match(PROSE_SECTION, /`prose-review`/);
+	assert.match(PROSE_SECTION, /`scientific-writing`/);
+	assert.match(PROSE_SECTION, /`paper`/);
+	assert.match(PROSE_SECTION, /unreported information/i);
+});
+
 test("parseCommand and restoreState handle edge cases cleanly", () => {
 	assert.deepEqual(parseCommand("", false), { status: true });
 	assert.deepEqual(parseCommand("STATUS", true), { status: true });

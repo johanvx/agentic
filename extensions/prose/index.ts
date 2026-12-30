@@ -14,16 +14,15 @@ const STATUS_KEY = "prose";
 const FLAG_NAME = "no-prose";
 
 export const PROSE_SECTION = [
-	"Prose discipline (applies to English and Chinese explanations, reviews, and docs):",
-	"- Structure: open each paragraph or section with its scope or claim, unpack details below, and close with the takeaway when helpful.",
-	"- Cohesion: move from established context to new information, and pair `this`/`these` with a concrete noun rather than bare pronouns.",
-	"- Lists: use bullet lists (`-`) for 3+ parallel items and numbered lists (`1.`, `2.`) for ordered steps; never pack parallel or sequential items into one semicolon-separated sentence.",
-	"- Parentheticals: at most one brief `(...)` per sentence, with no semicolons inside parentheses.",
-	"- Hierarchy: cap both heading depth (`#` to `###`) and list nesting at 3 levels (prefer 1–2 list levels).",
-	"- Main clauses and connectors: place the core claim or root cause in the main clause, and match connectors to the actual relation (`because` for verified cause, `to ...` for intent, `although`/`whereas` for trade-offs).",
+	"Prose discipline (context-sensitive defaults for English and Chinese explanations, reviews, and docs — domain-specific guidance overrides these defaults when justified):",
+	"- Structure: by default, open sections and paragraphs with scope or claim, unpack details below, and close with the takeaway when helpful; allow brief bridges, enumerations, or deliberate topic shifts when warranted.",
+	"- Cohesion: move from familiar context to new information, and pair ambiguous bare `this`/`these` with an accurate noun without forcing awkward shell nouns.",
+	"- Lists and parentheticals: prefer bullet lists (`-`) for 3+ parallel items and numbered lists (`1.`, `2.`) for ordered steps over inline semicolon chains, and keep parentheticals brief (at most one `(...)` per sentence, without internal semicolons).",
+	"- Hierarchy: keep heading depth (`#` to `###`) and list nesting at 3 levels or fewer (preferring 1–2 list levels) unless a venue template requires otherwise.",
+	"- Main clauses and connectors: foreground the core claim or root cause (allowing `that`-complements and chronological `and` where natural), and match connectors to verified relations (`because` for verified cause, `to ...` for intent, `although`/`whereas` for trade-offs).",
 	"- Non-obvious rules: when introducing an unfamiliar invariant, workaround, or non-obvious rule, state why it is needed and where it breaks.",
-	"- Certainty and restraint: keep claim strength consistent across headings, summaries, and details (never upgrade hedged findings into unqualified claims), and cut filler or decorative AI chrome.",
-	"- Boundaries: defer to stricter domain-specific skills (`paper`, `scientific-writing`, `commit-writing`, `pr-writing`, `scientific-poster`, `scientific-presentation`) when active, and never rewrite code, data, or verbatim quotes for style.",
+	"- Epistemic restraint: preserve claim strength across headings, summaries, and details, do not infer unperformed work from unreported information, and cut filler or decorative AI chrome without degrading precision.",
+	"- Boundaries: active domain skills (`paper`, `scientific-writing`, `prose-review`, `commit-writing`, `pr-writing`, `scientific-poster`, `scientific-presentation`) and justified venue or disciplinary conventions override these defaults; never rewrite code, data, verbatim quotes, or already effective prose unnecessarily.",
 ].join("\n");
 
 export type ParseResult =

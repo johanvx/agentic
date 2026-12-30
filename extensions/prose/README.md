@@ -27,24 +27,29 @@ On `before_agent_start`, the extension sets one named system-prompt section
 (`sections.prose`) and deletes it when disabled. Patching a single named
 section preserves the rest of the cached prompt prefix.
 
-The standing rules cover English and Chinese prose:
+The standing defaults cover English and Chinese prose as context-sensitive
+guidelines rather than rigid overrides:
 
-- Open paragraphs and sections with scope or claim, then unpack details and
-  state the takeaway when helpful.
-- Maintain Given–New flow and pair `this`/`these` with concrete nouns.
-- Use bullet or numbered lists for parallel or sequential items instead of
-  inline semicolon chains.
-- Allow at most one brief parenthetical per sentence, with no semicolons
-  inside parentheses.
-- Cap both heading depth (`#` to `###`) and list nesting at 3 levels.
-- Put the core claim or root cause in the main clause with accurate
-  connectors, and explain non-obvious rules and their failure boundaries.
-- Conserve certainty across headings, summaries, and details, and cut
-  decorative AI chrome.
+- Open sections and paragraphs with scope or claim by default, unpacking
+  details below and closing with a takeaway when helpful while allowing brief
+  bridges, enumerations, or deliberate topic shifts.
+- Maintain Given–New flow and pair ambiguous bare `this`/`these` with concrete
+  nouns without forcing awkward shell nouns.
+- Prefer bullet or numbered lists for parallel or sequential items over inline
+  semicolon chains, and keep parentheticals brief with no internal semicolons.
+- Keep heading depth (`#` to `###`) and list nesting at 3 levels or fewer
+  unless a venue template requires otherwise.
+- Foreground the core claim or root cause with warranted connectors, and
+  explain non-obvious rules and their failure boundaries.
+- Conserve certainty across headings, summaries, and details, avoid inferring
+  unperformed work from unreported information, and cut filler or decorative
+  AI chrome without degrading precision.
 
-When a stricter domain skill (`paper`, `scientific-writing`, `commit-writing`,
-`pr-writing`, `scientific-poster`, or `scientific-presentation`) is active,
-that skill takes precedence. Code, data, and verbatim quotes are left alone.
+When a domain skill (`paper`, `scientific-writing`, `prose-review`,
+`commit-writing`, `pr-writing`, `scientific-poster`, or
+`scientific-presentation`) or a justified disciplinary or venue convention is
+active, that guidance overrides these defaults. Code, data, verbatim quotes,
+and already effective prose are left untouched.
 
 ## Tests
 
