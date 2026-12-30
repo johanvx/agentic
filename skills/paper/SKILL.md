@@ -1,6 +1,6 @@
 ---
 name: paper
-description: 'Six gated stages for ANE/PNE nuclear engineering manuscripts: page-anchored literature matrix, solver-log ground truth, concise single-language advisor overview outline (or optional bilingual storyboard), reverse-order English draft, adversarial fresh-context audit (outline, draft, submission), minimal-diff three-pass revision with cross-section ripple sync, native-OMML DOCX and elsarticle builds, advisor comment and tracked-change extraction. Use for a Direct 3D MOC, OpenMC, or CPU HPC reactor physics paper, and when asked to draft, audit, revise, compile, or submit one.'
+description: 'Six gated stages for ANE/PNE nuclear engineering manuscripts: page-anchored literature matrix, solver-log ground truth, concise single-language advisor overview outline (or optional bilingual storyboard), reverse-order English draft, adversarial fresh-context audit (outline, draft, submission), minimal-diff three-pass revision with cross-section ripple sync, native-OMML DOCX and elsarticle builds, advisor comment and tracked-change extraction. Use for a complete Direct 3D MOC, OpenMC, or CPU HPC reactor physics manuscript lifecycle and repository; hand off standalone scientific drafting outside this pipeline to scientific-writing and isolated prose critique or proofreading to prose-review.'
 compatibility: "pandoc and pandoc-crossref for DOCX and LaTeX builds; poppler (pdftotext) to index PDFs; Python 3 standard library for every script; network access for the literature verifier and the first DOCX build."
 ---
 # Paper — ANE/PNE reactor physics manuscript pipeline
@@ -8,6 +8,14 @@ compatibility: "pandoc and pandoc-crossref for DOCX and LaTeX builds; poppler (p
 This skill turns a paper repository into six gated stages. Each stage reads the ground truth in `paper/context/`, writes named artifacts, and hands a hard gate to the next stage. The stages are not independent tasks: they share one source of truth, one ID vocabulary, and one set of freeze rules.
 
 Paths that start with `references/`, `scripts/`, or `templates/` are relative to this skill's directory, which the agent's skill catalog reports next to the skill name. The paper repository is the working directory, so `paper/...` paths resolve from its root.
+
+## Scope and routing boundaries
+
+This skill owns the complete ANE/PNE reactor-physics manuscript project lifecycle: evidence management in `paper/context/`, six gated stages, fresh-context stage 04 audits, tracked stage 05 revisions, and stage 06 submission builds.
+
+- **Standalone drafting outside a `paper/` lifecycle:** hand off general scientific documents, reports, emails, or standalone sections without a `paper/` repository to `scientific-writing`.
+- **Isolated prose critique or proofreading outside a `paper/` lifecycle:** hand off standalone paragraph critique, before/after semantic-fidelity audits, or general prose proofreading to `prose-review` so this six-stage pipeline does not activate unnecessarily.
+- **Active `paper/` repository audits:** once a manuscript lives under this pipeline, keep stage 04's fresh-context, read-only, `A#`-tracked audit gate authoritative rather than bypassing it with generic prose review.
 
 ## First: locate the stage, do not guess it
 
