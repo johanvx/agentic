@@ -80,7 +80,7 @@ Then stop and wait. **No section of `paper/draft.md` may be written before appro
 
 ## Phase 2 — reverse-order 4-stage draft
 
-Never generate an entire paper in a single unstructured pass from Title to Conclusions. Once `paper/outline.md` is approved, write `paper/draft.md` in **full academic English** strictly in the following 4-stage reverse order. Write each approved stage cleanly into `paper/draft.md` before starting the next one.
+Never generate an entire paper in a single unstructured pass from Title to Conclusions. Once `paper/outline.md` is approved, write `paper/draft.md` in **full academic English** strictly in the following 4-stage reverse order. Write each approved stage cleanly into `paper/draft.md` before starting the next one. When drafting English prose from Chinese outlines or storyboards, apply `scientific-writing`'s source-restructuring guidance (`L02`) while preserving `paper`'s manuscript contract, quantitative Abstract rules, and Stage 04 audit gates unchanged.
 
 ### Stage 2A — Methodology / Theory (`Sec. 2`)
 
