@@ -62,14 +62,14 @@ Never apply generic rules mechanically. Explicitly note when a valid non-default
 Compare original and proposed wording across all seven semantic-fidelity dimensions before proposing any `Before -> After` illustration or delivering a revision:
 
 1. **Subjects, entities, and acronyms:** confirm physical referents stay exact and first-mention acronym definitions are preserved.
-2. **Numerical quantities and exponents:** verify exact values, precision, signs, and powers of ten.
+2. **Numerical quantities and exponents:** verify exact values, precision, signs, and powers of ten. Flag claims of exact equality based solely on rounded values.
 3. **Measurement units and denominators:** keep units and denominators explicit and unchanged.
 4. **Conditions, assumptions, and variable definitions:** preserve original variables and experimental or simulation conditions without inventing metrics, timeframes, or scopes.
 5. **Comparison baselines, directions, and comparability:** confirm baselines stay explicit, directions are unchanged, and compared values share compatible definitions, epochs, and tolerances.
 6. **Causality, association, and modality:** never convert correlation into causation, simulation into measurement, or attainability (`can reach`) into verified compliance (`is` or `satisfies`).
 7. **Uncertainty and citation scope:** preserve hedging strength and keep every claim bounded to what the cited source actually supports.
 
-Explicitly distinguish six missing-information epistemic statuses whenever an analysis, metric, or parameter is absent from the draft:
+Use these six distinctions (`L01`) when the evidence supports them, and keep the source wording when no narrower label fits (for example, `"GPU acceleration was not evaluated"` leaves both the method and the effect unknown):
 
 - **Unreported:** absent from the supplied text without stating why (never assume the underlying work was skipped).
 - **Unavailable:** inaccessible due to restrictions, missing archives, or external constraints.
@@ -95,4 +95,4 @@ Load bundled references only when needed for the active review:
 
 - **Six-level diagnostic decisions, technical benchmarks, engineering terminology, Chinese prose review, and non-intervention criteria:** [references/review-decisions.md](references/review-decisions.md)
 - **Worked review, semantic-audit, epistemic-status, and non-intervention examples:** [references/worked-examples.md](references/worked-examples.md)
-- **Principle traceability and provenance (`P01`–`P24`, `C.1`–`C.3`, inherited diagnostics):** [references/traceability.md](references/traceability.md)
+- **Principle traceability and provenance (`P01`–`P24`, `C.1`–`C.3`, `L01`, inherited diagnostics):** [references/traceability.md](references/traceability.md)

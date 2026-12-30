@@ -16,7 +16,7 @@ Read this reference on demand to calibrate severity tiers, located review format
 - **Factual and evidential risk:**
   - *Location:* Para. 1 (`"Because trees provide shade... the cooling effect of trees was much stronger"`) and Para. 2 (`"can effectively reduce urban temperatures"`).
   - *Diagnosis:* Asserts causation via `Because` and `effectively reduce` immediately before admitting paved surface area was uncontrolled across neighbourhoods, contradicting the design's evidential limits (`P07`, `P08`). Also leaves the direction of the `0.2°C` nighttime difference unreported.
-  - *Semantic boundary:* Any revision must classify uncontrolled paved surface as a *potential confounder*, retain original unmeasured categories (`more trees` / `fewer trees`) rather than inventing canopy cover, keep `June to August 2025` without assuming hemisphere `"summer"`, and leave the unreported nighttime direction unguessed.
+  - *Semantic boundary:* Any revision must classify uncontrolled paved surface as a *potential confounder*, retain the stated categories (`more trees` / `fewer trees`) rather than inventing canopy cover, keep `June to August 2025` without assuming hemisphere `"summer"`, and leave the unreported nighttime direction unguessed.
 - **Structural and logical problem:**
   - *Location:* Para. 1 final sentence (`"In addition, urban trees can improve air quality and provide habitats..."`) followed by Para. 2 opener (`"However, the study was conducted in one city..."`).
   - *Diagnosis:* Surface transitions (`In addition`, `However`) mask a coherence failure (`P14`): the habitat sentence breaks paragraph unity (`P17`) and severs Para. 2's `However` from the temperature results it qualifies.
@@ -26,22 +26,24 @@ Read this reference on demand to calibrate severity tiers, located review format
 
 ## 2. Before/After Seven-Dimensional Semantic-Fidelity Audit
 
-**Origin:** Adapted satellite-laser-ranging revision comparison (`C.2`, `C.3`).
+**Origin:** Adapted satellite-laser-ranging revision comparison from a published study (TianQin, Section 1.1) and its partial revision (`C.2`, `C.3`).
 **Principles:** `P06`, `P07`, `P12`, `C.2`.
 
-Comparing original sentences against proposed clarity edits demonstrates why reviewers audit all seven semantic-fidelity dimensions before accepting stylistic tightening:
+The table summarizes the five paragraphs of Section 1.1 and their partial revision. Bracketed numbers belong to the source text; comparing wording alone cannot establish whether the underlying references warrant the original claims.
 
-| Original wording (excerpt) | Proposed edit | Seven-dimensional semantic-fidelity audit finding |
+| Source meaning | Proposed change | Review decision |
 |---|---|---|
-| `"satellites in high Earth orbits of 1 × 10⁵ km"` | `"satellites in geocentric orbits with radii of approximately 1 × 10⁵ km"` | **Factual risk (author confirmation needed):** `geocentric` matches `Earth orbits`, but adding `with radii of approximately` introduces an unverified orbital parameter (radius vs. altitude). |
-| `"the International Laser Ranging Service (ILRS) provides the highest precision [4] tracking to calibrate orbits"` | `"ILRS provides highly precise tracking to assess orbits"` | **Factual risk & wording issue:** Drops first-mention expansion of `ILRS`, weakens the cited superlative (`highest precision [4]` -> `highly precise`), and narrows technical action (`calibrate` -> `assess`). |
-| `"simulated 3D position accuracy can reach 1.69 m and velocity accuracy ~0.12 mm s⁻¹"` (targets cited earlier: `5 m`, `2 mm s⁻¹`) | `"position accuracy was 1.69 m and velocity accuracy was ~0.12 mm s⁻¹. These values satisfy the stated orbit-determination requirements."` | **Factual risk (modality & comparability):** Drops `simulated`, shifts attainability (`can reach`) to realized certainty (`was`), and asserts `satisfy` without verifying shared error definitions, evaluation epochs, and tolerance directions. Bounded alternative: compare magnitudes numerically and condition formal compliance on matching definitions. |
-| `"To ensure a sufficient budget of laser ranging capability, lunar retro-reflectors are tested"` | `"More distant targets are tested"` | **Factual risk (dropped rationale & implicit baseline):** Removes the capability-margin rationale and leaves the comparison baseline of `more distant` implicit. |
+| Para. 1 reports high Earth orbits of `1 × 10⁵ km`. | Recast the distance as approximate geocentric orbital radii. | Ask whether `1 × 10⁵ km` denotes orbital radius or altitude before naming the parameter. |
+| Para. 2 cites initial position and initial velocity accuracy targets of `5 m` and `2 mm s⁻¹` `[3]`. | State the mission requirements in active voice. | Keep the clearer subject and the initial-state qualifier; note that the excerpt gives no explicit acceptance inequality, error statistic, or evaluation epoch. |
+| Para. 3 identifies satellite laser ranging (SLR) as the space-geodetic technique with the highest range-measurement precision `[4]`, used to calibrate orbit-determination accuracy or compensate for errors `[5]`. | Soften to `"highly precise"` and change `calibrate` to `assess`. | Flag weakened superlative strength and narrowed technical action; verify `[4]` and `[5]` before accepting either edit. |
+| Para. 3 reports about `15%` long-arc coverage for observations supplied by the International Laser Ranging Service (ILRS) `[14]`. | Keep the percentage but drop the first-mention expansion of `ILRS`. | Restore the expansion and keep historical ILRS coverage distinct from the `15%` observation rate assumed in Para. 4. |
+| Para. 4 simulates ranging from 7 worldwide stations (`30°` minimum elevation, `15%` assumed observation rate, `~1 cm` statistical error) and reports that 3D positioning accuracy can reach `1.69 m` while velocity accuracy is about `0.12 mm s⁻¹`. | Add a purpose clause, retain simulation context, change `can reach` to `was`, and assert compliance with the targets. | Keep the purpose clause and simulation framing; restore attainability (`can reach`). Although the values are numerically below `5 m` and `2 mm s⁻¹`, compliance requires matching error definitions, evaluation epochs, and acceptance criteria. |
+| Para. 5 motivates lunar retro-reflector tests by the need for a sufficient budget of laser ranging capability. | Describe lunar retro-reflectors as `"more distant targets"`. | Retain the capability-margin rationale and make the distance baseline explicit if the source supports it. |
 
 ## 3. Missing-Information Epistemic Status Audit
 
-**Origin:** Constructed regression scenario (`C.2`).
-**Principles:** `P05`, `P07`, `C.2`.
+**Origin:** Local integration example (`L01`).
+**Principles:** `P05`, `P07`, `C.2`, `L01`.
 
 **Supplied context:** An experiment table gives 5-run median wall-clock times (`412 s` baseline vs. `287 s` optimized) and notes explicitly that *GPU acceleration was not evaluated* and *Run 3 was excluded because of a node reboot*. The table does not list run-to-run variance or memory-bandwidth counters, without explaining why.
 
@@ -52,14 +54,14 @@ Comparing original sentences against proposed clarity edits demonstrates why rev
 
 - **Factual and evidential risk (highest impact):**
   - *Misclassified missing information:* The supplied table simply omits timing variance and memory-bandwidth counters (`unreported`); claiming they were `"not measured"` (`unmeasured`) falsely infers unperformed work from unsupplied results.
-  - *Conflating uncomputed with zero effect:* GPU acceleration was explicitly `uncomputed` (not evaluated), not measured as `"no speedup"`.
-  - *Omitted exclusion disclosure:* Run 3 was `excluded` for a hardware fault and should be stated transparently rather than silently dropped.
+  - *Unsupported GPU result:* Retain `"GPU acceleration was not evaluated."` The note establishes neither zero speedup nor whether GPU work would have been empirical measurement or simulation.
+  - *Omitted exclusion disclosure:* Run 3 was `excluded` because of a node reboot and should be stated transparently rather than silently dropped.
   - *Unwarranted causal claim:* `"relies solely on CPU cache locality"` overstates what timing medians alone establish without counter data (`P07`, `P08`).
-- **Author questions:** Confirm whether timing dispersion and memory-bandwidth counters were recorded elsewhere or remain unmeasured/uncomputed before revising.
+- **Author questions:** Confirm which runs contributed to each median and whether dispersion estimates or counter readings exist elsewhere.
 
 ## 4. Justified Non-Intervention Exemplar
 
-**Origin:** Constructed Methods passage (`C.3`).
+**Origin:** Locally constructed Methods passage illustrating justified non-intervention.
 **Principles:** `P04`, `P08`, `P13`, `P15`, `C.1`.
 
 > *Supplied passage (Methods excerpt):* To verify numerical convergence without altering physical cross sections, we refined the spatial mesh from 64 to 256 cells along each axis while holding the angular quadrature fixed at `S8`. We did not disable transport-correction terms during these runs because doing so would change the underlying scattering operator. Across all three meshes, the solver ran in double precision with a convergence tolerance of `10⁻⁸` on the scalar flux.
@@ -78,6 +80,7 @@ Comparing original sentences against proposed clarity edits demonstrates why rev
 
 Key defects caught in software and computational-engineering reports (in English or Simplified Chinese):
 
+- **Precision of numerical comparisons (Factual risk):** If two reported values of `k_eff` both read `1.18468`, accept agreement to five decimal places and ask for the unrounded values before accepting a claim of exact equality.
 - **Non-like-for-like memory reduction (Factual risk):** Dividing a redesigned solver's post-deallocation resident memory (`4.2 GB`) by a baseline's mid-sweep peak RSS (`8.9 GB`) to claim a `53% peak memory reduction` compares incompatible lifecycle points; require peak-to-peak measurements under identical configurations.
 - **Prototype-versus-baseline misattribution (Factual risk):** Attributing a bug introduced in an intermediate prototype branch to upstream `main` distorts root-cause history; verify baseline commit hashes and raw logs directly.
 - **Domain-term collisions and notation (Wording or Factual issue):** Replace `O(0)` for zero extra allocation with `0` or `0 bytes`; distinguish software regression tests from physics or numerical validation; do not label golden-output regression tests as `snapshot tests`; in Chinese engineering notes, flag borrowed numerical-convergence terms used loosely for code cleanup and replace corporate/LLM buzzwords with plain domain verbs while preserving the Chinese source text and untranslated technical identifiers.

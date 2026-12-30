@@ -4,12 +4,13 @@ Read this reference when verifying the evidentiary basis behind a review decisio
 
 ## Scope and Provenance Categories
 
-This skill separates four provenance layers so normative principles, illustrative observations, author extensions, and inherited engineering-review diagnostics remain clearly distinguished:
+This skill separates five provenance layers so normative principles, illustrative observations, paper extensions, local integration additions, and inherited engineering-review diagnostics remain clearly distinguished:
 
 1. **Course guidance (`P01`–`P24`):** explicit instructional guidance from an academic STEM writing curriculum adapted here into diagnostic review rules.
 2. **Cross-source synthesis (`C.1`):** reconciliations across Methods voice, IMRaD section boundaries, and journal exceptions that guard against mechanical over-flagging.
-3. **Author extensions (`C.2`–`C.3`, plus epistemic-status taxonomy):** the seven-dimensional semantic-fidelity audit protocol, six missing-information epistemic statuses, published-fallibility awareness, and self-contained review demonstrations.
-4. **Inherited repository conventions:** established English and Simplified Chinese technical-prose, benchmark-provenance, and engineering-terminology review practices.
+3. **Author extensions (`C.2`–`C.3`):** the seven-dimensional semantic-fidelity audit protocol, published-fallibility awareness, analytical corollaries, and demonstrative review examples from the source synthesis.
+4. **Local integration guidance (`L01`):** operational distinctions added during repository integration to separate what is known about missing, incomplete, or unverified research records.
+5. **Inherited repository conventions:** established English and Simplified Chinese technical-prose, benchmark-provenance, and engineering-terminology review practices.
 
 ## Source-Role Interpretation
 
@@ -55,8 +56,14 @@ Every diagnostic rule respects the evidentiary weight of its source role:
 | ID | Summary | Provenance category | Scope and limits | Local implementation |
 |---|---|---|---|---|
 | `C.1` | Six-level review framework; reconciliations of Methods voice and Results, Discussion, and Conclusion boundaries | Cross-source synthesis | Guides review restraint so journal-valid exceptions are not flagged erroneously | `SKILL.md` Step 3; `review-decisions.md` R1.3, R6.1 |
-| `C.2` | Seven-dimensional semantic-fidelity audit protocol; six missing-information epistemic statuses (`unreported`, `unavailable`, `unmeasured`, `uncomputed`, `unverified`, `excluded`); published-fallibility awareness; unit/denominator pairing and avoiding under-statement of verified facts | Author extension (operational audit protocol) | Requires author confirmation against primary data, logs, and full references when excerpts omit definitions | `SKILL.md` Step 4; `review-decisions.md` R1.4, R6.1; `worked-examples.md` Examples 2–3 |
-| `C.3` | Self-contained demonstrative audit examples: environmental-monitoring coherence breakdown, satellite-laser-ranging before/after semantic audit, and justified non-intervention Methods excerpt | Author extension (demonstrative examples) | Conceptual illustrations only; never an answer key or empirical reader study | `worked-examples.md` Examples 1–4 |
+| `C.2` | Seven-dimensional semantic-fidelity audit protocol; published-fallibility awareness; unit/denominator pairing and avoiding under-statement of verified facts | Author extension (operational audit protocol) | Requires author confirmation against primary data, logs, and full references when excerpts omit definitions | `SKILL.md` Step 4; `review-decisions.md` R1.4, R6.1; `worked-examples.md` Example 2 |
+| `C.3` | Self-contained demonstrative audit examples: environmental-monitoring exercise and satellite-laser-ranging magnitude comparison | Author extension (demonstrative examples) | Conceptual illustrations only; never an answer key or empirical reader study | `worked-examples.md` Examples 1–2 |
+
+## Local Integration Guidance (`L01`)
+
+**`L01`** was added during repository integration to apply `P07` and `C.2` consistently to incomplete research records. Its six labels (`unreported`, `unavailable`, `unmeasured`, `uncomputed`, `unverified`, and `excluded`) are not prescribed by the original course handouts or synthesis appendix. Retain the wording of the source record whenever a narrower label would imply more than the evidence supports.
+
+Implemented in `SKILL.md` Step 4, `review-decisions.md` R1.4, and the locally constructed scenarios in `worked-examples.md` Examples 3–4 (Example 4 illustrates justified non-intervention under `P04`, `P08`, `P13`, `P15`, and `C.1`).
 
 ## Inherited Operational Conventions (Outside `P01`–`P24` and `C.1`–`C.3`)
 
