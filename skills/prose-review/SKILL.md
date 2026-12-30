@@ -1,145 +1,98 @@
 ---
 name: prose-review
-description: Diagnose and revise English or Simplified Chinese prose for clarity, structure, cohesion, and certainty conservation using prioritized findings and Before -> After diffs. Use for READMEs, technical docs, design notes, proposals, emails, essays, or general drafts when the user asks to review, critique, tighten, polish, or rewrite text. Do NOT use for reactor physics manuscripts (paper), formal scientific papers or reports (scientific-writing), slides (scientific-presentation), posters (scientific-poster), Git commits (commit-writing), or PR descriptions (pr-writing).
+description: Diagnose, critique, proofread, and—when explicitly requested—revise existing prose across scientific manuscripts, STEM drafts, READMEs, design notes, proposals, memos, reports, emails, and English or Simplified Chinese technical writing. Default to located, evidence-based findings ordered by impact without unsolicited rewriting; apply seven-dimensional semantic-fidelity checks, missing-information epistemic distinctions, engineering terminology and benchmark provenance checks, and justified non-intervention for effective prose. Hand off drafting from notes or LaTeX/Word/Typst builds to scientific-writing, complete reactor-physics manuscript lifecycles and gated stage 04 audits to paper, and talks, posters, commits, or PR descriptions to their dedicated skills.
 ---
 
 # Prose Review
 
-This skill diagnoses and revises English and Simplified Chinese prose so
-readers can follow the logic on the first pass without losing technical
-accuracy or author voice.
+This skill diagnoses, proofreads, and—when requested—revises existing scientific manuscripts and English or Simplified Chinese technical prose so readers can follow claims, evidence, and logical links on the first pass without losing factual accuracy, source language, or author voice. By default, it reports located findings in order of impact and leaves effective prose untouched.
 
-## When to Use
+## Language Policy and Scope Boundaries
 
-Use this skill for general technical and professional writing that falls
-outside specialized formats:
+Separate documentation language from operational language so both international English manuscripts and Chinese technical prose receive accurate reviews:
 
-- READMEs, design notes, architecture docs, and runbooks
-- Proposals, memos, blog posts, and explanatory essays
-- Emails, messages, and general English or Chinese drafts
+- **Skill documentation:** all instructions, references, and worked examples in this skill are written in English.
+- **Draft language preservation:** keep the draft in its original language (English, Simplified Chinese, or another requested language) during review and revision unless the user asks for translation. Never translate Chinese technical prose into English gratuitously.
+- **Explanation language:** deliver review findings and explanations in the user's language (defaulting to English when unspecified). When citing source material from another language inside a review or revised text, label translated excerpts explicitly as `[translated]` and retain an English source label or identifier.
 
-Hand off specialized formats to their dedicated skills so format-specific
-invariants stay intact:
+Route adjacent tasks to dedicated skills so workflows stay non-overlapping and full manuscript pipelines do not activate unnecessarily:
 
-- Journal manuscripts in reactor physics -> `paper`
-- Formal scientific papers, lab reports, and Typst/LaTeX academic docs -> `scientific-writing`
-- Presentations and speaker scripts -> `scientific-presentation`
-- Scientific posters -> `scientific-poster`
-- Git commit messages -> `commit-writing`
-- Pull or merge request descriptions -> `pr-writing`
+- **Drafting from notes or data, synthesizing outlines from scratch, multi-session research records, or LaTeX/Word/Typst builds:** hand off to `scientific-writing`.
+- **Complete ANE/PNE reactor-physics manuscript lifecycles, evidence management, and stage 04 fresh-context gated audits:** hand off to `paper`. Inside an active `paper` repository, never bypass stage 04's fresh-context, read-only, and `A#` tracking contracts.
+- **Presentations, scientific posters, Git commits, or pull-request descriptions:** hand off to `scientific-presentation`, `scientific-poster`, `commit-writing`, or `pr-writing`.
+- **Complex Word tracked changes or comment-heavy `.docx` manipulation:** hand off to `docx`.
 
-## Workflow
+## Operating Modes
 
-### 1. Settle mode and boundaries
+Match the output mode to the user's explicit request before modifying any text:
 
-Match the output mode to the request before touching any text:
+- **Review mode (default):** report located, evidence-based findings across four impact tiers, supplying brief `Before -> After` illustrations only for high-impact fixes. Do not provide an unsolicited full rewrite or modify files on disk.
+- **Revision mode (when explicitly requested):** deliver one complete revised text in the draft's language and register, a compact summary of substantive edits, and a before/after seven-dimensional semantic-fidelity verification. Flag missing evidence for the author instead of inventing details.
+- **File-edit or in-format review mode (when explicitly requested):** apply minimal targeted edits or return in-format review comments (Word comments anchored to target runs in `.docx`, `// REVIEW:` in Typst, `% REVIEW:` in LaTeX, or `<!-- REVIEW: -->` in Markdown) while leaving sound passages unchanged.
 
-- **Review mode (default for critique or audit requests):** return prioritized
-  findings and concise `Before -> After` rewrites without editing files on
-  disk.
-- **Revision mode (default for polish or rewrite requests):** deliver one
-  clean, ready-to-use revision in the same language and register, followed by
-  a short summary of substantive edits.
-- **File-edit mode:** edit local files only when the user explicitly asks to
-  update them, keeping diffs minimal so unchanged passages stay intact.
+## Core Review Workflow
 
-Identify what must stay untouched before rewriting: numbers, units, version
-strings, code blocks, CLI flags, file paths, identifiers, and verbatim quotes.
+Follow these five steps on every supplied manuscript, section, document, or paragraph. Read [references/review-decisions.md](references/review-decisions.md) when judging six-level structural trade-offs, technical benchmarks, engineering terminology, Chinese technical prose, or non-intervention cases.
 
-### 2. Diagnose in priority order
+### 1. Identify scope, preserved invariants, and what works well
 
-Check the draft from highest reader cost down to surface mechanics. Fixing
-structure first prevents wasting effort polishing sentences that should be
-cut or moved.
+Read the full supplied passage before diagnosing defects to identify its section role, readership, language, and core claims. Mark invariants that must stay untouched unless demonstrably erroneous: verified numbers, units, equations, code blocks, CLI flags, file paths, API identifiers, citation scope, and verbatim quotes. Note strengths and effective passages explicitly so working prose is not altered unnecessarily.
 
-1. **Macro structure (General -> Specific -> Takeaway):** Verify that the
-   whole document, each section, and each subsection open with their scope or
-   claim, unpack details below, and close with the consequence or takeaway.
-   Inside individual paragraphs, open with the scope or claim before details
-   (General -> Specific), and add a closing takeaway only when it adds real
-   synthesis rather than restating the opener. Keep heading depth (`#` to
-   `###`) and list nesting each at 3 levels or fewer, preferring 1 to 2 list
-   levels.
-2. **Cohesion and flow (Given -> New):** Check that each sentence anchors to
-   established context before introducing new information. Replace bare
-   `this`, `these`, or vague `the same` across sentence boundaries with
-   concrete nouns (for example, `this retry loop` instead of `this`).
-3. **Lists, prose separation, and parentheticals:** Convert 3 or more parallel
-   items into a bullet list (`-`) and ordered steps into a numbered list
-   (`1.`, `2.`) rather than packing them into semicolon-separated sentences.
-   Keep item lists crisp (one concrete item per line) and place root-cause
-   explanations in plain paragraphs below instead of bold-prefixed
-   parenthetical bullet walls. Keep at most one brief `(...)` per sentence,
-   with no semicolons inside parentheses.
-4. **Main-clause focus and connectors:** Place the core claim or root cause
-   in the main clause instead of burying it in a trailing subordinate clause.
-   Match connectors to the actual relation: `because` for a verified cause,
-   `to ...` for design intent, and `although` or `whereas` for trade-offs.
-5. **Rationale for non-obvious rules:** Whenever the draft states an
-   unfamiliar rule, workaround, or constraint, check that it explains *why*
-   the rule is needed and where it breaks. Bare assertions invite future
-   readers to remove or misapply the safeguard.
-6. **Certainty conservation and comparative provenance:** Confirm that
-   headings, summaries, and conclusions match the hedging level and scope of
-   their supporting evidence. Never upgrade tentative findings into
-   unqualified claims, because downstream readers often act on headlines and
-   summaries without re-reading the caveats.
-   - Keep quantitative comparisons strictly like-for-like: never divide one
-     method's measured peak memory delta (such as peak ΔRSS) by another's
-     estimated post-release resident memory to claim a peak-memory reduction,
-     and state the scale precondition whenever a summary range omits small
-     cases.
-   - Separate historical baselines from intermediate prototypes: when
-     attributing refactor gains or limitations, distinguish the upstream main
-     baseline from intermediate prototype states so defects are not assigned
-     to the wrong codebase. Verify cited commit hashes, benchmark reference
-     baselines, and source line anchors directly against the exact reviewed
-     commit and raw logs rather than intermediate drafts.
-7. **Domain terminology, notation, and restraint:** Keep technical vocabulary
-   unambiguous and strip decorative prose while preserving every substantive
-   detail.
-   - Prevent domain-term collisions: flag established scientific or numerical
-     terms borrowed for unrelated software changes (for example, using Chinese
-     `收敛` for shrinking line counts or narrowing dependency scope, which
-     collides with numerical convergence), distinguish software tests from
-     scientific validation, and avoid `snapshot test` misnomers for
-     golden-output regression tests.
-   - Use standard mathematical notation: replace informal forms such as `O(0)`
-     for zero extra memory with `0` or `0 bytes` so zero overhead is not
-     confused with asymptotic notation.
-   - Remove filler and buzzwords in both English and Chinese: cut
-     throat-clearing and decorative AI chrome. In Chinese drafts, replace
-     corporate or LLM buzzwords (`收口`, `兜底`, `闭环`, `链路`, `门控`,
-     `治理`, `验证矩阵`, `抓手`, `赋能`, `痛点`, `零XX` slogans, and vague
-     `端到端`), flag mixed Chinese and English headings in the same document,
-     and split bold-prefixed bullets that stack multiple parenthetical
-     qualifiers.
+### 2. Classify located findings in impact order
 
-### 3. Deliver actionable output
+Anchor every finding to exact quoted wording or sentence/paragraph locations, explain reader impact and the underlying rule, and assign one of four explicit tiers:
 
-Structure the response so the author can accept or reject changes quickly:
+1. **Factual and evidential risk:** semantic drift, unsupported causal claims, non-like-for-like quantitative comparisons or mismatched baselines, simulation-versus-measurement confusion, certainty escalation across sections, distorted citation attribution, misclassified missing information, or missing variables and units.
+2. **Structural and logical problem:** macro-coherence breakdowns concealed by surface transitions (cohesion without coherence), delayed or scope-mismatched topic sentences and controlling ideas, broken given-before-new information flow, buried main-clause claims, unstated logical leaps, IMRaD section-boundary errors, summary-only multi-source paragraphs, or tangled inline semicolon lists and nested headings.
+3. **Wording and mechanics issue:** vague or colloquial phrasing that blurs technical meaning, domain-term collisions (such as confusing software tests with scientific validation), dangling modifiers, fragments or comma splices, ambiguous bare demonstratives (`this`, `these`), forced connectors, contractions in formal manuscripts, non-standard notation (such as `O(0)` for zero extra memory), or promotional/corporate buzzwords in English or Chinese prose.
+4. **Optional preference:** stylistic polish where the original wording is grammatical, clear, and scientifically faithful. Label every item in this tier explicitly as optional and never present personal style preferences as mandatory fixes.
 
-- **In review mode:** open with a one-sentence overall assessment and note
-  what already works well. Group findings from structural and factual issues
-  down to sentence craft, and attach short `Before -> After` rewrites for the
-  highest-impact fixes.
-- **In revision mode:** present one complete revised draft rather than
-  multiple competing variants. Add a compact bullet list (at most 5 items)
-  summarizing key structural edits and flagging any missing evidence or
-  ambiguous claims that only the author can supply.
+### 3. Defend unconventional choices that work
 
-## Gotchas
+Never apply generic rules mechanically. Explicitly note when a valid non-default choice should remain untouched:
 
-- **Never invent missing facts or rationales.** If a non-obvious rule lacks a
-  reason or a claim lacks a number, flag the gap for the author instead of
-  guessing.
-- **Avoid robotic short-sentence stacks.** Tightening prose means cutting
-  dead weight and clarifying syntax, not chopping every sentence to the same
-  length. Preserve natural rhythm and the author's register.
-- **Respect Chinese and English mechanics separately.** In Chinese prose,
-  avoid long English-style stacked modifiers before nouns and keep punctuation
-  full-width in running text. Preserve exact English technical terms, code
-  identifiers, API symbols, and literal log tokens without machine-translating
-  them, and keep compound operators such as `->` unbroken on one line.
-- **Leave non-prose artifacts alone.** Never rewrite code blocks, commands,
-  file paths, data tables' verified values, or verbatim quotes for style.
+- A non-initial topic sentence preceded by a brief bridge, or existential `there` placing the controlling idea before the topic in an enumeration.
+- A deliberate topic shift at a structural boundary, or an opening already anchored in shared specialist knowledge rather than a forced shell noun.
+- A `that`-complement clause carrying a key finding (`Our results show that...`), or sequential `and` coordination reporting chronological steps in Methods.
+- Active first-person clauses in Methods when researcher agency, ethics decisions, or study goals are focal, or journal-specific section layouts such as Methods after Discussion.
+- Plain, accurate wording in an already effective passage: if no meaningful defects exist, state so directly and recommend leaving the text unchanged.
+
+### 4. Audit scientific meaning across seven dimensions and epistemic boundaries
+
+Compare original and proposed wording across all seven semantic-fidelity dimensions before proposing any `Before -> After` illustration or delivering a revision:
+
+1. **Subjects, entities, and acronyms:** confirm physical referents stay exact and first-mention acronym definitions are preserved.
+2. **Numerical quantities and exponents:** verify exact values, precision, signs, and powers of ten.
+3. **Measurement units and denominators:** keep units and denominators explicit and unchanged.
+4. **Conditions, assumptions, and variable definitions:** preserve original variables and experimental or simulation conditions without inventing metrics, timeframes, or scopes.
+5. **Comparison baselines, directions, and comparability:** confirm baselines stay explicit, directions are unchanged, and compared values share compatible definitions, epochs, and tolerances.
+6. **Causality, association, and modality:** never convert correlation into causation, simulation into measurement, or attainability (`can reach`) into verified compliance (`is` or `satisfies`).
+7. **Uncertainty and citation scope:** preserve hedging strength and keep every claim bounded to what the cited source actually supports.
+
+Explicitly distinguish six missing-information epistemic statuses whenever an analysis, metric, or parameter is absent from the draft:
+
+- **Unreported:** absent from the supplied text without stating why (never assume the underlying work was skipped).
+- **Unavailable:** inaccessible due to restrictions, missing archives, or external constraints.
+- **Unmeasured:** explicitly confirmed not measured empirically.
+- **Uncomputed:** explicitly confirmed not calculated or simulated.
+- **Unverified:** reported or proposed but not yet checked against primary data, derivations, or sources.
+- **Excluded:** intentionally omitted under a stated scope or filtering criterion.
+
+**Never infer that an analysis was not performed merely because its results were not supplied.** If fixing a defect requires information absent from the draft, retain the author's bounded claim and ask the exact clarification question needed.
+
+### 5. Deliver a clear, actionable review
+
+Organize review-mode responses so the author can accept or reject each recommendation quickly:
+
+1. **Overall assessment:** open with a concise summary (one to three sentences) naming the highest-impact issues and noting what already works well.
+2. **Prioritized findings:** group located findings from **Factual and evidential risk** down to **Optional preference**. Cite exact wording or locations, diagnose the mechanism, explain the fix, and provide short `Before -> After` illustrations only where they clarify a high-impact repair without inventing facts.
+3. **Retained choices and author questions:** list effective unconventional choices intentionally left unchanged and any missing evidence or epistemic status clarifications only the author can supply.
+4. **Semantic-fidelity verification:** whenever proposing rewrites or delivering a requested revision, verify explicitly across all seven dimensions that scientific meaning and missing-information boundaries remain intact.
+
+## References to Load on Demand
+
+Load bundled references only when needed for the active review:
+
+- **Six-level diagnostic decisions, technical benchmarks, engineering terminology, Chinese prose review, and non-intervention criteria:** [references/review-decisions.md](references/review-decisions.md)
+- **Worked review, semantic-audit, epistemic-status, and non-intervention examples:** [references/worked-examples.md](references/worked-examples.md)
+- **Principle traceability and provenance (`P01`–`P24`, `C.1`–`C.3`, inherited diagnostics):** [references/traceability.md](references/traceability.md)
