@@ -1,7 +1,7 @@
 ---
 name: scientific-poster
-description: Plan, write, build and review minimalist Swiss-grid scientific and engineering posters combining Edward R. Tufte's high data-ink, zero-chrome design with clear research hierarchy (compatible with both traditional structured posters and conclusion-headed posters) in Typst (sci-propos-poster 0.2.0) or PowerPoint (pure-Python .potx templates) for A0, A1, 48 x 36 in and 16:9 e-posters. Use for conference and student research posters, e-posters, poster critiques, and turning a talk or paper into a poster.
-compatibility: Typst 0.15 with sci-propos-poster 0.2.0 for Typst posters; PowerPoint or LibreOffice for the .potx poster templates; poppler (pdftoppm, pdfinfo) to render and check; uv with python-pptx for PowerPoint building and inspection.
+description: Plan, write, build and review minimalist Swiss-grid scientific and engineering posters combining Edward R. Tufte's high data-ink, zero-chrome design with clear research hierarchy (compatible with both traditional structured posters and conclusion-headed posters) in Typst (sci-propos-poster 0.3.0) or PowerPoint (pure-Python .potx templates) for A0, A1, 48 x 36 in and 16:9 e-posters. Use for conference and student research posters, e-posters, poster critiques, and turning a talk or paper into a poster.
+compatibility: Typst 0.15 with sci-propos-poster 0.3.0 for Typst posters; PowerPoint or LibreOffice for the .potx poster templates; poppler (pdftoppm, pdfinfo) to render and check; uv with python-pptx for PowerPoint building and inspection.
 ---
 
 # Scientific posters
@@ -15,8 +15,10 @@ grid**, pragmatically combining **Edward R. Tufte's** data-ink discipline
 **Michael Alley's** and **Zen Faulkes's** clarity principles:
 
 - **Clear visual hierarchy without decorative clutter:** generous white space,
-  strict column alignment, pure-black typography on white paper by default
-  (with an optional single institutional `accent` color).
+  strict column alignment (with optional thin vertical `column-rules`), and
+  pure-black typography on white paper by default (with optional restrained
+  two-color semantic `accent` + `warn` while titles and headings stay pure
+  ink `#141414`).
 - **Compatible with both poster styles:** works cleanly for **traditional
   numbered academic posters** (`1. Motivation`, `2. Formulation`, `3. Spatial
   Accuracy`) and **conclusion-headed posters** where each heading states a
@@ -30,7 +32,7 @@ grid**, pragmatically combining **Edward R. Tufte's** data-ink discipline
 
 | Format | What to use |
 |---|---|
-| Typst | `sci-propos-poster:0.2.0` (with `sci-propos-core:0.2.0`), [references/formats.md](references/formats.md) |
+| Typst | `sci-propos-poster:0.3.0` (with `sci-propos-core:0.3.0`), [references/formats.md](references/formats.md) |
 | PowerPoint | `poster-a0-*.potx`, `poster-48x36-*.potx`, `poster-16x9-*.potx`, [references/formats.md](references/formats.md) |
 
 ## 1. Find the tools first
@@ -39,12 +41,12 @@ The package and templates live in the **`sci-propos`** repository; the Typst
 package isn't on Typst Universe yet.
 
 1. **Typst.** Compile a two-line test file:
-   `#import "@preview/sci-propos-poster:0.2.0": *` then `#show: poster`. If
+   `#import "@preview/sci-propos-poster:0.3.0": *` then `#show: poster`. If
    the package is missing, look for a `sci-propos` checkout in the user's
    folders and run `./scripts/install-local.sh` from its root. On macOS and
    Linux this symlinks `core/`, `presentation/`, `writing/`, and `poster/` into
-   Typst's local `preview/sci-propos-<name>/0.2.0/` folder; on Windows, copy or
-   symlink them to `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.2.0\`.
+   Typst's local `preview/sci-propos-<name>/0.3.0/` folder; on Windows, copy or
+   symlink them to `%APPDATA%\typst\packages\preview\sci-propos-<name>\0.3.0\`.
    Ask before modifying system folders.
 2. **PowerPoint.** Templates live in `powerpoint/posters/`, built in pure
    Python with `uv run --with python-pptx python powerpoint/source/make_poster.py ...`.
@@ -69,8 +71,9 @@ Ask only for what the request and files don't already say.
 - **Main finding:** the single quantitative takeaway a visitor should remember.
 - **Source material:** paper, talk, or shared figure script (`figures.typ`).
 - **Language, palette, and style:** `en` or `zh-Hans` (built-in `sci-propos`
-  locales); pure-black minimalist default or one institutional accent color
-  (e.g., `#00561F`); sans (default) or serif.
+  locales); pure-black minimalist default or restrained two-color semantic
+  accents (`accent` + optional `warn`, e.g., `#1E5631` / `#8C1D18`); sans
+  (default) or serif.
 - **Placeholders:** authors, affiliations, optional logos, QR target, funding.
   Never invent details; mark missing items `[like this]`.
 
@@ -181,12 +184,17 @@ Leave out:
 
 - **Pure-black minimalist default:** `#141414` ink on `#ffffff` paper with
   low-chroma neutral grays (`#47484c` secondary, `#5e616d` muted, `#c4cbcf`
-  thin rules, `#f5f6f7` surface). Optional single institutional `accent`
-  applies only to section headings, links, QR caption, summary left rule, and
-  explicit `#hl[...]`. Bold and italic stay in crisp ink (semibold in Chinese).
+  thin rules, `#f5f6f7` surface). All titles and section headings stay pure
+  ink (`#141414`), matching `sci-propos-presentation` and `sci-propos-writing`.
+  Optional restrained semantic accents (`accent` + `warn`) apply strictly to
+  the summary left rule, QR caption, links, `tinted` table headers, and
+  explicit `hl(role:)`, `subhead(role:)`, or `callout(role:)` anchors. Bold
+  and italic stay in crisp ink (semibold in Chinese).
 - **Anti-AI-chrome discipline:** no colored border boxes around every section,
   no heavy tinted banners, no dashed frames, no pill tags, no gradients or drop
-  shadows, and no detached gray sample-data stickers.
+  shadows, and no detached gray sample-data stickers. Use optional
+  `column-rules: true` (`0.8 pt` scaled `#c4cbcf` hairlines) and `hrule()`
+  when thin structural separation helps scan dense multi-column grids.
 - **Fonts:** sans-serif by default (`Inter` / `Noto Sans` + `Noto Sans SC` in
   Typst; `Arial` + `DengXian` in PowerPoint); serif on request (`Libertinus
   Serif` + `Noto Serif SC`; `Georgia` + `SimSun`).
@@ -198,7 +206,7 @@ Leave out:
   | Title, bold (`ink`) | 78 pt (readable from ~5 m) |
   | Authors, semibold (`ink`) | 34 pt |
   | Affiliation (`secondary`) | 27 pt |
-  | Section heading `=`, bold (`ink` or `accent`) | 40 pt |
+  | Section heading `=`, bold (`ink`) | 40 pt |
   | Subheading `==`, bold (`ink`) | 32 pt |
   | Body | 28 pt (readable from ~1.5 m) |
   | Captions, figure labels (`secondary`) | 23 pt |
@@ -212,7 +220,7 @@ Leave out:
 ## 8. Building in Typst or PowerPoint
 
 Read [references/formats.md](references/formats.md) before writing Typst code
-(`sci-propos-poster:0.2.0` API, options, helpers, one-page check) or editing
+(`sci-propos-poster:0.3.0` API, options, helpers, one-page check) or editing
 and rebuilding the PowerPoint `.potx` poster templates (`powerpoint/posters/`).
 
 ## 9. At the session
@@ -230,7 +238,7 @@ and rebuilding the PowerPoint `.potx` poster templates (`powerpoint/posters/`).
 ## 10. Workflow and checks
 
 1. Agree on brief (§2), section outline, and figure list (§3).
-2. Build with `sci-propos-poster:0.2.0` or `powerpoint/posters/*.potx`
+2. Build with `sci-propos-poster:0.3.0` or `powerpoint/posters/*.potx`
    ([references/formats.md](references/formats.md)).
 3. **Render and visually inspect** at two scales:
    - full poster at ~10 dpi (`pdftoppm -r 10 -png poster.pdf tmp/far`): verify
@@ -253,10 +261,10 @@ and rebuilding the PowerPoint `.potx` poster templates (`powerpoint/posters/`).
 
 ## Related skills
 
-- `scientific-presentation` builds the matching slide deck (`sci-propos-presentation:0.2.0`)
+- `scientific-presentation` builds the matching slide deck (`sci-propos-presentation:0.3.0`)
   sharing the same vector figures and palette.
 - `scientific-writing` handles the accompanying abstract, report, and paper
-  (`sci-propos-writing:0.2.0`).
+  (`sci-propos-writing:0.3.0`).
 
 ## Sources
 
